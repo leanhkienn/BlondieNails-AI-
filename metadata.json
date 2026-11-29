@@ -1,0 +1,6 @@
+{
+  "name": "The Blondie Nails",
+  "description": "Modern nail studio in Malden, MA featuring a service price estimator, work gallery, and appointment booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
