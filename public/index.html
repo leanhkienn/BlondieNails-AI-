@@ -169,15 +169,19 @@
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-white/60 backdrop-blur-2xl border-b border-white/80 shadow-[0_4px_24px_-12px_rgba(214,84,137,0.18)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5">
+      <a href="#top" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <img src="/assets/apple-touch-icon.png" alt="" width="32" height="32" class="w-8 h-8 shrink-0 rounded-xl" />
-        <span class="text-base sm:text-lg font-semibold tracking-tight text-pastel-900">The Blondie Nails</span>
+        <span class="text-sm sm:text-lg font-semibold tracking-tight text-pastel-900 whitespace-nowrap">The Blondie Nails</span>
       </a>
-      <nav class="flex items-center gap-1.5 sm:gap-5 text-sm font-medium">
-        <a href="#work" class="text-pastel-900/70 hover:text-pastel-600 transition-colors px-2.5 py-1.5">Work</a>
-        <a href="#estimator" class="text-pastel-900/70 hover:text-pastel-600 transition-colors px-2.5 py-1.5">Estimator</a>
-        <a href="#price-list" class="text-pastel-900/70 hover:text-pastel-600 transition-colors px-2.5 py-1.5 hidden sm:inline">Menu</a>
-        <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-pastel-600 hover:bg-pastel-700 text-white px-4 py-2 rounded-full transition-colors shadow-sm text-xs sm:text-sm">
+      <nav class="flex items-center gap-1.5 sm:gap-4 text-sm font-medium">
+        <a href="#work" class="text-pastel-900/70 hover:text-pastel-600 transition-colors px-2.5 py-1.5 hidden sm:inline">Work</a>
+        <a href="#estimator" class="text-pastel-900/70 hover:text-pastel-600 transition-colors px-2.5 py-1.5 hidden sm:inline">Estimator</a>
+        <a href="#price-list" class="text-pastel-900/70 hover:text-pastel-600 transition-colors px-2.5 py-1.5 hidden md:inline">Menu</a>
+        <a href="#parking" class="inline-flex items-center gap-1.5 shrink-0 bg-pastel-300/90 hover:bg-pastel-400/80 text-pastel-700 border border-pastel-400/75 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition-colors shadow-sm text-xs sm:text-sm font-semibold">
+          <i data-lucide="car" class="w-3.5 h-3.5"></i>
+          <span>Parking</span>
+        </a>
+        <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 shrink-0 bg-pastel-600 hover:bg-pastel-700 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full transition-colors shadow-sm text-xs sm:text-sm">
           <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
           <span>Book</span>
         </a>
@@ -311,11 +315,12 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-700 text-xs font-medium">Gel X</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-900/75 text-xs font-medium">Chrome &amp; 3D</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-900/75 text-xs font-medium">Extra Color</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-900/75 text-xs font-medium">10 Fingers Design</span>
               </div>
               <h3 class="text-lg font-semibold text-pastel-900 pt-1">Pink Aura &amp; Chrome Star Set</h3>
             </div>
-            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-pastel-100 hover:bg-pastel-200 text-pastel-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="gelx" data-addons="design10,extracolor">
-              <span>Estimate Similar ($60)</span>
+            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-pastel-100 hover:bg-pastel-200 text-pastel-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="gelx" data-addons="design10,extracolor" data-fingers="fingers5to10">
+              <span>Estimate Similar ($70)</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
           </div>
