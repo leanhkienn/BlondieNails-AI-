@@ -508,7 +508,7 @@
             <span class="font-semibold text-pastel-600">+$10</span>
           </div>
           <div class="py-3.5 flex items-center justify-between">
-            <span class="font-medium text-pastel-900">Design on 0–4 Finger(s)</span>
+            <span class="font-medium text-pastel-900">Design on 1–4 Finger(s)</span>
             <span class="font-semibold text-pastel-600">+$5</span>
           </div>
           <div class="py-3.5 flex items-center justify-between">
@@ -518,6 +518,45 @@
           <div class="py-3.5 flex items-center justify-between">
             <span class="font-medium text-pastel-900">Press-On</span>
             <span class="font-semibold text-pastel-600">$25</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parking Info Section -->
+    <section id="parking" class="scroll-mt-24">
+      <div class="sleek-card rounded-3xl p-7 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="space-y-2">
+            <div class="w-11 h-11 rounded-2xl bg-pastel-200 flex items-center justify-center text-pastel-600">
+              <i data-lucide="car" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pastel-600 pt-1">Getting Here</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-pastel-900">Parking Info</h2>
+          </div>
+          <p class="text-sm sm:text-base text-pastel-900/70 max-w-md">
+            Tap a nearby parking lot or garage to view the exact address for Google Maps.
+          </p>
+        </div>
+
+        <div id="parking-options" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+        <div id="parking-address-panel" class="hidden rounded-2xl bg-white/75 border border-pastel-200 p-5 sm:p-6 flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 min-w-0">
+            <p id="parking-selected-name" class="text-xs font-semibold uppercase tracking-[0.16em] text-pastel-600"></p>
+            <p id="parking-selected-address" class="text-base sm:text-lg font-semibold text-pastel-900 break-words"></p>
+            <p id="parking-selected-note" class="text-xs sm:text-sm text-pastel-900/65"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="copy-parking-address-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-pastel-100 hover:bg-pastel-200 text-pastel-900 font-medium text-sm transition-colors">
+              <i data-lucide="copy" class="w-4 h-4 text-pastel-600"></i>
+              <span>Copy Address</span>
+            </button>
+            <a id="parking-maps-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-pastel-600 hover:bg-pastel-700 text-white font-medium text-sm transition-colors shadow-sm">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span>Open in Google Maps</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -628,7 +667,7 @@
     ];
 
     const DESIGN_FINGERS = [
-      { id: 'fingers0to4', name: '0–4 Finger(s)', label: 'Design on 0–4 Finger(s)', price: 5, desc: 'Design on a few accent nails' },
+      { id: 'fingers1to4', name: '1–4 Finger(s)', label: 'Design on 1–4 Finger(s)', price: 5, desc: 'Design on a few accent nails' },
       { id: 'fingers5to10', name: '5–10 Fingers', label: 'Design on 5–10 Fingers', price: 10, desc: 'Design on most or all nails' }
     ];
 
@@ -934,6 +973,102 @@
       }
     });
 
+    const PARKING_LOCATIONS = [
+      {
+        id: 'florence-lot',
+        name: 'Florence Street Lot (0.1 mile away)',
+        address: '39–53 Florence St, Malden, MA 02148',
+        mapsQuery: 'Florence Street Lot, 39 Florence St, Malden, MA 02148',
+        note: 'Open-air municipal lot on Florence St next to St. Paul’s Church'
+      },
+      {
+        id: 'airgarage',
+        name: 'AirGarage (0.1 mile away)',
+        address: '190 Pleasant St, Malden, MA 02148',
+        mapsQuery: '190 Pleasant St, Malden, MA 02148',
+        note: 'Covered garage — vehicle entrance via 198 Exchange St'
+      },
+      {
+        id: 'gateway-garage',
+        name: 'Gateway Garage (0.1 mile away)',
+        address: '5 Evelyn Pl, Malden, MA 02148',
+        mapsQuery: '5 Evelyn Pl, Malden, MA 02148',
+        note: 'Located on the east side of Evelyn Place between Pleasant St & Harnden Rd'
+      }
+    ];
+
+    let selectedParkingId = null;
+    const parkingButtonRegistry = new Map();
+
+    function renderParking() {
+      const panel = document.getElementById('parking-address-panel');
+      const nameEl = document.getElementById('parking-selected-name');
+      const addressEl = document.getElementById('parking-selected-address');
+      const noteEl = document.getElementById('parking-selected-note');
+      const mapsLink = document.getElementById('parking-maps-link');
+
+      PARKING_LOCATIONS.forEach(loc => {
+        const btn = parkingButtonRegistry.get(loc.id);
+        if (!btn) return;
+        const isSelected = selectedParkingId === loc.id;
+        btn.classList.toggle('is-selected', isSelected);
+        btn.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      const active = PARKING_LOCATIONS.find(loc => loc.id === selectedParkingId);
+      if (!active) {
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+        return;
+      }
+
+      nameEl.textContent = active.name;
+      addressEl.textContent = active.address;
+      noteEl.textContent = active.note;
+      mapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(active.mapsQuery)}`;
+      panel.classList.remove('hidden');
+      panel.classList.add('flex');
+    }
+
+    function initParkingButtons() {
+      const container = document.getElementById('parking-options');
+      if (!container) return;
+      container.innerHTML = '';
+
+      PARKING_LOCATIONS.forEach(loc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.parkingId = loc.id;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.className = 'menu-btn text-left px-5 py-3.5 rounded-full text-pastel-900 flex items-center gap-3';
+        btn.innerHTML = `
+          <span class="radio-ring relative z-10 w-4 h-4 rounded-full border-2 border-pastel-400 flex items-center justify-center shrink-0 transition-colors">
+            <span class="radio-dot w-2 h-2 rounded-full bg-white scale-0 opacity-0 transition-all duration-200"></span>
+          </span>
+          <span class="parking-btn-label relative z-10 font-semibold text-sm leading-snug"></span>
+        `;
+        btn.querySelector('.parking-btn-label').textContent = loc.name;
+        btn.addEventListener('click', (e) => {
+          triggerWaterDrop(btn, e);
+          selectedParkingId = loc.id;
+          renderParking();
+        });
+        parkingButtonRegistry.set(loc.id, btn);
+        container.appendChild(btn);
+      });
+
+      const copyParkingBtn = document.getElementById('copy-parking-address-btn');
+      if (copyParkingBtn) {
+        copyParkingBtn.addEventListener('click', () => {
+          const active = PARKING_LOCATIONS.find(loc => loc.id === selectedParkingId);
+          if (active) {
+            copyText(active.address, 'Parking address copied!');
+          }
+        });
+      }
+    }
+
+    initParkingButtons();
     render();
     if (window.lucide) {
       lucide.createIcons();
