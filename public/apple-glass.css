@@ -1,47 +1,75 @@
 /* ==========================================================================
-   The Blondie Nails — Apple Liquid Glass Refinement Stylesheet
-   Drop this file alongside index.html when uploading to Netlify.
+   The Blondie Nails — Authentic Apple Liquid Glass Optical Stylesheet
+   Crystal-clear translucent glass with curved meniscus rims, chromatic edges,
+   glossy lens reflections, and festive Christmas emerald & cranberry accents.
    ========================================================================== */
 
 :root {
-  --glass-bg: rgba(250, 252, 250, 0.78);
-  --glass-bg-strong: rgba(246, 250, 247, 0.88);
-  --glass-border: rgba(255, 255, 255, 0.86);
-  --glass-border-pine: rgba(20, 83, 45, 0.16);
-  --glass-shadow: 0 24px 48px -20px rgba(11, 38, 24, 0.28), 0 8px 18px -10px rgba(11, 38, 24, 0.14);
-  --glass-inset: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 56, 33, 0.08);
-  --tree-tint: rgba(20, 83, 45, 0.95);
-  --tree-tint-light: rgba(34, 120, 70, 0.94);
-  --gold-edge: rgba(218, 178, 96, 0.45);
+  --glass-clear-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(244, 251, 247, 0.16) 46%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  --glass-panel-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(235, 248, 241, 0.10) 50%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  --glass-nav-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(242, 250, 246, 0.18) 48%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  --glass-rim-outer: rgba(255, 255, 255, 0.68);
+  --glass-shadow:
+    0 24px 54px -18px rgba(7, 28, 17, 0.32),
+    0 6px 18px -6px rgba(7, 28, 17, 0.14),
+    0 0 0 0.5px rgba(15, 56, 33, 0.14);
+  --glass-meniscus:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.96),
+    inset 0 8px 18px -8px rgba(255, 255, 255, 0.65),
+    inset 1.5px 0 2px rgba(255, 255, 255, 0.72),
+    inset -1.5px 0 2px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.48),
+    inset 0 -8px 16px -10px rgba(12, 54, 30, 0.18);
+  --tree-glass-top: rgba(34, 144, 79, 0.78);
+  --tree-glass-mid: rgba(18, 96, 50, 0.82);
+  --tree-glass-bot: rgba(12, 68, 35, 0.88);
+  --berry-glass-top: rgba(210, 42, 72, 0.78);
+  --berry-glass-bot: rgba(148, 18, 44, 0.86);
 }
 
-/* Smooth Winter Frost & Christmas Pine mesh backdrop (snow stands out crisply) */
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
+/* Rich luminous winter pine, cranberry & candlelight bokeh backdrop
+   so crystal-clear Liquid Glass refraction and falling snow gleam everywhere */
 body {
   background:
-    radial-gradient(circle at 12% 10%, rgba(16, 62, 37, 0.34) 0%, rgba(206, 220, 214, 0) 48%),
-    radial-gradient(circle at 88% 16%, rgba(136, 24, 44, 0.16) 0%, rgba(206, 220, 214, 0) 46%),
-    radial-gradient(circle at 50% 48%, rgba(242, 247, 245, 0.72) 0%, rgba(196, 212, 206, 0) 58%),
-    radial-gradient(circle at 16% 86%, rgba(15, 56, 34, 0.32) 0%, rgba(206, 220, 214, 0) 50%),
-    radial-gradient(circle at 84% 84%, rgba(186, 146, 72, 0.18) 0%, rgba(206, 220, 214, 0) 46%),
-    linear-gradient(155deg, #CAD8D3 0%, #B8C9C3 48%, #9FB5AE 100%) !important;
+    radial-gradient(circle at 12% 10%, rgba(13, 74, 41, 0.52) 0%, rgba(160, 186, 176, 0) 46%),
+    radial-gradient(circle at 86% 14%, rgba(164, 24, 50, 0.28) 0%, rgba(160, 186, 176, 0) 42%),
+    radial-gradient(circle at 50% 44%, rgba(242, 249, 245, 0.64) 0%, rgba(154, 182, 172, 0) 56%),
+    radial-gradient(circle at 16% 84%, rgba(11, 66, 37, 0.48) 0%, rgba(160, 186, 176, 0) 48%),
+    radial-gradient(circle at 84% 80%, rgba(212, 166, 78, 0.28) 0%, rgba(160, 186, 176, 0) 44%),
+    linear-gradient(155deg, #B6CAC2 0%, #98B4A9 48%, #7E9E92 100%) !important;
   background-attachment: fixed;
-  color: #0F2419;
+  color: #082012;
 }
 
 h1, h2, h3 {
   letter-spacing: -0.025em;
 }
 
-/* Gentle floating ambient winter pine & warm candlelight orbs */
+/* Gentle floating ambient winter pine & candlelight bokeh orbs */
 @keyframes glassOrbDrift {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+  50% { transform: translate3d(22px, -18px, 0) scale(1.08); }
 }
 
 body > div[aria-hidden="true"] > div:nth-child(1) {
@@ -54,30 +82,339 @@ body > div[aria-hidden="true"] > div:nth-child(3) {
   animation: glassOrbDrift 18s ease-in-out infinite 2s;
 }
 
-/* Floating Christmas Evergreen Pine Header */
-header {
-  background: rgba(14, 48, 30, 0.92) !important;
-  backdrop-filter: blur(28px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
-  border-bottom: 1px solid rgba(218, 178, 96, 0.34) !important;
-  box-shadow:
-    inset 0 -1px 0 rgba(218, 178, 96, 0.14),
-    0 12px 32px -16px rgba(8, 28, 17, 0.52) !important;
+/* ==========================================================================
+   Floating Apple Liquid Glass Header & Navigation Capsule
+   ========================================================================== */
+header.liquid-header-shell {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  pointer-events: none;
 }
 
-/* Primary Frosted Winter-Ice Glass Cards */
+/* Slim translucent cranberry Liquid Glass Free Removal ribbon */
+.liquid-announcement {
+  pointer-events: auto;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(154, 22, 48, 0.72) 0%,
+    rgba(116, 14, 34, 0.66) 100%
+  );
+  backdrop-filter: blur(18px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(18px) saturate(210%) brightness(1.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.30);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px -12px rgba(48, 8, 16, 0.36);
+}
+
+/* Floating Apple Liquid Glass Pill Navigation Bar */
+.liquid-nav {
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-nav-bg);
+  backdrop-filter: blur(16px) saturate(235%) contrast(1.06) brightness(1.09);
+  -webkit-backdrop-filter: blur(16px) saturate(235%) contrast(1.06) brightness(1.09);
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 8px 16px -8px rgba(255, 255, 255, 0.70),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.54),
+    inset 2px 0 2px rgba(255, 255, 255, 0.72),
+    inset -2px 0 2px rgba(255, 255, 255, 0.52),
+    0 20px 44px -14px rgba(7, 28, 17, 0.34),
+    0 4px 14px -4px rgba(7, 28, 17, 0.16),
+    0 0 0 0.5px rgba(15, 56, 33, 0.16);
+  transition: box-shadow 0.28s ease, background 0.28s ease;
+}
+
+/* Specular liquid dome + pointer-tracking refraction sheen inside nav pill */
+.liquid-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      240px circle at var(--gx, 22%) var(--gy, 0%),
+      rgba(255, 255, 255, 0.66) 0%,
+      rgba(255, 255, 255, 0.18) 38%,
+      rgba(255, 255, 255, 0) 70%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(255, 255, 255, 0.16) 40%,
+      rgba(255, 255, 255, 0.0) 52%,
+      rgba(255, 255, 255, 0.28) 100%
+    );
+  z-index: 1;
+}
+
+/* Chromatic prismatic Apple glass edge rim */
+.liquid-nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(210, 248, 238, 0.45) 26%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 234, 198, 0.42) 76%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+.liquid-nav > * {
+  position: relative;
+  z-index: 3;
+}
+
+.liquid-nav a span,
+.liquid-nav-link {
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.55);
+}
+
+.liquid-nav a.bg-berry-600 span,
+.liquid-nav a.bg-tree-600 span {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.liquid-nav-link {
+  position: relative;
+  overflow: hidden;
+  color: #082012;
+  font-weight: 600;
+  border-radius: 9999px;
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(240, 249, 244, 0.16) 50%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  backdrop-filter: blur(14px) saturate(230%) brightness(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(230%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 6px 10px -6px rgba(255, 255, 255, 0.64),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.44),
+    inset 1px 0 1.5px rgba(255, 255, 255, 0.56),
+    0 6px 16px -8px rgba(7, 28, 17, 0.24),
+    0 0 0 0.5px rgba(15, 56, 33, 0.12);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.22s ease, color 0.2s ease;
+}
+
+.liquid-nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      90px circle at var(--gx, 30%) var(--gy, 15%),
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(255, 255, 255, 0.16) 48%,
+      rgba(255, 255, 255, 0) 76%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.12) 44%,
+      rgba(255, 255, 255, 0) 54%,
+      rgba(255, 255, 255, 0.26) 100%
+    );
+  z-index: 1;
+}
+
+.liquid-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(206, 246, 234, 0.42) 34%,
+    rgba(255, 255, 255, 0.12) 60%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+.liquid-nav-link > :not(.water-drop-core):not(.water-ring),
+.liquid-nav-cta > :not(.water-drop-core):not(.water-ring) {
+  position: relative;
+  z-index: 3;
+}
+
+.water-drop-core,
+.water-ring {
+  position: absolute !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+.liquid-nav-link:hover {
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(235, 248, 241, 0.34) 50%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  color: #0B3A1F;
+  transform: translateY(-1px) scale(1.035);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 1),
+    inset 0 8px 12px -6px rgba(255, 255, 255, 0.75),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.54),
+    0 10px 20px -8px rgba(7, 28, 17, 0.28),
+    0 0 0 0.5px rgba(15, 56, 33, 0.20);
+}
+
+.liquid-nav-link:active,
+.liquid-nav-cta:active {
+  transform: scale(0.96);
+}
+
+/* Tinted Translucent Apple Liquid Glass Nav Buttons (Parking & Book) */
+.liquid-nav a.liquid-nav-cta {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(18px) saturate(245%) brightness(1.07) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(245%) brightness(1.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.58) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.22s ease;
+}
+
+.liquid-nav a.liquid-nav-cta.bg-berry-600 {
+  background: linear-gradient(
+    150deg,
+    rgba(222, 54, 84, 0.58) 0%,
+    rgba(168, 22, 50, 0.68) 52%,
+    rgba(130, 12, 36, 0.76) 100%
+  ) !important;
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.84),
+    inset 0 8px 14px -7px rgba(255, 255, 255, 0.46),
+    inset 1.5px 0 1.5px rgba(255, 255, 255, 0.52),
+    inset -1.5px 0 1.5px rgba(255, 255, 255, 0.34),
+    inset 0 -2px 3px rgba(255, 214, 224, 0.42),
+    0 12px 24px -10px rgba(128, 16, 38, 0.48),
+    0 0 0 0.5px rgba(255, 255, 255, 0.35) !important;
+}
+
+.liquid-nav a.liquid-nav-cta.bg-tree-600 {
+  background: linear-gradient(
+    150deg,
+    rgba(40, 152, 86, 0.58) 0%,
+    rgba(18, 102, 52, 0.70) 52%,
+    rgba(11, 70, 36, 0.78) 100%
+  ) !important;
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.84),
+    inset 0 8px 14px -7px rgba(255, 255, 255, 0.46),
+    inset 1.5px 0 1.5px rgba(255, 255, 255, 0.52),
+    inset -1.5px 0 1.5px rgba(255, 255, 255, 0.34),
+    inset 0 -2px 3px rgba(210, 250, 226, 0.40),
+    0 12px 24px -10px rgba(12, 60, 32, 0.50),
+    0 0 0 0.5px rgba(255, 255, 255, 0.35) !important;
+}
+
+.liquid-nav a.liquid-nav-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      95px circle at var(--gx, 28%) var(--gy, 14%),
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.16) 46%,
+      rgba(255, 255, 255, 0) 74%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(255, 255, 255, 0.14) 42%,
+      rgba(255, 255, 255, 0) 52%,
+      rgba(255, 255, 255, 0.22) 100%
+    ) !important;
+  z-index: 1;
+}
+
+.liquid-nav a.liquid-nav-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.24) 40%,
+    rgba(255, 255, 255, 0.10) 64%,
+    rgba(255, 255, 255, 0.82) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+.liquid-nav a.liquid-nav-cta:hover {
+  transform: translateY(-1.5px) scale(1.04);
+  filter: brightness(1.08);
+}
+
+.liquid-nav-link.water-wobble,
+.liquid-nav-cta.water-wobble {
+  animation: waterWobble 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Primary Apple Liquid Glass Cards & Panels
+   ========================================================================== */
 .sleek-card,
 .glass-panel {
   position: relative;
-  background: var(--glass-bg) !important;
-  backdrop-filter: blur(26px) saturate(145%) brightness(1.02) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(145%) brightness(1.02) !important;
-  border: 1px solid var(--glass-border) !important;
-  box-shadow: var(--glass-inset), var(--glass-shadow) !important;
+  overflow: hidden;
+  background: var(--glass-clear-bg) !important;
+  backdrop-filter: blur(18px) saturate(225%) contrast(1.04) brightness(1.08) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(225%) contrast(1.04) brightness(1.08) !important;
+  border: 1px solid var(--glass-rim-outer) !important;
+  box-shadow: var(--glass-meniscus), var(--glass-shadow) !important;
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
 }
 
-/* Specular winter-ice sheen */
+.glass-panel {
+  background: var(--glass-panel-bg) !important;
+  backdrop-filter: blur(22px) saturate(230%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(230%) brightness(1.06) !important;
+}
+
+/* Curved glossy liquid lens reflection + pointer-following glint */
 .sleek-card::before,
 .glass-panel::before {
   content: "";
@@ -85,47 +422,174 @@ header {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.7) 0%,
-    rgba(255, 255, 255, 0.14) 30%,
-    rgba(15, 56, 33, 0.03) 72%,
-    rgba(15, 56, 33, 0.06) 100%
-  );
+  background:
+    radial-gradient(
+      360px circle at var(--gx, 18%) var(--gy, 6%),
+      rgba(255, 255, 255, 0.52) 0%,
+      rgba(255, 255, 255, 0.14) 38%,
+      rgba(255, 255, 255, 0) 70%
+    ),
+    linear-gradient(
+      146deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.16) 24%,
+      rgba(255, 255, 255, 0.0) 52%,
+      rgba(255, 255, 255, 0.28) 100%
+    );
   z-index: 1;
+}
+
+/* Masked chromatic prismatic glass rim */
+.sleek-card::after,
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    136deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(208, 246, 236, 0.38) 30%,
+    rgba(255, 255, 255, 0.10) 58%,
+    rgba(255, 234, 198, 0.34) 80%,
+    rgba(255, 255, 255, 0.86) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
 }
 
 .sleek-card > *,
 .glass-panel > * {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
-/* Portfolio Work Cards — Frosted Snow Caption & Lift */
+/* Liquid Glass Photo Bezel (Hero stacked studio photos) */
+.liquid-frame {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(240, 249, 244, 0.18) 52%,
+    rgba(255, 255, 255, 0.36) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(215%) brightness(1.06);
+  -webkit-backdrop-filter: blur(16px) saturate(215%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.48),
+    0 26px 52px -18px rgba(7, 28, 17, 0.38);
+}
+
+/* Liquid Glass Info Pills, Zoom Pills, and Nested Sub-Panels */
+.liquid-pill {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(240, 249, 244, 0.22) 52%,
+    rgba(255, 255, 255, 0.36) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(220%) brightness(1.08) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(220%) brightness(1.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.74) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.42),
+    0 10px 24px -12px rgba(7, 28, 17, 0.26) !important;
+}
+
+.liquid-pill-berry {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    var(--berry-glass-top) 0%,
+    var(--berry-glass-bot) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(215%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(215%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.54),
+    inset 0 -1.5px 2px rgba(70, 8, 20, 0.34),
+    0 10px 24px -10px rgba(120, 16, 36, 0.45) !important;
+}
+
+.liquid-pill-emerald {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(220, 252, 236, 0.56) 0%,
+    rgba(196, 244, 218, 0.32) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(220%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(220%) brightness(1.06) !important;
+  border: 1px solid rgba(132, 230, 176, 0.68) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.38),
+    0 10px 22px -12px rgba(14, 72, 42, 0.28) !important;
+}
+
+/* Portfolio Work Cards — Flush Crystal Liquid Glass Caption Tray & Lift */
 .work-card:hover {
   transform: translateY(-4px);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    0 30px 56px -22px rgba(11, 38, 24, 0.38) !important;
+    var(--glass-meniscus),
+    0 34px 62px -20px rgba(7, 28, 17, 0.40),
+    0 0 0 0.5px rgba(255, 255, 255, 0.65) !important;
 }
 
 .work-card > div {
-  background: rgba(250, 252, 250, 0.84) !important;
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border-top: 1px solid rgba(255, 255, 255, 0.88);
+  flex: 1 1 auto;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.40) 0%,
+    rgba(242, 250, 246, 0.26) 100%
+  ) !important;
+  backdrop-filter: blur(18px) saturate(215%) brightness(1.06);
+  -webkit-backdrop-filter: blur(18px) saturate(215%) brightness(1.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.78);
 }
 
-/* Interactive Menu Buttons — Christmas Tree Pine Colors */
-.menu-btn {
-  background: rgba(235, 245, 238, 0.86) !important;
-  backdrop-filter: blur(18px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
-  border: 1px solid rgba(30, 113, 66, 0.32) !important;
+.work-card .open-lightbox > span {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.54) 0%,
+    rgba(240, 249, 244, 0.28) 100%
+  ) !important;
+  backdrop-filter: blur(14px) saturate(225%) brightness(1.08) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(225%) brightness(1.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.80) !important;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
-    inset 0 -1px 0 rgba(20, 83, 45, 0.12),
-    0 10px 22px -14px rgba(15, 56, 33, 0.24) !important;
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.42),
+    0 8px 20px -8px rgba(7, 28, 17, 0.36) !important;
+}
+
+/* ==========================================================================
+   Interactive Menu Buttons — Sculpted Apple Liquid Glass + Christmas Emerald
+   ========================================================================== */
+.menu-btn {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(232, 246, 238, 0.20) 52%,
+    rgba(255, 255, 255, 0.34) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(215%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(215%) brightness(1.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 6px 12px -6px rgba(255, 255, 255, 0.55),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.36),
+    0 10px 24px -14px rgba(11, 38, 24, 0.26),
+    0 0 0 0.5px rgba(22, 91, 51, 0.16) !important;
 }
 
 .menu-btn::before {
@@ -134,98 +598,250 @@ header {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
+  background:
+    radial-gradient(
+      180px circle at var(--gx, 25%) var(--gy, 10%),
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0) 68%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.66) 0%,
+      rgba(255, 255, 255, 0.10) 46%,
+      rgba(255, 255, 255, 0) 54%
+    );
+}
+
+.menu-btn:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.60) 0%,
+    rgba(222, 244, 232, 0.38) 52%,
+    rgba(255, 255, 255, 0.50) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.94) !important;
+  transform: translateY(-2px) scale(1.01);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.48),
+    0 14px 30px -14px rgba(15, 56, 33, 0.36),
+    0 0 0 0.5px rgba(22, 91, 51, 0.34) !important;
+}
+
+.menu-btn.is-selected {
+  background: linear-gradient(
+    145deg,
+    var(--tree-glass-top) 0%,
+    var(--tree-glass-mid) 52%,
+    var(--tree-glass-bot) 100%
+  ) !important;
+  backdrop-filter: blur(18px) saturate(225%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(225%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.58),
+    inset 0 8px 16px -8px rgba(255, 255, 255, 0.32),
+    inset 0 -2px 4px rgba(6, 32, 17, 0.38),
+    0 16px 34px -12px rgba(14, 68, 36, 0.56),
+    0 0 0 0.5px rgba(232, 198, 122, 0.48) !important;
+}
+
+.menu-btn.is-selected::before {
+  background:
+    radial-gradient(
+      180px circle at var(--gx, 25%) var(--gy, 10%),
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(255, 255, 255, 0) 68%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.06) 46%,
+      rgba(255, 255, 255, 0) 54%
+    );
+}
+
+/* Primary Christmas Tree Liquid Glass CTA Buttons */
+a.bg-tree-600,
+button.bg-tree-600 {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    148deg,
+    var(--tree-glass-top) 0%,
+    var(--tree-glass-mid) 52%,
+    var(--tree-glass-bot) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(220%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.58),
+    inset 0 6px 12px -6px rgba(255, 255, 255, 0.28),
+    inset 0 -1.5px 3px rgba(6, 32, 17, 0.36),
+    0 14px 28px -10px rgba(12, 54, 30, 0.54),
+    0 0 0 0.5px rgba(232, 198, 122, 0.42) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+a.bg-tree-600::before,
+button.bg-tree-600::before,
+a.bg-berry-600::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.08) 44%,
     rgba(255, 255, 255, 0) 52%
   );
 }
 
-.menu-btn:hover {
-  background: rgba(220, 238, 226, 0.96) !important;
-  border-color: rgba(22, 91, 51, 0.65) !important;
-  transform: translateY(-2px) scale(1.008);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    0 14px 28px -14px rgba(20, 83, 45, 0.34) !important;
-}
-
-.menu-btn.is-selected {
-  background: linear-gradient(145deg, var(--tree-tint-light) 0%, var(--tree-tint) 100%) !important;
-  border: 1px solid rgba(218, 178, 96, 0.6) !important;
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
-    inset 0 -2px 4px rgba(7, 36, 19, 0.32),
-    0 16px 32px -12px rgba(20, 83, 45, 0.55) !important;
-}
-
-/* Primary Christmas Tree CTA Buttons — Evergreen Pine Glass */
-a.bg-tree-600,
-button.bg-tree-600 {
-  background: linear-gradient(180deg, rgba(34, 120, 70, 0.96) 0%, rgba(20, 83, 45, 0.98) 100%) !important;
-  border: 1px solid rgba(218, 178, 96, 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 12px 26px -10px rgba(15, 56, 33, 0.54) !important;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
-}
-
 a.bg-tree-600:hover,
 button.bg-tree-600:hover {
-  transform: translateY(-1.5px);
-  filter: brightness(1.07);
+  transform: translateY(-1.5px) scale(1.015);
+  filter: brightness(1.08);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 16px 32px -10px rgba(15, 56, 33, 0.65) !important;
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.68),
+    inset 0 -1.5px 3px rgba(6, 32, 17, 0.38),
+    0 18px 34px -10px rgba(12, 54, 30, 0.64),
+    0 0 0 0.5px rgba(232, 198, 122, 0.56) !important;
 }
 
-/* Secondary & Pill Buttons — Frosted Pine Needle Glass */
+/* Cranberry Liquid Glass Parking Nav Button */
+a.bg-berry-600 {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    148deg,
+    var(--berry-glass-top) 0%,
+    var(--berry-glass-bot) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(220%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.54),
+    inset 0 6px 12px -6px rgba(255, 255, 255, 0.24),
+    inset 0 -1.5px 3px rgba(72, 8, 22, 0.36),
+    0 12px 24px -10px rgba(120, 16, 36, 0.52) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+a.bg-berry-600:hover {
+  transform: translateY(-1.5px) scale(1.015);
+  filter: brightness(1.08);
+}
+
+/* Secondary & Pill Buttons — Crystal Clear Pine Liquid Glass */
 a.bg-tree-100,
 button.bg-tree-100,
 button#copy-estimate-btn {
-  background: rgba(227, 241, 232, 0.9) !important;
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid rgba(22, 91, 51, 0.36) !important;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(226, 245, 234, 0.24) 52%,
+    rgba(255, 255, 255, 0.40) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(220%) brightness(1.08) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(220%) brightness(1.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 8px 18px -12px rgba(15, 56, 33, 0.28);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 6px 12px -6px rgba(255, 255, 255, 0.58),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.42),
+    0 10px 22px -12px rgba(11, 38, 24, 0.28),
+    0 0 0 0.5px rgba(22, 91, 51, 0.18) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.22s ease;
+}
+
+a.bg-tree-100::before,
+button.bg-tree-100::before,
+button#copy-estimate-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.08) 46%,
+    rgba(255, 255, 255, 0) 54%
+  );
 }
 
 a.bg-tree-100:hover,
 button.bg-tree-100:hover,
 button#copy-estimate-btn:hover {
-  background: rgba(206, 230, 215, 0.98) !important;
-  border-color: rgba(22, 91, 51, 0.62) !important;
-  transform: translateY(-1px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(216, 240, 226, 0.44) 52%,
+    rgba(255, 255, 255, 0.56) 100%
+  ) !important;
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 1),
+    0 14px 26px -12px rgba(11, 38, 24, 0.34),
+    0 0 0 0.5px rgba(22, 91, 51, 0.34) !important;
 }
 
-/* Lightbox Modal & Toast — Frosted Winter Evergreen Glass */
+/* Lightbox Modal & Toast — Apple Liquid Glass */
 #lightbox {
-  background: rgba(11, 30, 20, 0.62) !important;
-  backdrop-filter: blur(18px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  background: rgba(10, 28, 18, 0.48) !important;
+  backdrop-filter: blur(20px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
 }
 
 #lightbox > div {
-  background: rgba(250, 252, 250, 0.92) !important;
-  backdrop-filter: blur(32px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(160%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.94) !important;
-  box-shadow: 0 32px 64px -20px rgba(8, 28, 17, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.96) !important;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(244, 250, 246, 0.44) 100%
+  ) !important;
+  backdrop-filter: blur(28px) saturate(225%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(225%) brightness(1.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.42),
+    0 36px 72px -20px rgba(8, 28, 17, 0.50) !important;
 }
 
 #toast {
-  background: rgba(14, 48, 30, 0.92) !important;
-  backdrop-filter: blur(20px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
-  border: 1px solid rgba(218, 178, 96, 0.42);
+  background: linear-gradient(
+    145deg,
+    rgba(18, 72, 42, 0.68) 0%,
+    rgba(11, 46, 27, 0.76) 100%
+  ) !important;
+  backdrop-filter: blur(20px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(220%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+    0 16px 34px -10px rgba(6, 24, 14, 0.48);
 }
 
-footer {
-  background: rgba(14, 48, 30, 0.92) !important;
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border-top: 1px solid rgba(218, 178, 96, 0.34) !important;
+/* Floating Dark Pine Apple Liquid Glass Footer Capsule */
+footer.liquid-footer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(16, 60, 36, 0.58) 0%,
+    rgba(10, 40, 24, 0.66) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(215%) brightness(1.05) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(215%) brightness(1.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.20),
+    0 20px 44px -16px rgba(6, 24, 14, 0.42) !important;
 }

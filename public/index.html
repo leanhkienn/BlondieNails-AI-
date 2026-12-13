@@ -195,36 +195,38 @@
   <!-- Full-Page Background Snowfall -->
   <canvas id="snowfall-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-tree-900/90 backdrop-blur-2xl border-b border-gold-400/35 shadow-[0_8px_28px_-12px_rgba(8,28,17,0.45)]">
-    <div class="bg-berry-700 text-white border-b border-gold-300/25">
+  <!-- Top Navigation — Floating Apple Liquid Glass Capsule -->
+  <header class="liquid-header-shell sticky top-0 z-40">
+    <div class="liquid-announcement text-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px] font-medium text-center">
         <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold-200 shrink-0"></i>
         <span><strong class="text-gold-200 font-semibold">Free Removal</strong> — Foreign or Our Set</span>
         <span class="inline-flex items-center gap-1.5 tabular-nums">
-          <span class="line-through text-white/60 font-normal">$10</span>
-          <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-300/50 font-semibold text-[11px] leading-none">$0 FREE</span>
+          <span class="line-through text-white/65 font-normal">$10</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-100 border border-emerald-200/55 font-semibold text-[11px] leading-none">$0 FREE</span>
         </span>
       </div>
     </div>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <img src="/assets/apple-touch-icon.png" alt="" width="32" height="32" class="w-8 h-8 shrink-0 rounded-xl shadow-sm ring-1 ring-white/25" />
-        <span class="text-sm sm:text-lg font-semibold tracking-tight text-white whitespace-nowrap">The Blondie Nails</span>
-      </a>
-      <nav class="flex items-center gap-1.5 sm:gap-4 text-sm font-medium">
-        <a href="#work" class="text-white/80 hover:text-gold-200 transition-colors px-2.5 py-1.5 hidden sm:inline">Work</a>
-        <a href="#estimator" class="text-white/80 hover:text-gold-200 transition-colors px-2.5 py-1.5 hidden sm:inline">Estimator</a>
-        <a href="#price-list" class="text-white/80 hover:text-gold-200 transition-colors px-2.5 py-1.5 hidden md:inline">Menu</a>
-        <a href="#parking" class="inline-flex items-center gap-1.5 shrink-0 bg-berry-600 hover:bg-berry-700 text-white border border-gold-300/45 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition-colors shadow-sm text-xs sm:text-sm font-semibold">
-          <i data-lucide="car" class="w-3.5 h-3.5"></i>
-          <span>Parking</span>
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-2.5 sm:pt-3">
+      <div class="liquid-nav rounded-full px-3.5 sm:px-5 h-14 sm:h-[60px] flex items-center justify-between gap-2 sm:gap-4">
+        <a href="#top" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <img src="/assets/apple-touch-icon.png" alt="" width="32" height="32" class="w-8 h-8 shrink-0 rounded-xl shadow-sm ring-1 ring-white/70" />
+          <span class="text-sm sm:text-base font-semibold tracking-tight text-pastel-900 whitespace-nowrap">The Blondie Nails</span>
         </a>
-        <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 shrink-0 bg-tree-600 hover:bg-tree-700 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full transition-colors shadow-sm text-xs sm:text-sm">
-          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-          <span>Book</span>
-        </a>
-      </nav>
+        <nav class="flex items-center gap-1.5 sm:gap-2 text-sm font-medium">
+          <a href="#work" class="liquid-nav-link px-3.5 py-1.5 hidden sm:inline-flex items-center whitespace-nowrap"><span>Work</span></a>
+          <a href="#estimator" class="liquid-nav-link px-3.5 py-1.5 hidden sm:inline-flex items-center whitespace-nowrap"><span>Estimator</span></a>
+          <a href="#price-list" class="liquid-nav-link px-3.5 py-1.5 hidden md:inline-flex items-center whitespace-nowrap"><span>Menu</span></a>
+          <a href="#parking" class="liquid-nav-cta inline-flex items-center gap-1.5 shrink-0 bg-berry-600 hover:bg-berry-700 text-white px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap">
+            <i data-lucide="car" class="w-3.5 h-3.5"></i>
+            <span>Parking</span>
+          </a>
+          <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="liquid-nav-cta inline-flex items-center gap-1.5 shrink-0 bg-tree-600 hover:bg-tree-700 text-white px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap">
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+            <span>Book</span>
+          </a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -234,16 +236,16 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
       <div class="lg:col-span-6 space-y-6">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 text-pastel-700 border border-white/90 text-xs font-medium shadow-sm">
+          <span class="liquid-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-pastel-900 text-xs font-medium">
             <i data-lucide="train-front" class="w-3.5 h-3.5 text-tree-600"></i>
             <span>Malden, MA · Next to Orange Line</span>
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-berry-700 text-white text-xs font-semibold shadow-sm">
+          <span class="liquid-pill-berry inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-white text-xs font-semibold">
             <i data-lucide="banknote" class="w-3.5 h-3.5"></i>
             <span>Cash Only</span>
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50/95 text-emerald-800 border border-emerald-300/80 text-xs font-semibold shadow-sm">
-            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span class="liquid-pill-emerald inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-emerald-900 text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-700"></i>
             <span>Free Removal · Foreign or Our Set</span>
           </span>
         </div>
@@ -252,7 +254,7 @@
           Modern, custom nails from <span class="text-berry-700">$25</span>.
         </h1>
 
-        <p class="text-pastel-900/80 text-base sm:text-lg leading-relaxed max-w-xl">
+        <p class="text-pastel-900/85 text-base sm:text-lg leading-relaxed max-w-xl">
           One-on-one home studio appointments in Malden, steps from the MBTA Orange Line. Scroll to explore recent sets, build an instant price estimate, and book on Google Calendar.
         </p>
 
@@ -271,8 +273,8 @@
       <div class="lg:col-span-6">
         <!-- Semi-stacked studio photos -->
         <div class="relative w-full aspect-[16/13] sm:aspect-[16/12]">
-          <div class="absolute top-0 left-0 w-[72%] -rotate-2 rounded-[1.85rem] bg-white/90 p-1.5 shadow-[0_18px_40px_-18px_rgba(11,38,24,0.34)] transition-transform duration-500 hover:rotate-0 hover:z-20">
-            <div class="sleek-card rounded-3xl overflow-hidden bg-pastel-100 aspect-[4/3]">
+          <div class="liquid-frame absolute top-0 left-0 w-[72%] -rotate-2 rounded-[1.85rem] p-2 transition-transform duration-500 hover:rotate-0 hover:z-20">
+            <div class="rounded-[1.35rem] overflow-hidden bg-pastel-100 aspect-[4/3]">
               <img
                 src="/assets/hero-studio-desk.jpg"
                 alt="The Blondie Nails home studio manicure desk with color swatches, nail lamp and work light"
@@ -282,8 +284,8 @@
               />
             </div>
           </div>
-          <div class="absolute bottom-0 right-0 w-[64%] z-10 rotate-3 rounded-[1.85rem] bg-white/90 p-1.5 shadow-[0_28px_56px_-18px_rgba(11,38,24,0.42)] transition-transform duration-500 hover:rotate-0">
-            <div class="sleek-card rounded-3xl overflow-hidden bg-pastel-100 aspect-[4/3]">
+          <div class="liquid-frame absolute bottom-0 right-0 w-[64%] z-10 rotate-3 rounded-[1.85rem] p-2 transition-transform duration-500 hover:rotate-0">
+            <div class="rounded-[1.35rem] overflow-hidden bg-pastel-100 aspect-[4/3]">
               <img
                 src="/assets/hero-studio-gels.jpg"
                 alt="Gel polish collection and color sample displays at The Blondie Nails"
@@ -505,7 +507,7 @@
             <span id="total-price" class="text-4xl font-semibold tracking-tight text-tree-700">$25</span>
           </div>
 
-          <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-pastel-200/80 border border-pastel-300 text-pastel-900 text-xs font-semibold">
+          <div class="liquid-pill flex items-center gap-2.5 px-4 py-3 rounded-2xl text-pastel-900 text-xs font-semibold">
             <i data-lucide="banknote" class="w-4 h-4 text-berry-700 shrink-0"></i>
             <span>Cash Only — please bring cash to your appointment.</span>
           </div>
@@ -537,8 +539,8 @@
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-berry-700">Service Menu</p>
             <h2 class="text-3xl font-semibold tracking-tight text-pastel-900 mt-1">Price List</h2>
           </div>
-          <span class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-pastel-200 text-pastel-700 text-xs font-semibold">
-            <i data-lucide="banknote" class="w-3.5 h-3.5 text-pastel-600"></i>
+          <span class="liquid-pill inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-1.5 rounded-full text-pastel-900 text-xs font-semibold">
+            <i data-lucide="banknote" class="w-3.5 h-3.5 text-berry-700"></i>
             <span>Cash Only</span>
           </span>
         </div>
@@ -609,7 +611,7 @@
 
         <div id="parking-options" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
 
-        <div id="parking-address-panel" class="hidden rounded-2xl bg-white/80 border border-pastel-200 p-5 sm:p-6 flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div id="parking-address-panel" class="liquid-pill hidden rounded-2xl p-5 sm:p-6 flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1 min-w-0">
             <p id="parking-selected-name" class="text-xs font-semibold uppercase tracking-[0.16em] text-berry-700"></p>
             <p id="parking-selected-address" class="text-base sm:text-lg font-semibold text-pastel-900 break-words"></p>
@@ -690,10 +692,12 @@
 
   </main>
 
-  <footer class="relative z-10 border-t border-gold-400/35 mt-16 py-8 text-center text-xs sm:text-sm text-white/80 bg-tree-900/90">
-    <p class="font-semibold text-gold-200 mb-1">The Blondie Nails</p>
-    <p>Malden, MA · Next to the Orange Line · Cash Only · +1 (617) 777-6981 · @theblondie.nails</p>
-  </footer>
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-8 mt-14">
+    <footer class="liquid-footer rounded-3xl sm:rounded-full px-6 py-5 text-center text-xs sm:text-sm text-white/90">
+      <p class="font-semibold text-gold-200 mb-1">The Blondie Nails</p>
+      <p>Malden, MA · Next to the Orange Line · Cash Only · +1 (617) 777-6981 · @theblondie.nails</p>
+    </footer>
+  </div>
 
   <!-- Lightbox Modal for Work Photos -->
   <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-pastel-900/75 backdrop-blur-sm p-4">
@@ -817,6 +821,10 @@
       btn.classList.add('water-wobble');
 
       setTimeout(() => {
+        btn.classList.remove('water-wobble');
+      }, 480);
+
+      setTimeout(() => {
         core.remove();
         ring1.remove();
         ring2.remove();
@@ -831,7 +839,7 @@
       btn.dataset.id = id;
       const isRound = shape === 'round';
       btn.className = isRound
-        ? 'menu-btn text-left px-5 py-3.5 rounded-full text-pastel-900 flex items-center gap-3'
+        ? 'menu-btn text-left px-6 py-3.5 rounded-full text-pastel-900 flex items-center'
         : 'menu-btn text-left p-4 rounded-2xl text-pastel-900';
 
       const badgeHtml = originalPrice
@@ -840,9 +848,6 @@
 
       if (isRound) {
         btn.innerHTML = `
-          <span class="radio-ring relative z-10 w-4 h-4 rounded-full border-2 border-tree-400 flex items-center justify-center shrink-0 transition-colors">
-            <span class="radio-dot w-2 h-2 rounded-full bg-white scale-0 opacity-0 transition-all duration-200"></span>
-          </span>
           <div class="relative z-10 flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2">
               <span class="font-semibold text-sm truncate">${name}</span>
@@ -1271,9 +1276,38 @@
       drawFrame(0);
     }
 
+    function initLiquidGlassHighlights() {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        const selector = '.liquid-nav, .liquid-nav-link, .liquid-nav-cta, .sleek-card, .glass-panel, .menu-btn';
+        document.addEventListener('pointermove', (e) => {
+          let el = e.target && e.target.nodeType === 1 ? e.target : null;
+          while (el && el !== document.body) {
+            if (el.matches && el.matches(selector)) {
+              const rect = el.getBoundingClientRect();
+              if (rect.width && rect.height) {
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                el.style.setProperty('--gx', `${x.toFixed(1)}%`);
+                el.style.setProperty('--gy', `${y.toFixed(1)}%`);
+              }
+            }
+            el = el.parentElement;
+          }
+        }, { passive: true });
+      }
+
+      document.querySelectorAll('.liquid-nav-link, .liquid-nav-cta').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          triggerWaterDrop(btn, e);
+        });
+      });
+    }
+
     initParkingButtons();
     render();
     initSnowfall();
+    initLiquidGlassHighlights();
     if (window.lucide) {
       lucide.createIcons();
     }

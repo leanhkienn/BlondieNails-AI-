@@ -32,9 +32,13 @@ test('Express static server serves site assets and protects project root', async
   assert.match(html, /removal-foreign.*originalPrice:\s*15/);
   assert.match(html, /id="snowfall-canvas"/);
   assert.match(html, /bg-tree-600/);
+  assert.match(html, /class="liquid-nav/);
 
   const cssRes = await fetch(`${baseUrl}/apple-glass.css`);
   assert.equal(cssRes.status, 200);
+  const css = await cssRes.text();
+  assert.match(css, /\.liquid-nav/);
+  assert.match(css, /backdrop-filter:\s*blur/);
 
   const iconRes = await fetch(`${baseUrl}/favicon.ico`);
   assert.equal(iconRes.status, 200);
