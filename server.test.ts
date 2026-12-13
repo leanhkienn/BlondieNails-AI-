@@ -30,6 +30,8 @@ test('Express static server serves site assets and protects project root', async
   assert.match(html, /Foreign or Our Set/);
   assert.match(html, /id="removal-options"/);
   assert.match(html, /removal-foreign.*originalPrice:\s*15/);
+  assert.match(html, /id="snowfall-canvas"/);
+  assert.match(html, /bg-tree-600/);
 
   const cssRes = await fetch(`${baseUrl}/apple-glass.css`);
   assert.equal(cssRes.status, 200);

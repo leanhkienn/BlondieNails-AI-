@@ -18,26 +18,40 @@
         extend: {
           colors: {
             pastel: {
-              50: '#FAFAFB',
-              100: '#F2F2F4',
-              200: '#E3E3E7',
-              300: '#C9C9D0',
-              400: '#9A9AA3',
-              500: '#64646D',
-              600: '#3D3D44',
-              700: '#27272C',
-              900: '#141417'
+              50: '#F7FAF8',
+              100: '#EDF3EF',
+              200: '#DCE6DF',
+              300: '#BDD0C4',
+              400: '#7D9889',
+              500: '#496858',
+              600: '#1D4D33',
+              700: '#133A25',
+              900: '#0F2419'
             },
-            blush: {
-              50: '#FFF9FB',
-              100: '#FFF1F6',
-              200: '#FDE4EE',
-              300: '#FAD2E2',
-              400: '#F4B4CE',
-              500: '#E87EA8',
-              600: '#D65489',
-              700: '#AD3366',
-              900: '#261820'
+            tree: {
+              50: '#F2F8F4',
+              100: '#E3F1E8',
+              200: '#C9E4D3',
+              300: '#9BCBAA',
+              400: '#5CA978',
+              500: '#227846',
+              600: '#165B33',
+              700: '#0F4325',
+              900: '#0B2E1A'
+            },
+            berry: {
+              100: '#FDECEF',
+              200: '#F8D0D8',
+              500: '#C82843',
+              600: '#A61E36',
+              700: '#84162A',
+              800: '#681121'
+            },
+            gold: {
+              200: '#F4DFB0',
+              300: '#E5C170',
+              400: '#D4A853',
+              600: '#9C7422'
             }
           },
           fontFamily: {
@@ -49,64 +63,64 @@
   </script>
   <style>
     body {
-      background: linear-gradient(155deg, #F8F8F9 0%, #EAEAEF 48%, #DCDCE1 100%);
-      color: #141417;
+      background: linear-gradient(155deg, #CAD8D3 0%, #B8C9C3 48%, #9FB5AE 100%);
+      color: #0F2419;
       min-height: 100vh;
     }
     .sleek-card {
-      background: rgba(252, 252, 253, 0.68);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      background: rgba(250, 252, 250, 0.78);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
       border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 20px 44px -24px rgba(20, 20, 24, 0.24);
+        0 20px 44px -24px rgba(11, 38, 24, 0.28);
     }
     .glass-panel {
-      background: rgba(250, 250, 252, 0.58);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      background: rgba(248, 251, 249, 0.72);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
       border: 1px solid rgba(255, 255, 255, 0.84);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        0 18px 40px -22px rgba(20, 20, 24, 0.22);
+        0 18px 40px -22px rgba(11, 38, 24, 0.26);
     }
     .menu-btn {
       position: relative;
       overflow: hidden;
-      background: rgba(255, 243, 247, 0.82);
+      background: rgba(235, 245, 238, 0.86);
       backdrop-filter: blur(14px) saturate(150%);
       -webkit-backdrop-filter: blur(14px) saturate(150%);
-      border: 1px solid rgba(244, 180, 206, 0.85);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px -12px rgba(214, 84, 137, 0.25);
+      border: 1px solid rgba(30, 113, 66, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px -12px rgba(15, 56, 33, 0.25);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.2s ease;
     }
     .menu-btn:hover {
-      background: rgba(255, 255, 255, 0.86);
-      border-color: rgba(244, 180, 206, 1);
+      background: rgba(220, 238, 226, 0.96);
+      border-color: rgba(22, 91, 51, 0.65);
       transform: translateY(-1px);
     }
     .menu-btn:active {
       transform: scale(0.975);
     }
     .menu-btn.is-selected {
-      background: linear-gradient(135deg, rgba(214, 84, 137, 0.88), rgba(232, 126, 168, 0.84));
+      background: linear-gradient(135deg, rgba(34, 120, 70, 0.94), rgba(20, 83, 45, 0.96));
       color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.65);
+      border-color: rgba(218, 178, 96, 0.6);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.55),
-        0 14px 28px -10px rgba(214, 84, 137, 0.55);
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        0 14px 28px -10px rgba(15, 56, 33, 0.55);
     }
     .menu-btn.is-selected .price-badge {
-      background-color: rgba(255, 255, 255, 0.24);
+      background-color: rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.38);
     }
     .menu-btn.is-selected .sub-note {
-      color: #FDECF2;
+      color: #DCEEE3;
     }
     .menu-btn.is-selected .radio-ring {
-      border-color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(244, 223, 176, 0.95);
       background-color: rgba(255, 255, 255, 0.2);
     }
     .menu-btn.is-selected .radio-dot {
@@ -129,7 +143,7 @@
       border-radius: 9999px;
       pointer-events: none;
       transform: translate(-50%, -50%) scale(0.2);
-      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), rgba(244, 180, 206, 0.55) 60%, rgba(255, 255, 255, 0) 100%);
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), rgba(218, 178, 96, 0.52) 60%, rgba(255, 255, 255, 0) 100%);
       animation: dropImpact 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .water-ring {
@@ -138,8 +152,8 @@
       height: 24px;
       border-radius: 9999px;
       pointer-events: none;
-      border: 2px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 0 12px rgba(232, 126, 168, 0.35), inset 0 0 8px rgba(255, 255, 255, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 12px rgba(218, 178, 96, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.5);
       transform: translate(-50%, -50%) scale(0.15);
       opacity: 0.95;
       animation: rippleWave 0.75s cubic-bezier(0.12, 0.8, 0.25, 1) forwards;
@@ -170,40 +184,43 @@
 </head>
 <body class="font-sans antialiased selection:bg-pastel-200 selection:text-pastel-900 relative overflow-x-hidden">
 
-  <!-- Ambient Smoke White & Light Black Orbs -->
+  <!-- Ambient Christmas Pine, Cranberry & Candlelight Orbs -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
-    <div class="absolute -top-24 -left-20 w-[28rem] h-[28rem] rounded-full bg-neutral-900/15 blur-3xl"></div>
-    <div class="absolute top-1/3 -right-24 w-[30rem] h-[30rem] rounded-full bg-neutral-800/12 blur-3xl"></div>
-    <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-white/80 blur-3xl"></div>
-    <div class="absolute -bottom-24 right-1/6 w-80 h-80 rounded-full bg-neutral-900/10 blur-3xl"></div>
+    <div class="absolute -top-24 -left-20 w-[28rem] h-[28rem] rounded-full bg-tree-700/20 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-[30rem] h-[30rem] rounded-full bg-berry-700/12 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-white/55 blur-3xl"></div>
+    <div class="absolute -bottom-24 right-1/6 w-80 h-80 rounded-full bg-gold-400/18 blur-3xl"></div>
   </div>
 
+  <!-- Full-Page Background Snowfall -->
+  <canvas id="snowfall-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-white/70 backdrop-blur-2xl border-b border-white/80 shadow-[0_4px_24px_-12px_rgba(20,20,24,0.16)]">
-    <div class="bg-pastel-900 text-white border-b border-white/10">
+  <header class="sticky top-0 z-40 bg-tree-900/90 backdrop-blur-2xl border-b border-gold-400/35 shadow-[0_8px_28px_-12px_rgba(8,28,17,0.45)]">
+    <div class="bg-berry-700 text-white border-b border-gold-300/25">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px] font-medium text-center">
-        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-        <span><strong class="text-emerald-300 font-semibold">Free Removal</strong> — Foreign or Our Set</span>
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold-200 shrink-0"></i>
+        <span><strong class="text-gold-200 font-semibold">Free Removal</strong> — Foreign or Our Set</span>
         <span class="inline-flex items-center gap-1.5 tabular-nums">
-          <span class="line-through text-white/50 font-normal">$10</span>
-          <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-semibold text-[11px] leading-none">$0 FREE</span>
+          <span class="line-through text-white/60 font-normal">$10</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-300/50 font-semibold text-[11px] leading-none">$0 FREE</span>
         </span>
       </div>
     </div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <img src="/assets/apple-touch-icon.png" alt="" width="32" height="32" class="w-8 h-8 shrink-0 rounded-xl" />
-        <span class="text-sm sm:text-lg font-semibold tracking-tight text-pastel-900 whitespace-nowrap">The Blondie Nails</span>
+        <img src="/assets/apple-touch-icon.png" alt="" width="32" height="32" class="w-8 h-8 shrink-0 rounded-xl shadow-sm ring-1 ring-white/25" />
+        <span class="text-sm sm:text-lg font-semibold tracking-tight text-white whitespace-nowrap">The Blondie Nails</span>
       </a>
       <nav class="flex items-center gap-1.5 sm:gap-4 text-sm font-medium">
-        <a href="#work" class="text-pastel-900/70 hover:text-pastel-900 transition-colors px-2.5 py-1.5 hidden sm:inline">Work</a>
-        <a href="#estimator" class="text-pastel-900/70 hover:text-pastel-900 transition-colors px-2.5 py-1.5 hidden sm:inline">Estimator</a>
-        <a href="#price-list" class="text-pastel-900/70 hover:text-pastel-900 transition-colors px-2.5 py-1.5 hidden md:inline">Menu</a>
-        <a href="#parking" class="inline-flex items-center gap-1.5 shrink-0 bg-blush-300/90 hover:bg-blush-400/80 text-blush-700 border border-blush-400/75 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition-colors shadow-sm text-xs sm:text-sm font-semibold">
+        <a href="#work" class="text-white/80 hover:text-gold-200 transition-colors px-2.5 py-1.5 hidden sm:inline">Work</a>
+        <a href="#estimator" class="text-white/80 hover:text-gold-200 transition-colors px-2.5 py-1.5 hidden sm:inline">Estimator</a>
+        <a href="#price-list" class="text-white/80 hover:text-gold-200 transition-colors px-2.5 py-1.5 hidden md:inline">Menu</a>
+        <a href="#parking" class="inline-flex items-center gap-1.5 shrink-0 bg-berry-600 hover:bg-berry-700 text-white border border-gold-300/45 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition-colors shadow-sm text-xs sm:text-sm font-semibold">
           <i data-lucide="car" class="w-3.5 h-3.5"></i>
           <span>Parking</span>
         </a>
-        <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 shrink-0 bg-blush-600 hover:bg-blush-700 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full transition-colors shadow-sm text-xs sm:text-sm">
+        <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 shrink-0 bg-tree-600 hover:bg-tree-700 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full transition-colors shadow-sm text-xs sm:text-sm">
           <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
           <span>Book</span>
         </a>
@@ -211,41 +228,41 @@
     </div>
   </header>
 
-  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-16 sm:space-y-24">
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-16 sm:space-y-24">
 
     <!-- Sleek Hero Section -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
       <div class="lg:col-span-6 space-y-6">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pastel-200 text-pastel-700 text-xs font-medium">
-            <i data-lucide="train-front" class="w-3.5 h-3.5 text-pastel-600"></i>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 text-pastel-700 border border-white/90 text-xs font-medium shadow-sm">
+            <i data-lucide="train-front" class="w-3.5 h-3.5 text-tree-600"></i>
             <span>Malden, MA · Next to Orange Line</span>
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pastel-600 text-white text-xs font-semibold shadow-sm">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-berry-700 text-white text-xs font-semibold shadow-sm">
             <i data-lucide="banknote" class="w-3.5 h-3.5"></i>
             <span>Cash Only</span>
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300/80 text-xs font-semibold shadow-sm">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50/95 text-emerald-800 border border-emerald-300/80 text-xs font-semibold shadow-sm">
             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
             <span>Free Removal · Foreign or Our Set</span>
           </span>
         </div>
 
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-pastel-900 leading-[1.08]">
-          Modern, custom nails from <span class="text-pastel-600">$25</span>.
+          Modern, custom nails from <span class="text-berry-700">$25</span>.
         </h1>
 
-        <p class="text-pastel-900/70 text-base sm:text-lg leading-relaxed max-w-xl">
+        <p class="text-pastel-900/80 text-base sm:text-lg leading-relaxed max-w-xl">
           One-on-one home studio appointments in Malden, steps from the MBTA Orange Line. Scroll to explore recent sets, build an instant price estimate, and book on Google Calendar.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#work" class="inline-flex items-center gap-2 bg-blush-600 hover:bg-blush-700 text-white font-medium px-6 py-3.5 rounded-full shadow-sm transition-colors text-sm sm:text-base">
+          <a href="#work" class="inline-flex items-center gap-2 bg-tree-600 hover:bg-tree-700 text-white font-medium px-6 py-3.5 rounded-full shadow-sm transition-colors text-sm sm:text-base">
             <span>View My Work</span>
             <i data-lucide="arrow-down" class="w-4 h-4"></i>
           </a>
-          <a href="#estimator" class="inline-flex items-center gap-2 bg-blush-100 hover:bg-blush-200 text-blush-700 border border-blush-300 font-medium px-6 py-3.5 rounded-full transition-colors text-sm sm:text-base">
-            <i data-lucide="calculator" class="w-4 h-4 text-blush-600"></i>
+          <a href="#estimator" class="inline-flex items-center gap-2 bg-tree-100 hover:bg-tree-200 text-tree-700 border border-tree-300 font-medium px-6 py-3.5 rounded-full transition-colors text-sm sm:text-base">
+            <i data-lucide="calculator" class="w-4 h-4 text-tree-600"></i>
             <span>Estimate Price</span>
           </a>
         </div>
@@ -254,7 +271,7 @@
       <div class="lg:col-span-6">
         <!-- Semi-stacked studio photos -->
         <div class="relative w-full aspect-[16/13] sm:aspect-[16/12]">
-          <div class="absolute top-0 left-0 w-[72%] -rotate-2 rounded-[1.85rem] bg-white/85 p-1.5 shadow-[0_18px_40px_-18px_rgba(20,20,24,0.28)] transition-transform duration-500 hover:rotate-0 hover:z-20">
+          <div class="absolute top-0 left-0 w-[72%] -rotate-2 rounded-[1.85rem] bg-white/90 p-1.5 shadow-[0_18px_40px_-18px_rgba(11,38,24,0.34)] transition-transform duration-500 hover:rotate-0 hover:z-20">
             <div class="sleek-card rounded-3xl overflow-hidden bg-pastel-100 aspect-[4/3]">
               <img
                 src="/assets/hero-studio-desk.jpg"
@@ -265,7 +282,7 @@
               />
             </div>
           </div>
-          <div class="absolute bottom-0 right-0 w-[64%] z-10 rotate-3 rounded-[1.85rem] bg-white/85 p-1.5 shadow-[0_28px_56px_-18px_rgba(20,20,24,0.34)] transition-transform duration-500 hover:rotate-0">
+          <div class="absolute bottom-0 right-0 w-[64%] z-10 rotate-3 rounded-[1.85rem] bg-white/90 p-1.5 shadow-[0_28px_56px_-18px_rgba(11,38,24,0.42)] transition-transform duration-500 hover:rotate-0">
             <div class="sleek-card rounded-3xl overflow-hidden bg-pastel-100 aspect-[4/3]">
               <img
                 src="/assets/hero-studio-gels.jpg"
@@ -281,13 +298,13 @@
     </section>
 
     <!-- Scroll Portfolio Showcase -->
-    <section id="work" class="scroll-mt-24 space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-pastel-200 pb-5">
+    <section id="work" class="scroll-mt-28 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/60 pb-5">
         <div class="space-y-1.5">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pastel-600">Portfolio</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-berry-700">Portfolio</p>
           <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-pastel-900">Recent Sets</h2>
         </div>
-        <p class="text-sm text-pastel-900/65 max-w-md">
+        <p class="text-sm text-pastel-900/75 max-w-md">
           Real client sets done in the studio. Tap any photo to zoom in, or load a similar style into the price estimator.
         </p>
       </div>
@@ -315,7 +332,7 @@
               </div>
               <h3 class="text-lg font-semibold text-pastel-900 pt-1">Icy Glitter Ombré &amp; Sage Tips</h3>
             </div>
-            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="gelx" data-addons="design10,extracolor">
+            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-tree-100 hover:bg-tree-200 text-tree-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="gelx" data-addons="design10,extracolor">
               <span>Estimate Similar ($60)</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
@@ -345,7 +362,7 @@
               </div>
               <h3 class="text-lg font-semibold text-pastel-900 pt-1">Pink Aura &amp; Chrome Star Set</h3>
             </div>
-            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="gelx" data-addons="design10,extracolor" data-fingers="fingers5to10">
+            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-tree-100 hover:bg-tree-200 text-tree-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="gelx" data-addons="design10,extracolor" data-fingers="fingers5to10">
               <span>Estimate Similar ($70)</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
@@ -374,7 +391,7 @@
               </div>
               <h3 class="text-lg font-semibold text-pastel-900 pt-1">Builder Gel French Tips</h3>
             </div>
-            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="builder" data-addons="extracolor">
+            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-tree-100 hover:bg-tree-200 text-tree-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="builder" data-addons="extracolor">
               <span>Estimate Similar ($50)</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
@@ -403,7 +420,7 @@
               </div>
               <h3 class="text-lg font-semibold text-pastel-900 pt-1">Blush Pink Chrome Set</h3>
             </div>
-            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="" data-addons="extracolor">
+            <button type="button" class="estimate-preset shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-tree-100 hover:bg-tree-200 text-tree-700 text-xs font-semibold transition-colors" data-base="solid" data-enh="" data-addons="extracolor">
               <span>Estimate Similar ($35)</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
@@ -413,10 +430,10 @@
     </section>
 
     <!-- Interactive Price Estimator -->
-    <section id="estimator" class="scroll-mt-24 space-y-8 glass-panel rounded-[2rem] p-6 sm:p-10">
+    <section id="estimator" class="scroll-mt-28 space-y-8 glass-panel rounded-[2rem] p-6 sm:p-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div class="space-y-1.5">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pastel-600">Interactive Menu</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-berry-700">Interactive Menu</p>
           <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-pastel-900">Build Your Estimate</h2>
         </div>
         <p class="text-sm text-pastel-900/65 max-w-md">
@@ -470,13 +487,13 @@
           </div>
         </div>
 
-        <aside class="lg:col-span-5 sleek-card rounded-3xl p-6 sm:p-8 lg:sticky lg:top-24 space-y-5">
+        <aside class="lg:col-span-5 sleek-card rounded-3xl p-6 sm:p-8 lg:sticky lg:top-28 space-y-5">
           <div class="flex items-center justify-between border-b border-pastel-200 pb-4">
             <div>
-              <p class="text-xs uppercase tracking-widest text-pastel-600 font-semibold">Live Summary</p>
+              <p class="text-xs uppercase tracking-widest text-berry-700 font-semibold">Live Summary</p>
               <h3 class="text-2xl font-semibold text-pastel-900">Your Set</h3>
             </div>
-            <button id="reset-btn" type="button" class="text-xs font-medium text-blush-600 hover:text-blush-700 underline underline-offset-4 px-2 py-1">
+            <button id="reset-btn" type="button" class="text-xs font-medium text-tree-600 hover:text-tree-700 underline underline-offset-4 px-2 py-1">
               Reset
             </button>
           </div>
@@ -485,26 +502,26 @@
 
           <div class="pt-4 border-t border-pastel-200 flex items-baseline justify-between">
             <span class="text-sm font-medium text-pastel-900/80">Estimated Total</span>
-            <span id="total-price" class="text-4xl font-semibold tracking-tight text-pastel-900">$25</span>
+            <span id="total-price" class="text-4xl font-semibold tracking-tight text-tree-700">$25</span>
           </div>
 
           <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-pastel-200/80 border border-pastel-300 text-pastel-900 text-xs font-semibold">
-            <i data-lucide="banknote" class="w-4 h-4 text-pastel-600 shrink-0"></i>
+            <i data-lucide="banknote" class="w-4 h-4 text-berry-700 shrink-0"></i>
             <span>Cash Only — please bring cash to your appointment.</span>
           </div>
 
-          <p class="text-xs text-pastel-900/60 leading-relaxed">
+          <p class="text-xs text-pastel-900/65 leading-relaxed">
             Final pricing may vary slightly depending on nail art complexity.
           </p>
 
           <div class="space-y-2.5 pt-1">
-            <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-blush-600 hover:bg-blush-700 text-white font-medium px-5 py-3.5 rounded-full shadow-sm transition-colors text-sm">
+            <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-tree-600 hover:bg-tree-700 text-white font-medium px-5 py-3.5 rounded-full shadow-sm transition-colors text-sm">
               <i data-lucide="calendar" class="w-4 h-4"></i>
               <span>Book This Set on Google Calendar</span>
               <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80"></i>
             </a>
-            <button id="copy-estimate-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-blush-100 hover:bg-blush-200 text-blush-700 border border-blush-300 font-medium px-5 py-2.5 rounded-full transition-colors text-sm">
-              <i data-lucide="copy" class="w-4 h-4 text-blush-600"></i>
+            <button id="copy-estimate-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-tree-100 hover:bg-tree-200 text-tree-700 border border-tree-300 font-medium px-5 py-2.5 rounded-full transition-colors text-sm">
+              <i data-lucide="copy" class="w-4 h-4 text-tree-600"></i>
               <span>Copy Estimate to Clipboard</span>
             </button>
           </div>
@@ -513,11 +530,11 @@
     </section>
 
     <!-- Sleek Modern Price List -->
-    <section id="price-list" class="scroll-mt-24">
+    <section id="price-list" class="scroll-mt-28">
       <div class="sleek-card rounded-3xl p-7 sm:p-12 max-w-3xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-6 border-b border-pastel-200">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pastel-600">Service Menu</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-berry-700">Service Menu</p>
             <h2 class="text-3xl font-semibold tracking-tight text-pastel-900 mt-1">Price List</h2>
           </div>
           <span class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-pastel-200 text-pastel-700 text-xs font-semibold">
@@ -575,14 +592,14 @@
     </section>
 
     <!-- Parking Info Section -->
-    <section id="parking" class="scroll-mt-24">
+    <section id="parking" class="scroll-mt-28">
       <div class="sleek-card rounded-3xl p-7 sm:p-10 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div class="space-y-2">
-            <div class="w-11 h-11 rounded-2xl bg-pastel-200 flex items-center justify-center text-pastel-600">
+            <div class="w-11 h-11 rounded-2xl bg-tree-100 flex items-center justify-center text-tree-700">
               <i data-lucide="car" class="w-5 h-5"></i>
             </div>
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pastel-600 pt-1">Getting Here</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-berry-700 pt-1">Getting Here</p>
             <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-pastel-900">Parking Info</h2>
           </div>
           <p class="text-sm sm:text-base text-pastel-900/70 max-w-md">
@@ -592,18 +609,18 @@
 
         <div id="parking-options" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
 
-        <div id="parking-address-panel" class="hidden rounded-2xl bg-white/75 border border-pastel-200 p-5 sm:p-6 flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div id="parking-address-panel" class="hidden rounded-2xl bg-white/80 border border-pastel-200 p-5 sm:p-6 flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1 min-w-0">
-            <p id="parking-selected-name" class="text-xs font-semibold uppercase tracking-[0.16em] text-pastel-600"></p>
+            <p id="parking-selected-name" class="text-xs font-semibold uppercase tracking-[0.16em] text-berry-700"></p>
             <p id="parking-selected-address" class="text-base sm:text-lg font-semibold text-pastel-900 break-words"></p>
             <p id="parking-selected-note" class="text-xs sm:text-sm text-pastel-900/65"></p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button id="copy-parking-address-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-700 font-medium text-sm transition-colors">
-              <i data-lucide="copy" class="w-4 h-4 text-blush-600"></i>
+            <button id="copy-parking-address-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-tree-100 hover:bg-tree-200 text-tree-700 font-medium text-sm transition-colors">
+              <i data-lucide="copy" class="w-4 h-4 text-tree-600"></i>
               <span>Copy Address</span>
             </button>
-            <a id="parking-maps-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-blush-600 hover:bg-blush-700 text-white font-medium text-sm transition-colors shadow-sm">
+            <a id="parking-maps-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-tree-600 hover:bg-tree-700 text-white font-medium text-sm transition-colors shadow-sm">
               <i data-lucide="map-pin" class="w-4 h-4"></i>
               <span>Open in Google Maps</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
@@ -614,10 +631,10 @@
     </section>
 
     <!-- Booking & Location Section -->
-    <section id="book" class="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section id="book" class="scroll-mt-28 grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="sleek-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 bg-gradient-to-br from-white to-pastel-100">
         <div class="space-y-3">
-          <div class="w-11 h-11 rounded-2xl bg-pastel-200 flex items-center justify-center text-pastel-600">
+          <div class="w-11 h-11 rounded-2xl bg-berry-100 flex items-center justify-center text-berry-700">
             <i data-lucide="calendar-heart" class="w-5 h-5"></i>
           </div>
           <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-pastel-900">Book Your Appointment</h2>
@@ -626,7 +643,7 @@
           </p>
         </div>
 
-        <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-blush-600 hover:bg-blush-700 text-white font-medium px-6 py-3.5 rounded-full shadow-sm transition-colors text-sm sm:text-base">
+        <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-tree-600 hover:bg-tree-700 text-white font-medium px-6 py-3.5 rounded-full shadow-sm transition-colors text-sm sm:text-base">
           <i data-lucide="calendar" class="w-4 h-4"></i>
           <span>Open Google Calendar Booking</span>
           <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
@@ -635,36 +652,36 @@
 
       <div class="sleek-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6">
         <div class="space-y-4">
-          <div class="w-11 h-11 rounded-2xl bg-pastel-200 flex items-center justify-center text-pastel-600">
+          <div class="w-11 h-11 rounded-2xl bg-tree-100 flex items-center justify-center text-tree-700">
             <i data-lucide="map-pin" class="w-5 h-5"></i>
           </div>
           <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-pastel-900">Location &amp; Contact</h2>
           <ul class="space-y-3 text-sm sm:text-base text-pastel-900/80">
             <li class="flex items-start gap-3">
-              <i data-lucide="home" class="w-4 h-4 text-pastel-600 mt-1 shrink-0"></i>
+              <i data-lucide="home" class="w-4 h-4 text-tree-600 mt-1 shrink-0"></i>
               <span><strong>Home-Based Studio</strong> in <strong>Malden, MA</strong> — exact address is sent after booking confirmation.</span>
             </li>
             <li class="flex items-start gap-3">
-              <i data-lucide="train-front" class="w-4 h-4 text-pastel-600 mt-1 shrink-0"></i>
+              <i data-lucide="train-front" class="w-4 h-4 text-tree-600 mt-1 shrink-0"></i>
               <span><strong>Next to Orange Line:</strong> Easy MBTA access from Boston &amp; Malden Center.</span>
             </li>
             <li class="flex items-start gap-3">
-              <i data-lucide="phone" class="w-4 h-4 text-pastel-600 mt-1 shrink-0"></i>
-              <span>Text or call: <a href="tel:+16177776981" class="font-semibold text-pastel-700 hover:underline">+1 (617) 777-6981</a></span>
+              <i data-lucide="phone" class="w-4 h-4 text-berry-700 mt-1 shrink-0"></i>
+              <span>Text or call: <a href="tel:+16177776981" class="font-semibold text-tree-700 hover:underline">+1 (617) 777-6981</a></span>
             </li>
             <li class="flex items-start gap-3">
-              <i data-lucide="instagram" class="w-4 h-4 text-pastel-600 mt-1 shrink-0"></i>
-              <span>Instagram: <a href="https://www.instagram.com/theblondie.nails/" target="_blank" rel="noopener noreferrer" class="font-semibold text-pastel-700 hover:underline">@theblondie.nails</a></span>
+              <i data-lucide="instagram" class="w-4 h-4 text-berry-700 mt-1 shrink-0"></i>
+              <span>Instagram: <a href="https://www.instagram.com/theblondie.nails/" target="_blank" rel="noopener noreferrer" class="font-semibold text-tree-700 hover:underline">@theblondie.nails</a></span>
             </li>
           </ul>
         </div>
         <div class="flex flex-wrap gap-2.5 pt-2">
-          <a href="sms:+16177776981" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-700 font-medium text-sm transition-colors">
-            <i data-lucide="message-circle" class="w-4 h-4 text-blush-600"></i>
+          <a href="sms:+16177776981" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-tree-100 hover:bg-tree-200 text-tree-700 font-medium text-sm transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4 text-tree-600"></i>
             <span>Text Inspo</span>
           </a>
-          <a href="https://www.instagram.com/theblondie.nails/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-700 font-medium text-sm transition-colors">
-            <i data-lucide="instagram" class="w-4 h-4 text-blush-600"></i>
+          <a href="https://www.instagram.com/theblondie.nails/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-tree-100 hover:bg-tree-200 text-tree-700 font-medium text-sm transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4 text-tree-600"></i>
             <span>Follow @theblondie.nails</span>
           </a>
         </div>
@@ -673,8 +690,8 @@
 
   </main>
 
-  <footer class="border-t border-pastel-200 mt-16 py-8 text-center text-xs sm:text-sm text-pastel-900/60 bg-pastel-100/50">
-    <p class="font-semibold text-pastel-900 mb-1">The Blondie Nails</p>
+  <footer class="relative z-10 border-t border-gold-400/35 mt-16 py-8 text-center text-xs sm:text-sm text-white/80 bg-tree-900/90">
+    <p class="font-semibold text-gold-200 mb-1">The Blondie Nails</p>
     <p>Malden, MA · Next to the Orange Line · Cash Only · +1 (617) 777-6981 · @theblondie.nails</p>
   </footer>
 
@@ -819,11 +836,11 @@
 
       const badgeHtml = originalPrice
         ? `<span class="price-badge deal-badge shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 tabular-nums"><span class="line-through opacity-60 font-normal">$${originalPrice}</span><span>$0</span></span>`
-        : `<span class="price-badge shrink-0 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blush-200/90 text-blush-700">${prefix}${price}</span>`;
+        : `<span class="price-badge shrink-0 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tree-200/90 text-tree-700">${prefix}${price}</span>`;
 
       if (isRound) {
         btn.innerHTML = `
-          <span class="radio-ring relative z-10 w-4 h-4 rounded-full border-2 border-blush-400 flex items-center justify-center shrink-0 transition-colors">
+          <span class="radio-ring relative z-10 w-4 h-4 rounded-full border-2 border-tree-400 flex items-center justify-center shrink-0 transition-colors">
             <span class="radio-dot w-2 h-2 rounded-full bg-white scale-0 opacity-0 transition-all duration-200"></span>
           </span>
           <div class="relative z-10 flex-1 min-w-0">
@@ -973,8 +990,8 @@
           badge.classList.toggle('text-emerald-800', !isSelected);
           badge.classList.toggle('border-emerald-200', !isSelected);
         } else {
-          badge.classList.toggle('bg-blush-200/90', !isSelected);
-          badge.classList.toggle('text-blush-700', !isSelected);
+          badge.classList.toggle('bg-tree-200/90', !isSelected);
+          badge.classList.toggle('text-tree-700', !isSelected);
         }
       }
       if (note) {
@@ -1149,7 +1166,7 @@
         btn.setAttribute('aria-pressed', 'false');
         btn.className = 'menu-btn text-left px-5 py-3.5 rounded-full text-pastel-900 flex items-center gap-3';
         btn.innerHTML = `
-          <span class="radio-ring relative z-10 w-4 h-4 rounded-full border-2 border-blush-400 flex items-center justify-center shrink-0 transition-colors">
+          <span class="radio-ring relative z-10 w-4 h-4 rounded-full border-2 border-tree-400 flex items-center justify-center shrink-0 transition-colors">
             <span class="radio-dot w-2 h-2 rounded-full bg-white scale-0 opacity-0 transition-all duration-200"></span>
           </span>
           <span class="parking-btn-label relative z-10 font-semibold text-sm leading-snug"></span>
@@ -1175,8 +1192,88 @@
       }
     }
 
+    function initSnowfall() {
+      const canvas = document.getElementById('snowfall-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      const flakeCount = Math.min(120, Math.max(70, Math.floor((width * height) / 11500)));
+      const flakes = Array.from({ length: flakeCount }, (_, idx) => {
+        const layer = idx % 3;
+        const radius = layer === 0 ? 1.3 + Math.random() * 1.1 : layer === 1 ? 2.2 + Math.random() * 1.4 : 3.4 + Math.random() * 1.9;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: radius,
+          vy: layer === 0 ? 0.4 + Math.random() * 0.35 : layer === 1 ? 0.75 + Math.random() * 0.55 : 1.15 + Math.random() * 0.65,
+          vx: (Math.random() - 0.5) * 0.35,
+          phase: Math.random() * Math.PI * 2,
+          sway: 0.25 + Math.random() * 0.55,
+          alpha: layer === 0 ? 0.55 + Math.random() * 0.25 : layer === 1 ? 0.72 + Math.random() * 0.22 : 0.82 + Math.random() * 0.16,
+          soft: layer === 2
+        };
+      });
+
+      function drawFrame(tick) {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          if (!prefersReducedMotion) {
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(tick * 0.0012 + f.phase) * f.sway * 0.45;
+            if (f.y - f.r > height) {
+              f.y = -f.r * 2;
+              f.x = Math.random() * width;
+            }
+            if (f.x - f.r > width) f.x = -f.r;
+            if (f.x + f.r < 0) f.x = width + f.r;
+          }
+
+          if (f.soft) {
+            const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.6);
+            g.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
+            g.addColorStop(0.55, `rgba(242, 249, 246, ${f.alpha * 0.55})`);
+            g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r * 1.6, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        if (!prefersReducedMotion) {
+          window.requestAnimationFrame(drawFrame);
+        }
+      }
+
+      drawFrame(0);
+    }
+
     initParkingButtons();
     render();
+    initSnowfall();
     if (window.lucide) {
       lucide.createIcons();
     }
