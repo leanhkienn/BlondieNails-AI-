@@ -33,6 +33,9 @@ test('Express static server serves site assets and protects project root', async
   assert.match(html, /id="snowfall-canvas"/);
   assert.match(html, /bg-tree-600/);
   assert.match(html, /class="liquid-nav/);
+  assert.match(html, /198 Exchange St, Malden, MA 02148, United States/);
+  assert.match(html, /Gateway Garage \(0\.2 mile away\)/);
+  assert.match(html, /mapsQuery:\s*'Gateway Garage Malden'/);
 
   const cssRes = await fetch(`${baseUrl}/apple-glass.css`);
   assert.equal(cssRes.status, 200);
