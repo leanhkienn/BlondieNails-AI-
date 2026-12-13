@@ -20,6 +20,16 @@ test('Express static server serves site assets and protects project root', async
   assert.equal(homeRes.status, 200);
   const html = await homeRes.text();
   assert.match(html, /The Blondie Nails/);
+  assert.match(html, /Builder Gel French Tips/);
+  assert.match(html, /Estimate Similar \(\$50\)/);
+  assert.doesNotMatch(html, /Classic Sheer French Tips/);
+  assert.match(html, /Blush Pink Chrome Set/);
+  assert.match(html, /Estimate Similar \(\$35\)/);
+  assert.doesNotMatch(html, /Pearl Glazed Velvet Shimmer/);
+  assert.match(html, /Free Removal/);
+  assert.match(html, /Foreign or Our Set/);
+  assert.match(html, /id="removal-options"/);
+  assert.match(html, /removal-foreign.*originalPrice:\s*15/);
 
   const cssRes = await fetch(`${baseUrl}/apple-glass.css`);
   assert.equal(cssRes.status, 200);
@@ -31,6 +41,8 @@ test('Express static server serves site assets and protects project root', async
     '/assets/apple-touch-icon.png',
     '/assets/hero-studio-desk.jpg',
     '/assets/hero-studio-gels.jpg',
+    '/assets/aistudio/AF4A8A19-5BAD-409A-ADF6-56DD9A6380FA_9476c56d.jpeg',
+    '/assets/aistudio/81F7E1A8-6DB7-4383-8F64-96CBDE33EA43_07bc7d74.jpeg',
   ]) {
     const res = await fetch(`${baseUrl}${asset}`);
     assert.equal(res.status, 200, `Expected 200 for ${asset}`);
