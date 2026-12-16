@@ -36,12 +36,18 @@ test('Express static server serves site assets and protects project root', async
   assert.match(html, /198 Exchange St, Malden, MA 02148, United States/);
   assert.match(html, /Gateway Garage \(0\.2 mile away\)/);
   assert.match(html, /mapsQuery:\s*'Gateway Garage Malden'/);
+  assert.doesNotMatch(html, /triggerWaterDrop/);
+  assert.doesNotMatch(html, /backdrop-blur-/);
+  assert.match(html, /visibilitychange/);
+  assert.match(html, /ctx\.drawImage\(sprite/);
 
   const cssRes = await fetch(`${baseUrl}/apple-glass.css`);
   assert.equal(cssRes.status, 200);
   const css = await cssRes.text();
   assert.match(css, /\.liquid-nav/);
   assert.match(css, /backdrop-filter:\s*blur/);
+  assert.doesNotMatch(css, /mask-composite:\s*xor/);
+  assert.doesNotMatch(css, /background-attachment:\s*fixed/);
 
   const iconRes = await fetch(`${baseUrl}/favicon.ico`);
   assert.equal(iconRes.status, 200);
