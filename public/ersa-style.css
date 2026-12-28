@@ -1,0 +1,644 @@
+/* ==========================================================================
+   The Blondie Nails — Editorial Luxury Storefront (Ersa Nails Aesthetic)
+   Crisp Pure White (#FFFFFF), Soft Alabaster (#F9F9F9), Jet Black (#000000),
+   Playfair Display serif + Nunito clean UI sans, multi-page transitions.
+   ========================================================================== */
+
+:root {
+  --ersa-white: #ffffff;
+  --ersa-alabaster: #f9f9f9;
+  --ersa-blush: #f7f4f2;
+  --ersa-black: #000000;
+  --ersa-ink: #0b0b0b;
+  --ersa-muted: #595959;
+  --ersa-subtle: #8c8c8c;
+  --ersa-border: #e8e8e8;
+  --ersa-border-strong: #141414;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--ersa-white);
+  color: var(--ersa-ink);
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, .font-serif-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Top Black Announcement Bar & Editorial Sticky Header
+   ========================================================================== */
+.ersa-announcement {
+  background-color: var(--ersa-black);
+  color: var(--ersa-white);
+  letter-spacing: 0.09em;
+}
+
+.ersa-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.ersa-nav-bar {
+  background-color: var(--ersa-white);
+  color: var(--ersa-ink);
+  border-bottom: 1px solid var(--ersa-border);
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+}
+
+/* Transparent white-ink header over the full-bleed campaign hero on Home */
+body.is-hero-overlay:not(.is-scrolled) .ersa-nav-bar {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 100%);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  color: var(--ersa-white);
+  border-bottom-color: transparent;
+}
+
+body.is-hero-overlay:not(.is-scrolled) .ersa-nav-link {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+body.is-hero-overlay:not(.is-scrolled) .ersa-nav-link:hover,
+body.is-hero-overlay:not(.is-scrolled) .ersa-nav-link.is-active {
+  color: #ffffff;
+}
+
+body.is-hero-overlay:not(.is-scrolled) .ersa-nav-link::after {
+  background-color: #ffffff;
+}
+
+body.is-hero-overlay:not(.is-scrolled) .ersa-header-icon-btn {
+  color: #ffffff;
+}
+
+body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn {
+  border-color: rgba(255, 255, 255, 0.78);
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Centered Iconic Editorial Serif Wordmark */
+.ersa-wordmark {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* Minimalist Nav Links with Crisp Underline Indicator */
+.ersa-nav-link {
+  position: relative;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #404040;
+  padding: 6px 2px;
+  transition: color 0.2s ease;
+}
+
+.ersa-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--ersa-black);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s var(--ease-editorial);
+}
+
+.ersa-nav-link:hover,
+.ersa-nav-link.is-active {
+  color: var(--ersa-black);
+}
+
+.ersa-nav-link:hover::after,
+.ersa-nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Header Book CTA (outlined subtle pill-rect matching Ersa's refined top bar) */
+.ersa-header-book-btn {
+  border: 1px solid #171717;
+  color: #0b0b0b;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ersa-header-book-btn:hover,
+.ersa-header-book-btn.is-active {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+/* ==========================================================================
+   Slide-Over Luxury Navigation Drawer (Exact Ersa Left Drawer)
+   ========================================================================== */
+#nav-drawer-backdrop {
+  background-color: rgba(0, 0, 0, 0.42);
+  transition: opacity 0.26s ease;
+}
+
+#nav-drawer-panel {
+  background-color: var(--ersa-white);
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 0.32s var(--ease-editorial);
+}
+
+#nav-drawer.is-open #nav-drawer-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   Full-Bleed Campaign Hero Banner & Carousel
+   ========================================================================== */
+.ersa-hero {
+  position: relative;
+  width: 100%;
+  height: 78vh;
+  min-height: 540px;
+  max-height: 700px;
+  overflow: hidden;
+  background-color: #1c1917;
+}
+
+.ersa-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.ersa-hero-slide.is-current {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ersa-hero-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+}
+
+@media (max-width: 639px) {
+  .ersa-hero {
+    height: 76vh;
+    min-height: 520px;
+  }
+  .ersa-hero-slide img {
+    object-position: 72% center;
+  }
+}
+
+.ersa-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 10, 9, 0.54) 0%,
+    rgba(12, 10, 9, 0.28) 48%,
+    rgba(12, 10, 9, 0.08) 100%
+  );
+}
+
+@media (max-width: 639px) {
+  .ersa-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 10, 9, 0.34) 0%,
+      rgba(12, 10, 9, 0.42) 55%,
+      rgba(12, 10, 9, 0.64) 100%
+    );
+  }
+}
+
+/* Ersa Hero Rectangular Buttons (Frosted White + Crisp Outline) */
+.ersa-btn-hero-frosted {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 224px;
+  padding: 13px 26px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.86);
+  color: #0b0b0b;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-editorial);
+}
+
+.ersa-btn-hero-frosted:hover {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ersa-btn-hero-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 224px;
+  padding: 13px 26px;
+  border-radius: 6px;
+  background-color: rgba(0, 0, 0, 0.14);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-editorial);
+}
+
+.ersa-btn-hero-outline:hover {
+  background-color: #ffffff;
+  color: #0b0b0b;
+  transform: translateY(-1px);
+}
+
+/* Hero Carousel Dots (Exact Ersa Pill + Circles) */
+.ersa-carousel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background-color: transparent;
+  transition: width 0.28s var(--ease-editorial), background-color 0.24s ease;
+}
+
+.ersa-carousel-dot.is-current {
+  width: 24px;
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+/* ==========================================================================
+   Full-Bleed Pure Black Scrolling Marquee Trust Bar
+   ========================================================================== */
+.ersa-marquee-wrap {
+  background-color: var(--ersa-black);
+  color: var(--ersa-white);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes ersaMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ersa-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ersaMarquee 36s linear infinite;
+}
+
+.ersa-marquee-wrap:hover .ersa-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Ersa Primary Black & Secondary Outlined Buttons
+   ========================================================================== */
+.ersa-btn-black {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--ersa-black);
+  color: var(--ersa-white);
+  border: 1px solid var(--ersa-black);
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.18s var(--ease-editorial);
+}
+
+.ersa-btn-black:hover {
+  background-color: #242424;
+  transform: translateY(-1px);
+}
+
+.ersa-btn-black:active {
+  transform: scale(0.985);
+}
+
+.ersa-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--ersa-white);
+  color: var(--ersa-ink);
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--ease-editorial);
+}
+
+.ersa-btn-outline:hover {
+  border-color: var(--ersa-black);
+  background-color: var(--ersa-alabaster);
+  transform: translateY(-1px);
+}
+
+.ersa-btn-outline:active {
+  transform: scale(0.985);
+}
+
+/* Underlined Editorial Action Link (Exact Ersa "SHOP THE LOOK" style) */
+.ersa-underlined-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ersa-ink);
+  border-bottom: 1px solid var(--ersa-ink);
+  padding-bottom: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.ersa-underlined-link:hover {
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   Editorial Portfolio / Product Cards & Category Tiles
+   ========================================================================== */
+.ersa-product-card .ersa-card-media {
+  background-color: var(--ersa-blush);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ersa-product-card img {
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.ersa-product-card:hover img {
+  transform: scale(1.04);
+}
+
+.ersa-card-tag {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #111111;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.ersa-category-tile img {
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.ersa-category-tile:hover img {
+  transform: scale(1.045);
+}
+
+/* ==========================================================================
+   Interactive Estimator & Parking Option Buttons (Clean Monochrome Luxury)
+   ========================================================================== */
+.menu-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ersa-white);
+  color: var(--ersa-ink);
+  border: 1px solid #e2e2e2;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.18s var(--ease-editorial),
+    box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-btn:hover {
+  border-color: #171717;
+  background-color: #fafafa;
+  transform: translateY(-1px);
+}
+
+.menu-btn:active {
+  transform: scale(0.985);
+}
+
+.menu-btn.is-selected {
+  background-color: var(--ersa-black);
+  color: var(--ersa-white);
+  border-color: var(--ersa-black);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.45);
+}
+
+.menu-btn .price-badge {
+  background-color: #f3f3f3;
+  color: #111111;
+  border: 1px solid #e5e5e5;
+}
+
+.menu-btn.is-selected .price-badge {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.menu-btn .deal-badge {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.menu-btn.is-selected .deal-badge {
+  background-color: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0;
+  border-color: rgba(110, 231, 183, 0.45);
+}
+
+.menu-btn .sub-note {
+  color: var(--ersa-muted);
+}
+
+.menu-btn.is-selected .sub-note {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.menu-btn.is-selected .radio-ring {
+  border-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.menu-btn.is-selected .radio-dot {
+  background-color: #ffffff !important;
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Multi-Page View Stage & Smooth Editorial Transitions
+   ========================================================================== */
+#page-stage {
+  position: relative;
+  min-height: calc(100vh - 220px);
+  overflow-x: clip;
+}
+
+.page-view {
+  display: none;
+}
+
+.page-view.is-active {
+  display: block;
+}
+
+/* Interior pages need top spacing below the fixed header (announcement 32px + nav 64px) */
+.page-view:not([data-page="home"]) {
+  padding-top: 112px;
+}
+
+@keyframes ersaEnterRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ersaEnterLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ersaEnterUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-view.enter-right {
+  animation: ersaEnterRight 0.36s var(--ease-editorial) both;
+}
+
+.page-view.enter-left {
+  animation: ersaEnterLeft 0.36s var(--ease-editorial) both;
+}
+
+.page-view.enter-up {
+  animation: ersaEnterUp 0.38s var(--ease-editorial) both;
+}
+
+/* ==========================================================================
+   Pre-Footer Rounded Notch + Pure Black Multi-Column Footer (Signature Ersa)
+   ========================================================================== */
+.ersa-footer-shell {
+  background-color: var(--ersa-black);
+  color: var(--ersa-white);
+}
+
+.ersa-prefooter-notch {
+  background-color: var(--ersa-alabaster);
+  color: var(--ersa-ink);
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+}
+
+/* Lightbox & Toast */
+#lightbox {
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+#toast {
+  background-color: var(--ersa-black);
+  color: var(--ersa-white);
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* Focus Accessibility Rings */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+.ersa-footer-shell a:focus-visible,
+.ersa-footer-shell button:focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ersa-marquee-track {
+    animation: none !important;
+  }
+  .page-view.enter-right,
+  .page-view.enter-left,
+  .page-view.enter-up {
+    animation: none !important;
+  }
+}

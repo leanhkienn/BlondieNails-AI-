@@ -61,16 +61,20 @@ test('Express static server serves multi-page routes, assets, and protects proje
   const homeRes = await fetch(`${baseUrl}/`);
   const html = await homeRes.text();
   assert.match(html, /The Blondie Nails/);
+  assert.match(html, /Playfair Display/);
+  assert.match(html, /Nunito/);
+  assert.match(html, /\/ersa-style\.css/);
+  assert.match(html, /ersa-hero/);
+  assert.match(html, /ersa-marquee-wrap/);
+  assert.match(html, /ersa-footer-shell/);
+  assert.match(html, /id="nav-drawer"/);
+  assert.match(html, /Icy Glitter Ombré & Sage Tips/);
+  assert.match(html, /Pink Aura & Chrome Star Set/);
   assert.match(html, /Builder Gel French Tips/);
-  assert.match(html, /Estimate Similar \(\$50\)/);
   assert.match(html, /Blush Pink Chrome Set/);
-  assert.match(html, /Estimate Similar \(\$35\)/);
   assert.match(html, /Free Removal/);
   assert.match(html, /Foreign or Our Set/);
   assert.match(html, /id="removal-options"/);
-  assert.match(html, /id="newyear-canvas"/);
-  assert.match(html, /id="nav-water-droplet"/);
-  assert.match(html, /id="nav-water-wake"/);
   assert.match(html, /data-page="home"/);
   assert.match(html, /data-page="work"/);
   assert.match(html, /data-page="estimator"/);
@@ -82,18 +86,16 @@ test('Express static server serves multi-page routes, assets, and protects proje
   assert.match(html, /mapsQuery:\s*'Gateway Garage Malden'/);
   assert.doesNotMatch(html, /triggerWaterDrop/);
   assert.doesNotMatch(html, /backdrop-blur-/);
-  assert.match(html, /visibilitychange/);
-  assert.match(html, /ctx\.drawImage\(p\.sprite/);
 
-  const cssRes = await fetch(`${baseUrl}/apple-glass.css`);
+  const cssRes = await fetch(`${baseUrl}/ersa-style.css`);
   assert.equal(cssRes.status, 200);
   const css = await cssRes.text();
-  assert.match(css, /\.liquid-nav/);
-  assert.match(css, /#nav-water-droplet/);
-  assert.match(css, /pageEnterFromRight/);
-  assert.match(css, /cardDropletBloom/);
-  assert.match(css, /cubic-bezier\(0\.34,\s*1\.56,\s*0\.64,\s*1\)/);
-  assert.match(css, /backdrop-filter:\s*blur/);
+  assert.match(css, /\.ersa-announcement/);
+  assert.match(css, /\.ersa-hero/);
+  assert.match(css, /\.ersa-marquee-wrap/);
+  assert.match(css, /\.ersa-prefooter-notch/);
+  assert.match(css, /\.ersa-footer-shell/);
+  assert.match(css, /ersaEnterRight/);
   assert.doesNotMatch(css, /mask-composite:\s*xor/);
   assert.doesNotMatch(css, /background-attachment:\s*fixed/);
 
@@ -104,6 +106,9 @@ test('Express static server serves multi-page routes, assets, and protects proje
   assert.equal(iconRes.status, 200);
 
   for (const asset of [
+    '/assets/blondie-editorial-hero.jpg',
+    '/assets/work-icy-glitter-sage.png',
+    '/assets/work-pink-aura-chrome.png',
     '/assets/apple-touch-icon.png',
     '/assets/hero-studio-desk.jpg',
     '/assets/hero-studio-gels.jpg',
