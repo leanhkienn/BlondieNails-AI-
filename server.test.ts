@@ -11,7 +11,7 @@ import {
 } from './public/liquid-router.js';
 
 test('liquid-router resolves paths, legacy hashes, directions, and droplet flight physics', () => {
-  assert.equal(PAGE_ROUTES.length, 6);
+  assert.equal(PAGE_ROUTES.length, 7);
   assert.equal(resolvePageFromLocation('/'), 'home');
   assert.equal(resolvePageFromLocation('/work'), 'work');
   assert.equal(resolvePageFromLocation('/work/'), 'work');
@@ -19,6 +19,7 @@ test('liquid-router resolves paths, legacy hashes, directions, and droplet fligh
   assert.equal(resolvePageFromLocation('/menu'), 'menu');
   assert.equal(resolvePageFromLocation('/parking'), 'parking');
   assert.equal(resolvePageFromLocation('/book'), 'book');
+  assert.equal(resolvePageFromLocation('/insights'), 'insights');
   assert.equal(resolvePageFromLocation('/', '#price-list'), 'menu');
   assert.equal(resolvePageFromLocation('/', '#parking'), 'parking');
   assert.equal(resolvePageFromLocation('/unknown'), 'home');
@@ -109,7 +110,10 @@ test('Express static server serves multi-page routes, assets, and protects proje
   assert.equal(iconRes.status, 200);
 
   for (const asset of [
-    '/assets/blondie-editorial-hero.jpg',
+    '/assets/aistudio/IMG_6241_0084971b.mov',
+    '/assets/aistudio/IMG_6241_0084971b.mp4',
+    '/assets/aistudio/IMG_6241_0084971b.webm',
+    '/assets/aistudio/IMG_6241_0084971b_poster.jpg',
     '/assets/work-icy-glitter-sage.png',
     '/assets/work-pink-aura-chrome.png',
     '/assets/apple-touch-icon.png',
@@ -125,14 +129,33 @@ test('Express static server serves multi-page routes, assets, and protects proje
     assert.equal(res.status, 200, `Expected 200 for ${asset}`);
   }
 
+  assert.match(html, /id="hero-featured-video"/);
+  assert.match(html, /\/assets\/aistudio\/IMG_6241_0084971b\.mov/);
+  assert.match(html, /Affordable Nails/);
+  assert.doesNotMatch(html, /Private Nails, Affordable Luxury/);
+  assert.doesNotMatch(html, /blondie-editorial-hero\.jpg/);
+
   const mapsConfigRes = await fetch(`${baseUrl}/api/maps-config`);
   assert.equal(mapsConfigRes.status, 200);
   assert.equal(mapsConfigRes.headers.get('cache-control'), 'no-store');
   const mapsConfig = (await mapsConfigRes.json()) as { apiKey: string };
   assert.equal(typeof mapsConfig.apiKey, 'string');
   assert.match(html, /id="parking-map"/);
+  assert.match(html, /id="insights"/);
   assert.match(html, /gmp_mcp_codeassist_v1_aistudio/);
   assert.doesNotMatch(html, /gmp_git_agentskills_v1/);
+
+  const fbConfigRes = await fetch(`${baseUrl}/firebase-applet-config.json`);
+  assert.equal(fbConfigRes.status, 200);
+  assert.equal(fbConfigRes.headers.get('cache-control'), 'no-store');
+  const fbConfig = (await fbConfigRes.json()) as { projectId: string; firestoreDatabaseId: string };
+  assert.equal(fbConfig.projectId, 'zippy-abode-gdrm3');
+  assert.ok(fbConfig.firestoreDatabaseId.length > 0);
+
+  for (const mod of ['/click-analytics.js', '/firebase-tracker.js']) {
+    const modRes = await fetch(`${baseUrl}${mod}`);
+    assert.equal(modRes.status, 200, `Expected 200 for ${mod}`);
+  }
 
   for (const blocked of ['/package.json', '/server.js', '/.env.example']) {
     const res = await fetch(`${baseUrl}${blocked}`);

@@ -1,0 +1,227 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Primitive Helpers
+    // =========================================================================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'lekien418@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCategory(val) {
+      return val is string && val in ['tab', 'section', 'button', 'link', 'card', 'map'];
+    }
+
+    function isValidSection(val) {
+      return val is string && val in [
+        'header',
+        'drawer',
+        'home',
+        'work',
+        'estimator',
+        'menu',
+        'parking',
+        'book',
+        'footer',
+        'lightbox'
+      ];
+    }
+
+    function isValidRoute(val) {
+      return val is string && val.size() >= 1 && val.size() <= 40 && val.matches('^/[a-z0-9\\-/]*$');
+    }
+
+    function isValidViewport(val) {
+      return val is string && val in ['mobile', 'tablet', 'desktop'];
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints (Synchronized with firebase-blueprint.json)
+    // =========================================================================
+    function isValidClickCounter(data, docId) {
+      return data.keys().hasAll([
+          'elementId',
+          'label',
+          'category',
+          'section',
+          'route',
+          'clickCount',
+          'createdAt',
+          'lastClickedAt'
+        ])
+        && data.keys().hasOnly([
+          'elementId',
+          'label',
+          'category',
+          'section',
+          'route',
+          'clickCount',
+          'createdAt',
+          'lastClickedAt'
+        ])
+        && isValidId(data.elementId)
+        && data.elementId == docId
+        && data.label is string
+        && data.label.size() >= 1
+        && data.label.size() <= 120
+        && isValidCategory(data.category)
+        && isValidSection(data.section)
+        && isValidRoute(data.route)
+        && data.clickCount is int
+        && data.clickCount >= 1
+        && data.clickCount <= 100000000
+        && data.createdAt is timestamp
+        && data.lastClickedAt is timestamp;
+    }
+
+    function isValidClickEvent(data) {
+      return data.keys().hasAll([
+          'elementId',
+          'label',
+          'category',
+          'section',
+          'route',
+          'viewport',
+          'clickedAt'
+        ])
+        && data.keys().hasOnly([
+          'elementId',
+          'label',
+          'category',
+          'section',
+          'route',
+          'viewport',
+          'clickedAt'
+        ])
+        && isValidId(data.elementId)
+        && data.label is string
+        && data.label.size() >= 1
+        && data.label.size() <= 120
+        && isValidCategory(data.category)
+        && isValidSection(data.section)
+        && isValidRoute(data.route)
+        && isValidViewport(data.viewport)
+        && data.clickedAt is timestamp;
+    }
+
+    function isValidAdmin(data, adminUid) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == adminUid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && data.role == 'admin'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection Rules (Ordered: Auth -> Static Validation -> DB Lookups)
+    // =========================================================================
+
+    // Aggregated click counts per tab, section, button, link, card, or map pin
+    match /clickCounters/{elementId} {
+      allow get: if isVerifiedUser() && isValidId(elementId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(elementId)
+        && isValidClickCounter(incoming(), elementId)
+        && incoming().clickCount == 1
+        && incoming().createdAt == request.time
+        && incoming().lastClickedAt == request.time;
+
+      allow update: if isValidId(elementId)
+        && isValidClickCounter(incoming(), elementId)
+        && incoming().elementId == existing().elementId
+        && incoming().createdAt == existing().createdAt
+        && incoming().lastClickedAt == request.time
+        && (
+          // Action: Visitor atomic click increment (only clickCount & lastClickedAt may change)
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['clickCount', 'lastClickedAt'])
+            && incoming().clickCount == existing().clickCount + 1
+          )
+          // Action: Verified admin metadata correction
+          || (
+            isVerifiedUser()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'category', 'section', 'route', 'lastClickedAt'])
+            && isAdmin()
+          )
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(elementId) && isAdmin();
+    }
+
+    // Immutable anonymous click telemetry events
+    match /clickEvents/{eventId} {
+      allow get: if isVerifiedUser() && isValidId(eventId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(eventId)
+        && isValidClickEvent(incoming())
+        && incoming().clickedAt == request.time;
+
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(eventId) && isAdmin();
+    }
+
+    // Trusted studio administrator registry
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(adminUid)
+        && isValidAdmin(incoming(), adminUid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedUser()
+        && isValidId(adminUid)
+        && isValidAdmin(incoming(), adminUid)
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+        && isAdmin();
+
+      allow delete: if isVerifiedUser() && isValidId(adminUid) && adminUid != request.auth.uid && isAdmin();
+    }
+  }
+}

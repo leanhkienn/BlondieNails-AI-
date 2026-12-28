@@ -128,12 +128,16 @@
         </nav>
       </div>
 
-      <div class="space-y-4 border-t border-[#eaeaea] pt-5">
+      <div class="space-y-3 border-t border-[#eaeaea] pt-5">
         <p class="text-xs text-neutral-500 leading-relaxed">
           Malden, MA · Next to Orange Line · Cash Only · Free Removal Included
         </p>
-        <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="ersa-btn-black w-full py-3 px-4">
+        <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" data-track-id="btn_drawer_book_calendar" data-track-label="Drawer: Book on Google Calendar" data-track-category="button" class="ersa-btn-black w-full py-3 px-4">
           <span>Book on Google Calendar</span>
+        </a>
+        <a href="/insights" data-route="insights" data-track-ignore="true" class="flex items-center justify-center gap-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-500 hover:text-black transition-colors">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+          <span>Owner Click Insights</span>
         </a>
       </div>
     </aside>
@@ -151,17 +155,26 @@
       <div class="ersa-hero" aria-label="Featured studio collections">
         <!-- Slide 1 -->
         <div class="ersa-hero-slide is-current" data-slide="0">
-          <img
-            src="/assets/blondie-editorial-hero.jpg"
-            alt="Elegant manicured hands showcasing glossy sheer pink micro-French gel nails"
-            fetchpriority="high"
-          />
+          <video
+            id="hero-featured-video"
+            poster="/assets/aistudio/IMG_6241_0084971b_poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-label="Velvet olive magnetic cat eye gel nails glistening at The Blondie Nails"
+          >
+            <source src="/assets/aistudio/IMG_6241_0084971b.webm" type="video/webm" />
+            <source src="/assets/aistudio/IMG_6241_0084971b.mp4" type="video/mp4" />
+            <source src="/assets/aistudio/IMG_6241_0084971b.mov" type="video/quicktime" />
+          </video>
           <div class="ersa-hero-scrim"></div>
           <div class="relative z-10 max-w-[1440px] mx-auto h-full px-6 sm:px-10 lg:px-14 flex flex-col justify-center pt-16">
             <div class="max-w-lg space-y-4 text-white">
               <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">Simple But Never Basic</p>
               <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-[-0.015em]">
-                Private Nails, Affordable Luxury
+                Affordable Nails
               </h1>
               <p class="text-sm sm:text-[15px] text-white/90 leading-relaxed max-w-md">
                 Custom one-on-one gel sets in Malden, MA starting from $25. Next to the Orange Line · Free removal included.
@@ -652,6 +665,191 @@
       </div>
     </section>
 
+    <!-- ====================================================================
+         PAGE 7: OWNER CLICK INSIGHTS (Firebase Firestore Analytics Dashboard)
+         ==================================================================== -->
+    <section id="insights" data-page="insights" data-track-ignore="true" class="page-view bg-white pb-16 sm:pb-24">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#eaeaea] pb-6">
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#737373]">Studio Owner Analytics</p>
+            <h2 class="font-serif text-3xl sm:text-[42px] font-normal tracking-[-0.015em] text-[#0b0b0b]">Click Insights</h2>
+            <p class="text-sm text-[#595959] max-w-xl">
+              Live Firebase breakdown of which tabs, sections, and buttons clients click most across The Blondie Nails.
+            </p>
+          </div>
+          <div id="insights-owner-actions" class="hidden flex-wrap items-center gap-2">
+            <button id="insights-live-toggle" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px]" aria-pressed="false">
+              <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+              <span id="insights-live-label">Live Sync: Off</span>
+            </button>
+            <button id="insights-refresh-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px]">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Refresh</span>
+            </button>
+            <button id="insights-export-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px]">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Export CSV</span>
+            </button>
+            <button id="insights-reset-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px] text-red-700 border-red-200 hover:border-red-600">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span id="insights-reset-label">Reset</span>
+            </button>
+            <button id="insights-signout-btn" type="button" class="ersa-btn-black px-3.5 py-2 text-[10.5px]">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Auth Gate (Signed Out / Checking / Non-Admin) -->
+        <div id="insights-auth-gate" class="bg-[#f9f9f9] border border-[#eaeaea] rounded-xl p-8 sm:p-12 max-w-2xl mx-auto text-center space-y-5">
+          <div class="w-12 h-12 rounded-full bg-black text-white mx-auto flex items-center justify-center">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 id="insights-gate-title" class="font-serif text-2xl sm:text-3xl font-normal text-[#0b0b0b]">
+              Owner Sign-In Required
+            </h3>
+            <p id="insights-gate-desc" class="text-sm text-[#595959] max-w-md mx-auto leading-relaxed">
+              Every tab, section tile, estimator option, parking button, map pin, and booking CTA is automatically recorded in Firebase Firestore. Sign in with your studio Google account to view the live rankings.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button id="insights-signin-btn" type="button" class="ersa-btn-black px-6 py-3.5">
+              <i data-lucide="lock-open" class="w-4 h-4"></i>
+              <span>Sign in with Google</span>
+            </button>
+            <button id="insights-gate-signout-btn" type="button" class="hidden ersa-btn-outline px-5 py-3">
+              <span>Switch Account</span>
+            </button>
+          </div>
+          <p id="insights-gate-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2.5 max-w-md mx-auto"></p>
+        </div>
+
+        <!-- Authenticated Owner Dashboard -->
+        <div id="insights-dashboard" class="hidden space-y-8">
+          <div id="insights-error-banner" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-xl px-5 py-3.5 text-xs sm:text-sm"></div>
+
+          <!-- Top 4 KPI Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-[#f9f9f9] border border-[#eaeaea] rounded-xl p-5 space-y-1.5">
+              <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Total Clicks</p>
+              <p id="kpi-total-clicks" class="font-serif text-3xl sm:text-4xl text-[#0b0b0b] tabular-nums">0</p>
+              <p id="kpi-unique-elements" class="text-xs text-[#595959]">Across 0 tracked controls</p>
+            </div>
+            <div class="bg-[#f9f9f9] border border-[#eaeaea] rounded-xl p-5 space-y-1.5">
+              <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Most Clicked Tab</p>
+              <p id="kpi-top-tab" class="font-serif text-xl sm:text-2xl text-[#0b0b0b] truncate">—</p>
+              <p id="kpi-top-tab-sub" class="text-xs text-[#595959] tabular-nums">No tab clicks yet</p>
+            </div>
+            <div class="bg-[#f9f9f9] border border-[#eaeaea] rounded-xl p-5 space-y-1.5">
+              <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Most Active Section</p>
+              <p id="kpi-top-section" class="font-serif text-xl sm:text-2xl text-[#0b0b0b] truncate">—</p>
+              <p id="kpi-top-section-sub" class="text-xs text-[#595959] tabular-nums">No section clicks yet</p>
+            </div>
+            <div class="bg-[#f9f9f9] border border-[#eaeaea] rounded-xl p-5 space-y-1.5">
+              <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Top Button / Action</p>
+              <p id="kpi-top-button" class="font-serif text-xl sm:text-2xl text-[#0b0b0b] truncate">—</p>
+              <p id="kpi-top-button-sub" class="text-xs text-[#595959] tabular-nums">No button clicks yet</p>
+            </div>
+          </div>
+
+          <!-- Two-Column Rankings: Most Clicked Tabs + Clicks by Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-[#eaeaea] rounded-xl p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#efefef] pb-3.5">
+                <div>
+                  <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Navigation Ranking</p>
+                  <h3 class="font-serif text-xl sm:text-2xl text-[#0b0b0b]">Most Clicked Tabs</h3>
+                </div>
+                <span id="insights-tab-total" class="text-xs font-semibold text-[#595959] tabular-nums">0 clicks</span>
+              </div>
+              <div id="insights-tabs-list" class="space-y-3.5"></div>
+            </div>
+
+            <div class="bg-white border border-[#eaeaea] rounded-xl p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#efefef] pb-3.5">
+                <div>
+                  <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Area Engagement</p>
+                  <h3 class="font-serif text-xl sm:text-2xl text-[#0b0b0b]">Clicks by Section</h3>
+                </div>
+                <span id="insights-section-count" class="text-xs font-semibold text-[#595959] tabular-nums">0 sections</span>
+              </div>
+              <div id="insights-sections-list" class="space-y-3.5"></div>
+            </div>
+          </div>
+
+          <!-- Every Tracked Element Leaderboard -->
+          <div class="bg-white border border-[#eaeaea] rounded-xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#efefef] pb-4">
+              <div>
+                <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Complete Breakdown</p>
+                <h3 class="font-serif text-xl sm:text-2xl text-[#0b0b0b]">Every Button, Tab, Card &amp; Link</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="sr-only" for="insights-section-filter">Filter by section</label>
+                <select id="insights-section-filter" class="px-3 py-2 text-xs font-semibold border border-[#d4d4d4] rounded-md bg-white text-[#0b0b0b]">
+                  <option value="all">All Sections</option>
+                  <option value="header">Top Navigation</option>
+                  <option value="drawer">Slide-Out Menu</option>
+                  <option value="home">Home Page</option>
+                  <option value="work">Recent Sets</option>
+                  <option value="estimator">Price Estimator</option>
+                  <option value="menu">Service Menu</option>
+                  <option value="parking">Parking Info</option>
+                  <option value="book">Book &amp; Contact</option>
+                  <option value="footer">Footer</option>
+                  <option value="lightbox">Photo Lightbox</option>
+                </select>
+                <label class="sr-only" for="insights-search-input">Search tracked controls</label>
+                <input id="insights-search-input" type="search" placeholder="Search button or tab..." class="px-3.5 py-2 text-xs border border-[#d4d4d4] rounded-md bg-white text-[#0b0b0b] w-full sm:w-52" />
+              </div>
+            </div>
+
+            <div id="insights-category-pills" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by element category">
+              <button type="button" class="insights-filter-pill is-active" data-cat-filter="all">All</button>
+              <button type="button" class="insights-filter-pill" data-cat-filter="tab">Tabs</button>
+              <button type="button" class="insights-filter-pill" data-cat-filter="section">Sections</button>
+              <button type="button" class="insights-filter-pill" data-cat-filter="button">Buttons</button>
+              <button type="button" class="insights-filter-pill" data-cat-filter="card">Set Photos</button>
+              <button type="button" class="insights-filter-pill" data-cat-filter="link">Links</button>
+              <button type="button" class="insights-filter-pill" data-cat-filter="map">Map Pins</button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-[#e8e8e8] text-[10.5px] uppercase tracking-[0.12em] text-[#737373]">
+                    <th class="py-2.5 pr-3 font-bold">#</th>
+                    <th class="py-2.5 pr-4 font-bold">Control</th>
+                    <th class="py-2.5 pr-4 font-bold">Type</th>
+                    <th class="py-2.5 pr-4 font-bold">Section</th>
+                    <th class="py-2.5 pr-4 font-bold text-right">Clicks</th>
+                    <th class="py-2.5 pr-4 font-bold text-right">Share</th>
+                    <th class="py-2.5 font-bold text-right">Last Clicked</th>
+                  </tr>
+                </thead>
+                <tbody id="insights-leaderboard-body" class="divide-y divide-[#f0f0f0]"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Click Activity Feed -->
+          <div class="bg-[#f9f9f9] border border-[#eaeaea] rounded-xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#e5e5e5] pb-3.5">
+              <div>
+                <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Activity Timeline</p>
+                <h3 class="font-serif text-xl sm:text-2xl text-[#0b0b0b]">Latest 30 Clicks</h3>
+              </div>
+              <span id="insights-owner-email" class="text-xs text-[#595959] truncate max-w-[200px]"></span>
+            </div>
+            <ul id="insights-events-list" class="divide-y divide-[#e8e8e8] text-xs sm:text-sm"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Signature Ersa Pre-Footer Rounded Notch + Pure Black Multi-Column Footer -->
@@ -700,6 +898,7 @@
           <ul class="space-y-2.5 text-xs uppercase tracking-[0.08em] text-neutral-300">
             <li><a href="/parking" data-route="parking" class="hover:text-white transition-colors">Parking Info</a></li>
             <li><a href="/book" data-route="book" class="hover:text-white transition-colors">Location &amp; Contact</a></li>
+            <li><a href="/insights" data-route="insights" data-track-ignore="true" class="hover:text-white transition-colors text-neutral-400">Owner Insights</a></li>
             <li><span class="text-neutral-400">Malden, MA · Orange Line</span></li>
             <li><span class="text-neutral-400">Cash Only Appointments</span></li>
           </ul>
@@ -768,6 +967,23 @@
       getRouteConfig,
       getTransitionDirection
     } from '/liquid-router.js';
+    import {
+      classifyDomTarget,
+      summarizeAnalytics,
+      buildCsvExport,
+      SECTION_LABELS,
+      CATEGORY_LABELS
+    } from '/click-analytics.js';
+    import {
+      initFirebase,
+      recordClick,
+      subscribeAuthState,
+      signInWithGoogle,
+      signOutOwner,
+      fetchAnalyticsSnapshot,
+      subscribeLiveAnalytics,
+      resetAllAnalytics
+    } from '/firebase-tracker.js';
 
     const PORTFOLIO_SETS = [
       {
@@ -1336,6 +1552,7 @@
       link.style.textTransform = 'uppercase';
       link.style.color = '#000000';
       link.style.textDecoration = 'underline';
+      link.style.whiteSpace = 'nowrap';
 
       wrap.append(title, addr, link);
       return wrap;
@@ -1450,6 +1667,13 @@
           marker.addListener('click', () => {
             selectedParkingId = loc.id;
             renderParking();
+            void recordClick({
+              elementId: `map_pin_${loc.id}`,
+              label: `Map Pin: ${loc.name}`,
+              category: 'map',
+              section: 'parking',
+              route: '/parking'
+            });
           });
 
           parkingMarkerMap.set(loc.id, { marker, pinEl, location, loc, resolvedAddress });
@@ -1552,6 +1776,26 @@
     let activeHeroSlide = 0;
     let heroAutoTimer = null;
 
+    function syncHeroVideoPlayback() {
+      const heroVideo = document.getElementById('hero-featured-video');
+      if (!heroVideo) return;
+      const shouldPlay =
+        activePageId === 'home' &&
+        activeHeroSlide === 0 &&
+        !document.hidden &&
+        !prefersReducedMotion();
+
+      if (shouldPlay) {
+        heroVideo.muted = true;
+        const playPromise = heroVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      } else if (!heroVideo.paused) {
+        heroVideo.pause();
+      }
+    }
+
     function setHeroSlide(index) {
       const slides = Array.from(document.querySelectorAll('.ersa-hero-slide'));
       const dots = Array.from(document.querySelectorAll('[data-hero-dot]'));
@@ -1559,6 +1803,7 @@
       activeHeroSlide = ((index % slides.length) + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle('is-current', i === activeHeroSlide));
       dots.forEach((d, i) => d.classList.toggle('is-current', i === activeHeroSlide));
+      syncHeroVideoPlayback();
     }
 
     function initHeroCarousel() {
@@ -1694,10 +1939,508 @@
 
       window.scrollTo({ top: 0, behavior: 'instant' });
       syncHeaderAppearance();
+      syncHeroVideoPlayback();
 
       if (targetId === 'parking') {
         void initParkingGoogleMap();
       }
+      if (targetId === 'insights') {
+        void onEnterInsightsPage();
+      } else {
+        onLeaveInsightsPage();
+      }
+    }
+
+    /* ======================================================================
+       Universal Firebase Click Tracking (Every Tab, Section, Button & Link)
+       ====================================================================== */
+    function initGlobalClickTracking() {
+      void initFirebase().catch(() => {});
+
+      document.addEventListener(
+        'click',
+        (event) => {
+          const descriptor = classifyDomTarget(event.target, activePageId || 'home');
+          if (!descriptor) return;
+          const currentPath = window.location.pathname || '/';
+          void recordClick({
+            ...descriptor,
+            route: currentPath
+          });
+        },
+        true
+      );
+    }
+
+    /* ======================================================================
+       Owner Click Insights Dashboard (Firebase Auth + Firestore)
+       ====================================================================== */
+    const insightsState = {
+      initialized: false,
+      authReady: false,
+      user: null,
+      isAdmin: false,
+      counters: [],
+      events: [],
+      filterCategory: 'all',
+      filterSection: 'all',
+      filterQuery: '',
+      liveSync: false,
+      liveUnsub: null,
+      resetArmed: false,
+      resetArmTimer: null
+    };
+
+    function formatRelativeTime(ts) {
+      if (!ts) return 'Just now';
+      const date = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);
+      if (Number.isNaN(date.getTime())) return '—';
+      const diffSec = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
+      if (diffSec < 60) return `${diffSec}s ago`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr}h ago`;
+      return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    }
+
+    function setInsightsError(message) {
+      const banner = document.getElementById('insights-error-banner');
+      if (!banner) return;
+      if (!message) {
+        banner.classList.add('hidden');
+        banner.textContent = '';
+        return;
+      }
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function renderBarList(container, rows, emptyText) {
+      if (!container) return;
+      container.replaceChildren();
+      if (!rows.length) {
+        const empty = document.createElement('p');
+        empty.className = 'text-xs text-[#737373] py-4 text-center';
+        empty.textContent = emptyText;
+        container.appendChild(empty);
+        return;
+      }
+      const maxClicks = Math.max(...rows.map((r) => r.clickCount), 1);
+      rows.slice(0, 10).forEach((row) => {
+        const item = document.createElement('div');
+        item.className = 'space-y-1.5';
+
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-3 text-xs sm:text-sm';
+
+        const name = document.createElement('span');
+        name.className = 'font-semibold text-[#0b0b0b] truncate';
+        name.textContent = row.label;
+
+        const stats = document.createElement('span');
+        stats.className = 'shrink-0 tabular-nums text-[#595959] font-semibold';
+        stats.textContent = `${row.clickCount.toLocaleString()} (${row.sharePct}%)`;
+
+        top.append(name, stats);
+
+        const track = document.createElement('div');
+        track.className = 'insights-bar-track';
+        const fill = document.createElement('div');
+        fill.className = 'insights-bar-fill';
+        fill.style.width = `${Math.max(4, Math.round((row.clickCount / maxClicks) * 100))}%`;
+        track.appendChild(fill);
+
+        item.append(top, track);
+        container.appendChild(item);
+      });
+    }
+
+    function renderInsightsDashboard() {
+      const summary = summarizeAnalytics(insightsState.counters, {
+        category: insightsState.filterCategory,
+        section: insightsState.filterSection,
+        query: insightsState.filterQuery
+      });
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('kpi-total-clicks', summary.totalClicks.toLocaleString());
+      setText(
+        'kpi-unique-elements',
+        `Across ${summary.uniqueElements} tracked control${summary.uniqueElements === 1 ? '' : 's'}`
+      );
+
+      setText('kpi-top-tab', summary.topTab ? summary.topTab.label : '—');
+      setText(
+        'kpi-top-tab-sub',
+        summary.topTab
+          ? `${summary.topTab.clickCount.toLocaleString()} clicks (${summary.topTab.sharePct}% of tabs)`
+          : 'No tab clicks recorded yet'
+      );
+
+      setText('kpi-top-section', summary.topSection ? summary.topSection.label : '—');
+      setText(
+        'kpi-top-section-sub',
+        summary.topSection
+          ? `${summary.topSection.clickCount.toLocaleString()} clicks (${summary.topSection.sharePct}% of total)`
+          : 'No section clicks recorded yet'
+      );
+
+      setText('kpi-top-button', summary.topButton ? summary.topButton.label : '—');
+      setText(
+        'kpi-top-button-sub',
+        summary.topButton
+          ? `${summary.topButton.clickCount.toLocaleString()} clicks · ${SECTION_LABELS[summary.topButton.section] || summary.topButton.section}`
+          : 'No button clicks recorded yet'
+      );
+
+      setText('insights-tab-total', `${summary.totalTabClicks.toLocaleString()} tab clicks`);
+      setText('insights-section-count', `${summary.sectionBreakdown.length} active sections`);
+
+      renderBarList(
+        document.getElementById('insights-tabs-list'),
+        summary.tabBreakdown,
+        'No tab clicks recorded yet. Browse the site to populate live rankings.'
+      );
+      renderBarList(
+        document.getElementById('insights-sections-list'),
+        summary.sectionBreakdown,
+        'No section interactions recorded yet.'
+      );
+
+      const tbody = document.getElementById('insights-leaderboard-body');
+      if (tbody) {
+        tbody.replaceChildren();
+        if (!summary.leaderboard.length) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 7;
+          td.className = 'py-8 text-center text-xs text-[#737373]';
+          td.textContent = 'No tracked controls match the current filter.';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        } else {
+          summary.leaderboard.forEach((row) => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-[#fafafa] transition-colors';
+
+            const tdRank = document.createElement('td');
+            tdRank.className = 'py-3 pr-3 font-semibold text-[#737373] tabular-nums';
+            tdRank.textContent = String(row.rank);
+
+            const tdLabel = document.createElement('td');
+            tdLabel.className = 'py-3 pr-4';
+            const labelMain = document.createElement('p');
+            labelMain.className = 'font-semibold text-[#0b0b0b] leading-snug';
+            labelMain.textContent = row.label;
+            const labelSub = document.createElement('p');
+            labelSub.className = 'text-[11px] text-[#8c8c8c] font-mono';
+            labelSub.textContent = row.elementId;
+            tdLabel.append(labelMain, labelSub);
+
+            const tdCat = document.createElement('td');
+            tdCat.className = 'py-3 pr-4';
+            const badge = document.createElement('span');
+            badge.className = 'insights-cat-badge';
+            badge.dataset.cat = row.category;
+            badge.textContent = CATEGORY_LABELS[row.category] || row.category;
+            tdCat.appendChild(badge);
+
+            const tdSec = document.createElement('td');
+            tdSec.className = 'py-3 pr-4 text-[#404040] whitespace-nowrap';
+            tdSec.textContent = SECTION_LABELS[row.section] || row.section;
+
+            const tdClicks = document.createElement('td');
+            tdClicks.className = 'py-3 pr-4 text-right font-bold text-[#0b0b0b] tabular-nums';
+            tdClicks.textContent = row.clickCount.toLocaleString();
+
+            const tdShare = document.createElement('td');
+            tdShare.className = 'py-3 pr-4 text-right text-[#595959] tabular-nums';
+            tdShare.textContent = `${row.sharePct}%`;
+
+            const tdTime = document.createElement('td');
+            tdTime.className = 'py-3 text-right text-[#737373] whitespace-nowrap tabular-nums';
+            tdTime.textContent = formatRelativeTime(row.lastClickedAt);
+
+            tr.append(tdRank, tdLabel, tdCat, tdSec, tdClicks, tdShare, tdTime);
+            tbody.appendChild(tr);
+          });
+        }
+      }
+
+      const eventsList = document.getElementById('insights-events-list');
+      if (eventsList) {
+        eventsList.replaceChildren();
+        if (!insightsState.events.length) {
+          const li = document.createElement('li');
+          li.className = 'py-5 text-center text-xs text-[#737373]';
+          li.textContent = 'No recent click events yet.';
+          eventsList.appendChild(li);
+        } else {
+          insightsState.events.forEach((evt) => {
+            const li = document.createElement('li');
+            li.className = 'py-2.5 flex flex-wrap items-center justify-between gap-2';
+
+            const left = document.createElement('div');
+            left.className = 'flex items-center gap-2 min-w-0';
+            const cat = document.createElement('span');
+            cat.className = 'insights-cat-badge shrink-0';
+            cat.dataset.cat = evt.category || 'button';
+            cat.textContent = CATEGORY_LABELS[evt.category] || evt.category || 'Click';
+            const text = document.createElement('span');
+            text.className = 'font-semibold text-[#0b0b0b] truncate';
+            text.textContent = evt.label || evt.elementId;
+            left.append(cat, text);
+
+            const right = document.createElement('div');
+            right.className = 'flex items-center gap-2.5 text-[11.5px] text-[#666666] shrink-0 tabular-nums';
+            right.textContent = `${SECTION_LABELS[evt.section] || evt.section || ''} · ${evt.viewport || 'desktop'} · ${formatRelativeTime(evt.clickedAt)}`;
+
+            li.append(left, right);
+            eventsList.appendChild(li);
+          });
+        }
+      }
+    }
+
+    function stopLiveAnalytics() {
+      if (typeof insightsState.liveUnsub === 'function') {
+        insightsState.liveUnsub();
+        insightsState.liveUnsub = null;
+      }
+    }
+
+    function updateLiveToggleUi() {
+      const btn = document.getElementById('insights-live-toggle');
+      const label = document.getElementById('insights-live-label');
+      if (!btn || !label) return;
+      btn.setAttribute('aria-pressed', String(insightsState.liveSync));
+      label.textContent = insightsState.liveSync ? 'Live Sync: On' : 'Live Sync: Off';
+      btn.classList.toggle('bg-black', insightsState.liveSync);
+      btn.classList.toggle('text-white', insightsState.liveSync);
+      btn.classList.toggle('border-black', insightsState.liveSync);
+    }
+
+    async function loadInsightsData() {
+      if (!insightsState.authReady || !insightsState.isAdmin) return;
+      setInsightsError('');
+      try {
+        const { counters, events } = await fetchAnalyticsSnapshot();
+        insightsState.counters = counters;
+        insightsState.events = events;
+        renderInsightsDashboard();
+      } catch (err) {
+        const msg = String(err?.message || '');
+        if (msg.includes('Quota exceeded')) {
+          setInsightsError('Firestore daily free-tier quota exceeded. Quota resets at midnight Pacific.');
+        } else {
+          setInsightsError('Unable to load click analytics. Please verify you are signed in with the studio owner account.');
+        }
+      }
+    }
+
+    async function toggleLiveSync() {
+      if (!insightsState.isAdmin) return;
+      insightsState.liveSync = !insightsState.liveSync;
+      updateLiveToggleUi();
+      stopLiveAnalytics();
+      if (insightsState.liveSync) {
+        try {
+          insightsState.liveUnsub = await subscribeLiveAnalytics(
+            ({ counters, events }) => {
+              insightsState.counters = counters;
+              insightsState.events = events;
+              renderInsightsDashboard();
+            },
+            () => {
+              setInsightsError('Live sync paused due to a Firestore permission or connection error.');
+              insightsState.liveSync = false;
+              updateLiveToggleUi();
+              stopLiveAnalytics();
+            }
+          );
+        } catch {
+          insightsState.liveSync = false;
+          updateLiveToggleUi();
+        }
+      }
+    }
+
+    function syncInsightsAuthUi() {
+      const gate = document.getElementById('insights-auth-gate');
+      const dash = document.getElementById('insights-dashboard');
+      const actions = document.getElementById('insights-owner-actions');
+      const title = document.getElementById('insights-gate-title');
+      const desc = document.getElementById('insights-gate-desc');
+      const signInBtn = document.getElementById('insights-signin-btn');
+      const switchBtn = document.getElementById('insights-gate-signout-btn');
+      const ownerEmailEl = document.getElementById('insights-owner-email');
+
+      if (!gate || !dash || !actions) return;
+
+      if (insightsState.isAdmin && insightsState.user) {
+        gate.classList.add('hidden');
+        dash.classList.remove('hidden');
+        actions.classList.remove('hidden');
+        actions.classList.add('flex');
+        if (ownerEmailEl) ownerEmailEl.textContent = insightsState.user.email || '';
+        void loadInsightsData();
+      } else {
+        stopLiveAnalytics();
+        insightsState.liveSync = false;
+        updateLiveToggleUi();
+        dash.classList.add('hidden');
+        actions.classList.add('hidden');
+        actions.classList.remove('flex');
+        gate.classList.remove('hidden');
+
+        if (insightsState.user && !insightsState.isAdmin) {
+          if (title) title.textContent = 'Studio Owner Access Only';
+          if (desc) {
+            desc.textContent = `Signed in as ${insightsState.user.email || 'this account'}, which does not have studio owner analytics access.`;
+          }
+          signInBtn?.classList.add('hidden');
+          switchBtn?.classList.remove('hidden');
+        } else {
+          if (title) title.textContent = 'Owner Sign-In Required';
+          if (desc) {
+            desc.textContent =
+              'Every tab, section tile, estimator option, parking button, map pin, and booking CTA is automatically recorded in Firebase Firestore. Sign in with your studio Google account to view the live rankings.';
+          }
+          signInBtn?.classList.remove('hidden');
+          switchBtn?.classList.add('hidden');
+        }
+      }
+    }
+
+    function initInsightsControls() {
+      if (insightsState.initialized) return;
+      insightsState.initialized = true;
+
+      const gateError = document.getElementById('insights-gate-error');
+      const showGateErr = (msg) => {
+        if (!gateError) return;
+        if (!msg) {
+          gateError.classList.add('hidden');
+          gateError.textContent = '';
+          return;
+        }
+        gateError.textContent = msg;
+        gateError.classList.remove('hidden');
+      };
+
+      document.getElementById('insights-signin-btn')?.addEventListener('click', async () => {
+        showGateErr('');
+        try {
+          await signInWithGoogle();
+        } catch (err) {
+          if (err?.code !== 'auth/popup-closed-by-user') {
+            showGateErr('Google sign-in could not be completed. Please allow popups and try again.');
+          }
+        }
+      });
+
+      const handleSignOut = async () => {
+        stopLiveAnalytics();
+        await signOutOwner();
+        showToast('Signed out');
+      };
+
+      document.getElementById('insights-signout-btn')?.addEventListener('click', handleSignOut);
+      document.getElementById('insights-gate-signout-btn')?.addEventListener('click', handleSignOut);
+      document.getElementById('insights-refresh-btn')?.addEventListener('click', () => {
+        void loadInsightsData();
+        showToast('Refreshed click insights');
+      });
+      document.getElementById('insights-live-toggle')?.addEventListener('click', () => {
+        void toggleLiveSync();
+      });
+
+      document.getElementById('insights-export-btn')?.addEventListener('click', () => {
+        const csv = buildCsvExport(insightsState.counters);
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `blondie-nails-click-insights-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported CSV');
+      });
+
+      document.getElementById('insights-reset-btn')?.addEventListener('click', async () => {
+        const label = document.getElementById('insights-reset-label');
+        if (!insightsState.resetArmed) {
+          insightsState.resetArmed = true;
+          if (label) label.textContent = 'Confirm Reset';
+          clearTimeout(insightsState.resetArmTimer);
+          insightsState.resetArmTimer = setTimeout(() => {
+            insightsState.resetArmed = false;
+            if (label) label.textContent = 'Reset';
+          }, 4000);
+          return;
+        }
+        clearTimeout(insightsState.resetArmTimer);
+        insightsState.resetArmed = false;
+        if (label) label.textContent = 'Reset';
+        try {
+          await resetAllAnalytics();
+          insightsState.counters = [];
+          insightsState.events = [];
+          renderInsightsDashboard();
+          showToast('Click analytics cleared');
+        } catch {
+          setInsightsError('Could not reset analytics records. Please try again.');
+        }
+      });
+
+      document.querySelectorAll('[data-cat-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          insightsState.filterCategory = btn.dataset.catFilter || 'all';
+          document.querySelectorAll('[data-cat-filter]').forEach((el) => {
+            el.classList.toggle('is-active', el === btn);
+          });
+          renderInsightsDashboard();
+        });
+      });
+
+      document.getElementById('insights-section-filter')?.addEventListener('change', (e) => {
+        insightsState.filterSection = e.target.value || 'all';
+        renderInsightsDashboard();
+      });
+
+      document.getElementById('insights-search-input')?.addEventListener('input', (e) => {
+        insightsState.filterQuery = e.target.value || '';
+        renderInsightsDashboard();
+      });
+
+      void subscribeAuthState(({ user, isAdmin, authReady }) => {
+        insightsState.user = user;
+        insightsState.isAdmin = isAdmin;
+        insightsState.authReady = authReady;
+        if (activePageId === 'insights') {
+          syncInsightsAuthUi();
+        }
+      });
+    }
+
+    async function onEnterInsightsPage() {
+      initInsightsControls();
+      if (insightsState.authReady) {
+        syncInsightsAuthUi();
+      }
+    }
+
+    function onLeaveInsightsPage() {
+      stopLiveAnalytics();
+      insightsState.liveSync = false;
+      updateLiveToggleUi();
     }
 
     function initMultiPageRouter() {
@@ -1725,6 +2468,7 @@
     initParkingButtons();
     renderEstimator();
     initHeroCarousel();
+    initGlobalClickTracking();
     initMultiPageRouter();
     if (window.lucide) {
       lucide.createIcons();

@@ -4,7 +4,8 @@ export const PAGE_ROUTES = [
   { id: 'estimator', path: '/estimator', label: 'Estimator', title: 'Price Estimator — The Blondie Nails' },
   { id: 'menu', path: '/menu', label: 'Menu', title: 'Service Menu — The Blondie Nails' },
   { id: 'parking', path: '/parking', label: 'Parking', title: 'Parking Info — The Blondie Nails' },
-  { id: 'book', path: '/book', label: 'Book', title: 'Book & Contact — The Blondie Nails' }
+  { id: 'book', path: '/book', label: 'Book', title: 'Book & Contact — The Blondie Nails' },
+  { id: 'insights', path: '/insights', label: 'Insights', title: 'Click Insights — The Blondie Nails' }
 ];
 
 const HASH_ALIASES = {
@@ -16,7 +17,8 @@ const HASH_ALIASES = {
   menu: 'menu',
   'price-list': 'menu',
   parking: 'parking',
-  book: 'book'
+  book: 'book',
+  insights: 'insights'
 };
 
 export function resolvePageFromLocation(pathname = '/', hash = '') {

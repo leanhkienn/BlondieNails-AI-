@@ -255,13 +255,18 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   pointer-events: auto;
 }
 
-.ersa-hero-slide img {
+.ersa-hero-slide img,
+.ersa-hero-slide video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 62% center;
+}
+
+.ersa-hero-slide video {
+  object-position: center 54%;
 }
 
 @media (max-width: 639px) {
@@ -271,6 +276,9 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   }
   .ersa-hero-slide img {
     object-position: 72% center;
+  }
+  .ersa-hero-slide video {
+    object-position: center 52%;
   }
 }
 
@@ -900,6 +908,95 @@ button:focus-visible {
   outline-color: #ffffff;
 }
 
+/* ==========================================================================
+   Owner Click Insights Dashboard (Editorial Monochrome)
+   ========================================================================== */
+.insights-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  border: 1px solid #dcdcdc;
+  background-color: #ffffff;
+  color: #404040;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.24s var(--ease-editorial),
+    color 0.24s var(--ease-editorial),
+    border-color 0.24s var(--ease-editorial),
+    transform 0.24s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.insights-filter-pill:hover {
+  border-color: #141414;
+  color: #0b0b0b;
+  transform: translateY(-1px);
+}
+
+.insights-filter-pill:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
+}
+
+.insights-filter-pill.is-active {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.insights-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #ebebeb;
+  overflow: hidden;
+}
+
+.insights-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: #0b0b0b;
+  transition: width 0.45s var(--ease-editorial);
+}
+
+.insights-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid #e2e2e2;
+  background-color: #f6f6f6;
+  color: #262626;
+}
+
+.insights-cat-badge[data-cat="tab"] {
+  background-color: #0b0b0b;
+  border-color: #0b0b0b;
+  color: #ffffff;
+}
+
+.insights-cat-badge[data-cat="section"] {
+  background-color: #f5f0ea;
+  border-color: #dfd4c7;
+  color: #44382c;
+}
+
+.insights-cat-badge[data-cat="map"] {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ersa-marquee-track,
   .page-view.enter-right,
@@ -919,7 +1016,9 @@ button:focus-visible {
   .drawer-link,
   .menu-btn,
   .ersa-underlined-link,
-  .ersa-carousel-dot {
+  .ersa-carousel-dot,
+  .insights-filter-pill,
+  .insights-bar-fill {
     transition: none !important;
   }
 }

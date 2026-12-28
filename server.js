@@ -26,6 +26,11 @@ export function createApp() {
     });
   });
 
+  app.get('/firebase-applet-config.json', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.sendFile(path.join(__dirname, 'firebase-applet-config.json'));
+  });
+
   app.use(express.static(PUBLIC_DIR, { index: 'index.html' }));
 
   const pagePaths = PAGE_ROUTES.map((route) => route.path);

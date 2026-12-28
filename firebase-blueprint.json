@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "ClickCounter": {
+      "title": "ClickCounter",
+      "description": "Aggregated click count for a single tab, section, button, card, link, or map pin across the studio website.",
+      "type": "object",
+      "properties": {
+        "elementId": {
+          "type": "string",
+          "description": "Deterministic identifier for the tracked UI element.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable name of the tab, section, or button.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Element type classification.",
+          "enum": ["tab", "section", "button", "link", "card", "map"]
+        },
+        "section": {
+          "type": "string",
+          "description": "Website section where the element lives.",
+          "enum": [
+            "header",
+            "drawer",
+            "home",
+            "work",
+            "estimator",
+            "menu",
+            "parking",
+            "book",
+            "footer",
+            "lightbox"
+          ]
+        },
+        "route": {
+          "type": "string",
+          "description": "URL path where the click occurred.",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^/[a-z0-9\\-/]*$"
+        },
+        "clickCount": {
+          "type": "integer",
+          "description": "Total recorded clicks for this element."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this counter was first created."
+        },
+        "lastClickedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the most recent click."
+        }
+      },
+      "required": [
+        "elementId",
+        "label",
+        "category",
+        "section",
+        "route",
+        "clickCount",
+        "createdAt",
+        "lastClickedAt"
+      ]
+    },
+    "ClickEvent": {
+      "title": "ClickEvent",
+      "description": "Immutable click telemetry event for recent interaction timeline analysis (no PII stored).",
+      "type": "object",
+      "properties": {
+        "elementId": {
+          "type": "string",
+          "description": "Deterministic identifier of the clicked element.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label of the clicked element.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Element type classification.",
+          "enum": ["tab", "section", "button", "link", "card", "map"]
+        },
+        "section": {
+          "type": "string",
+          "description": "Website section where the click occurred.",
+          "enum": [
+            "header",
+            "drawer",
+            "home",
+            "work",
+            "estimator",
+            "menu",
+            "parking",
+            "book",
+            "footer",
+            "lightbox"
+          ]
+        },
+        "route": {
+          "type": "string",
+          "description": "URL path where the click occurred.",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^/[a-z0-9\\-/]*$"
+        },
+        "viewport": {
+          "type": "string",
+          "description": "Coarse viewport bucket of the visitor.",
+          "enum": ["mobile", "tablet", "desktop"]
+        },
+        "clickedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the click occurred."
+        }
+      },
+      "required": [
+        "elementId",
+        "label",
+        "category",
+        "section",
+        "route",
+        "viewport",
+        "clickedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted studio administrator record authorized to read and manage click analytics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name for the admin.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "description": "Assigned role.",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin record was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/clickCounters/{elementId}": {
+      "schema": { "$ref": "#/entities/ClickCounter" },
+      "description": "Per-element click totals for every tab, section, button, link, card, and map pin."
+    },
+    "/clickEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/ClickEvent" },
+      "description": "Append-only anonymous click activity log for recent engagement history."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Studio owner/admin allowlist for accessing analytics insights."
+    }
+  }
+}
