@@ -2,6 +2,8 @@ import express from 'express';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { PAGE_ROUTES } from './public/liquid-router.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -18,7 +20,8 @@ export function createApp() {
 
   app.use(express.static(PUBLIC_DIR, { index: 'index.html' }));
 
-  app.get('/', (_req, res) => {
+  const pagePaths = PAGE_ROUTES.map((route) => route.path);
+  app.get(pagePaths, (_req, res) => {
     res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
   });
 

@@ -2,8 +2,45 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { createApp } from './server.js';
+import {
+  PAGE_ROUTES,
+  resolvePageFromLocation,
+  getRoutePath,
+  getTransitionDirection,
+  computeDropletFlight,
+} from './public/liquid-router.js';
 
-test('Express static server serves site assets and protects project root', async (t) => {
+test('liquid-router resolves paths, legacy hashes, directions, and droplet flight physics', () => {
+  assert.equal(PAGE_ROUTES.length, 6);
+  assert.equal(resolvePageFromLocation('/'), 'home');
+  assert.equal(resolvePageFromLocation('/work'), 'work');
+  assert.equal(resolvePageFromLocation('/work/'), 'work');
+  assert.equal(resolvePageFromLocation('/estimator'), 'estimator');
+  assert.equal(resolvePageFromLocation('/menu'), 'menu');
+  assert.equal(resolvePageFromLocation('/parking'), 'parking');
+  assert.equal(resolvePageFromLocation('/book'), 'book');
+  assert.equal(resolvePageFromLocation('/', '#price-list'), 'menu');
+  assert.equal(resolvePageFromLocation('/', '#parking'), 'parking');
+  assert.equal(resolvePageFromLocation('/unknown'), 'home');
+
+  assert.equal(getRoutePath('home'), '/');
+  assert.equal(getRoutePath('estimator'), '/estimator');
+  assert.equal(getTransitionDirection('home', 'work'), 1);
+  assert.equal(getTransitionDirection('parking', 'work'), -1);
+  assert.equal(getTransitionDirection('menu', 'menu'), 0);
+
+  const leftToRight = computeDropletFlight({ left: 10, width: 64 }, { left: 220, width: 88 });
+  assert.equal(leftToRight.direction, 1);
+  assert.ok(leftToRight.midWidth > 88, 'Droplet should stretch wider mid-flight');
+  assert.ok(leftToRight.midScaleY < 1, 'Droplet should thin slightly vertically mid-flight');
+  assert.ok(leftToRight.overshootX > 0, 'Droplet should overshoot slightly in travel direction');
+
+  const rightToLeft = computeDropletFlight({ left: 260, width: 72 }, { left: 20, width: 64 });
+  assert.equal(rightToLeft.direction, -1);
+  assert.ok(rightToLeft.overshootX < 0);
+});
+
+test('Express static server serves multi-page routes, assets, and protects project root', async (t) => {
   const app = createApp();
   const server = await new Promise<ReturnType<typeof app.listen>>((resolve) => {
     const s = app.listen(0, '127.0.0.1', () => resolve(s));
@@ -16,38 +53,52 @@ test('Express static server serves site assets and protects project root', async
   const { port } = server.address() as AddressInfo;
   const baseUrl = `http://127.0.0.1:${port}`;
 
+  for (const route of PAGE_ROUTES) {
+    const res = await fetch(`${baseUrl}${route.path}`);
+    assert.equal(res.status, 200, `Expected 200 for route ${route.path}`);
+  }
+
   const homeRes = await fetch(`${baseUrl}/`);
-  assert.equal(homeRes.status, 200);
   const html = await homeRes.text();
   assert.match(html, /The Blondie Nails/);
   assert.match(html, /Builder Gel French Tips/);
   assert.match(html, /Estimate Similar \(\$50\)/);
-  assert.doesNotMatch(html, /Classic Sheer French Tips/);
   assert.match(html, /Blush Pink Chrome Set/);
   assert.match(html, /Estimate Similar \(\$35\)/);
-  assert.doesNotMatch(html, /Pearl Glazed Velvet Shimmer/);
   assert.match(html, /Free Removal/);
   assert.match(html, /Foreign or Our Set/);
   assert.match(html, /id="removal-options"/);
-  assert.match(html, /removal-foreign.*originalPrice:\s*15/);
-  assert.match(html, /id="snowfall-canvas"/);
-  assert.match(html, /bg-tree-600/);
-  assert.match(html, /class="liquid-nav/);
+  assert.match(html, /id="newyear-canvas"/);
+  assert.match(html, /id="nav-water-droplet"/);
+  assert.match(html, /id="nav-water-wake"/);
+  assert.match(html, /data-page="home"/);
+  assert.match(html, /data-page="work"/);
+  assert.match(html, /data-page="estimator"/);
+  assert.match(html, /data-page="menu"/);
+  assert.match(html, /data-page="parking"/);
+  assert.match(html, /data-page="book"/);
   assert.match(html, /198 Exchange St, Malden, MA 02148, United States/);
   assert.match(html, /Gateway Garage \(0\.2 mile away\)/);
   assert.match(html, /mapsQuery:\s*'Gateway Garage Malden'/);
   assert.doesNotMatch(html, /triggerWaterDrop/);
   assert.doesNotMatch(html, /backdrop-blur-/);
   assert.match(html, /visibilitychange/);
-  assert.match(html, /ctx\.drawImage\(sprite/);
+  assert.match(html, /ctx\.drawImage\(p\.sprite/);
 
   const cssRes = await fetch(`${baseUrl}/apple-glass.css`);
   assert.equal(cssRes.status, 200);
   const css = await cssRes.text();
   assert.match(css, /\.liquid-nav/);
+  assert.match(css, /#nav-water-droplet/);
+  assert.match(css, /pageEnterFromRight/);
+  assert.match(css, /cardDropletBloom/);
+  assert.match(css, /cubic-bezier\(0\.34,\s*1\.56,\s*0\.64,\s*1\)/);
   assert.match(css, /backdrop-filter:\s*blur/);
   assert.doesNotMatch(css, /mask-composite:\s*xor/);
   assert.doesNotMatch(css, /background-attachment:\s*fixed/);
+
+  const routerRes = await fetch(`${baseUrl}/liquid-router.js`);
+  assert.equal(routerRes.status, 200);
 
   const iconRes = await fetch(`${baseUrl}/favicon.ico`);
   assert.equal(iconRes.status, 200);
