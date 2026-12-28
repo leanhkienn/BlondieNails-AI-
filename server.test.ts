@@ -72,6 +72,9 @@ test('Express static server serves multi-page routes, assets, and protects proje
   assert.match(html, /Pink Aura & Chrome Star Set/);
   assert.match(html, /Builder Gel French Tips/);
   assert.match(html, /Blush Pink Chrome Set/);
+  assert.match(html, /Rose Cat Eye & Star Glitter Set/);
+  assert.match(html, /Milky Nude & Gold Chrome Cuffs/);
+  assert.match(html, /Velvet Olive Cat Eye Set/);
   assert.match(html, /Free Removal/);
   assert.match(html, /Foreign or Our Set/);
   assert.match(html, /id="removal-options"/);
@@ -114,6 +117,9 @@ test('Express static server serves multi-page routes, assets, and protects proje
     '/assets/hero-studio-gels.jpg',
     '/assets/aistudio/AF4A8A19-5BAD-409A-ADF6-56DD9A6380FA_9476c56d.jpeg',
     '/assets/aistudio/81F7E1A8-6DB7-4383-8F64-96CBDE33EA43_07bc7d74.jpeg',
+    '/assets/aistudio/IMG_6680_3397e0da.jpeg',
+    '/assets/aistudio/IMG_6374_92e6f766.jpeg',
+    '/assets/aistudio/IMG_6239_456be3c7.jpeg',
   ]) {
     const res = await fetch(`${baseUrl}${asset}`);
     assert.equal(res.status, 200, `Expected 200 for ${asset}`);

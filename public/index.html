@@ -35,12 +35,15 @@
   <header class="ersa-header">
     <!-- Top Pure Black Announcement Strip -->
     <div class="ersa-announcement">
-      <div class="max-w-[1440px] mx-auto px-4 py-2 flex items-center justify-center gap-x-2.5 text-[10.5px] sm:text-[11.5px] font-semibold uppercase text-center leading-none">
-        <span>Free Removal — Foreign or Our Set</span>
-        <span class="opacity-45" aria-hidden="true">|</span>
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10px] sm:text-[11.5px] font-semibold uppercase text-center leading-none">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="px-2 py-[3px] rounded-[4px] bg-[#f5d08a]/15 border border-[#f5d08a]/45 text-[#f7dca5] font-bold tracking-[0.11em]">Free Removal</span>
+          <span class="text-white/85">— Foreign or Our Set</span>
+        </span>
+        <span class="text-white/35" aria-hidden="true">|</span>
         <span class="inline-flex items-center gap-1.5 tabular-nums">
-          <span class="line-through opacity-60">$10</span>
-          <span>$0 Free</span>
+          <span class="line-through text-neutral-400">$10</span>
+          <span class="text-[#4ade80] font-extrabold tracking-[0.1em]">$0 Free</span>
         </span>
       </div>
     </div>
@@ -750,6 +753,7 @@
     const PORTFOLIO_SETS = [
       {
         id: 'icy-glitter-sage',
+        featured: true,
         tag: 'Gel X',
         title: 'Icy Glitter Ombré & Sage Tips',
         subtitle: 'Gel X · 3D Gems · Extra Color',
@@ -761,6 +765,7 @@
       },
       {
         id: 'pink-aura-chrome',
+        featured: true,
         tag: 'Signature',
         title: 'Pink Aura & Chrome Star Set',
         subtitle: 'Gel X · Chrome & 3D · 10 Fingers Design',
@@ -772,6 +777,7 @@
       },
       {
         id: 'builder-gel-french',
+        featured: true,
         tag: 'Builder Gel',
         title: 'Builder Gel French Tips',
         subtitle: 'Builder Gel · French Tips · Short Square',
@@ -783,6 +789,7 @@
       },
       {
         id: 'blush-pink-chrome',
+        featured: true,
         tag: 'Chrome',
         title: 'Blush Pink Chrome Set',
         subtitle: 'Solid Color · Chrome · Natural Nails',
@@ -791,6 +798,42 @@
         alt: 'Soft blush pink solid gel natural nails with glossy chrome finish',
         desc: 'Soft blush pink solid gel color on natural nails finished with a mirror pearl chrome glaze.',
         preset: { base: 'solid', enh: null, addons: ['extracolor'], fingers: null }
+      },
+      {
+        id: 'rose-cateye-stars',
+        featured: false,
+        tag: 'Cat Eye',
+        title: 'Rose Cat Eye & Star Glitter Set',
+        subtitle: 'Cat Eye · Simple Star Art · 10 Fingers',
+        price: 45,
+        img: '/assets/aistudio/IMG_6680_3397e0da.jpeg',
+        alt: 'Sheer rose pink magnetic cat eye almond nails with tiny pastel star glitters',
+        desc: 'Velvet rose pink magnetic cat eye gel on natural almond nails with encapsulated pastel star glitters across all 10 fingers.',
+        preset: { base: 'cateye', enh: null, addons: ['design5'], fingers: 'fingers5to10' }
+      },
+      {
+        id: 'milky-nude-gold-cuffs',
+        featured: false,
+        tag: 'Gel X',
+        title: 'Milky Nude & Gold Chrome Cuffs',
+        subtitle: 'Gel X · Gold Chrome · Medium Square',
+        price: 50,
+        img: '/assets/aistudio/IMG_6374_92e6f766.jpeg',
+        alt: 'Sheer milky nude medium square Gel X nails with mirror gold chrome cuticle cuffs',
+        desc: 'Medium square Gel X extensions in sheer milky nude accented with sleek mirror gold chrome reverse French cuticle cuffs.',
+        preset: { base: 'solid', enh: 'gelx', addons: ['extracolor'], fingers: null }
+      },
+      {
+        id: 'velvet-olive-cateye',
+        featured: false,
+        tag: 'Cat Eye',
+        title: 'Velvet Olive Cat Eye Set',
+        subtitle: 'Cat Eye · Natural Short Oval',
+        price: 30,
+        img: '/assets/aistudio/IMG_6239_456be3c7.jpeg',
+        alt: 'Glossy olive green magnetic velvet cat eye short oval natural nails',
+        desc: 'Luminous olive-matcha magnetic velvet cat eye gel manicure on natural short oval nails with a glass-like shimmer.',
+        preset: { base: 'cateye', enh: null, addons: [], fingers: null }
       }
     ];
 
@@ -939,12 +982,17 @@
     }
 
     function initPortfolioGrids() {
-      ['home-signature-grid', 'work-portfolio-grid'].forEach(gridId => {
-        const grid = document.getElementById(gridId);
-        if (!grid) return;
-        grid.innerHTML = '';
-        PORTFOLIO_SETS.forEach(set => grid.appendChild(buildPortfolioCard(set)));
-      });
+      const homeGrid = document.getElementById('home-signature-grid');
+      if (homeGrid) {
+        homeGrid.innerHTML = '';
+        PORTFOLIO_SETS.filter(set => set.featured).forEach(set => homeGrid.appendChild(buildPortfolioCard(set)));
+      }
+
+      const workGrid = document.getElementById('work-portfolio-grid');
+      if (workGrid) {
+        workGrid.innerHTML = '';
+        PORTFOLIO_SETS.forEach(set => workGrid.appendChild(buildPortfolioCard(set)));
+      }
     }
 
     /* ======================================================================
