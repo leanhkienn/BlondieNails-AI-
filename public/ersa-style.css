@@ -15,6 +15,7 @@
   --ersa-border: #e8e8e8;
   --ersa-border-strong: #141414;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
 html {
@@ -119,7 +120,13 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   text-transform: uppercase;
   color: #404040;
   padding: 6px 2px;
-  transition: color 0.2s ease;
+  transition: color 0.26s var(--ease-editorial), transform 0.24s var(--ease-spring), opacity 0.24s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ersa-nav-link:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
 }
 
 .ersa-nav-link::after {
@@ -132,7 +139,7 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   background-color: var(--ersa-black);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.28s var(--ease-editorial);
+  transition: transform 0.32s var(--ease-editorial);
 }
 
 .ersa-nav-link:hover,
@@ -145,6 +152,16 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   transform: scaleX(1);
 }
 
+.ersa-header-icon-btn {
+  transition: opacity 0.24s ease, transform 0.26s var(--ease-spring), color 0.24s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ersa-header-icon-btn:active {
+  transform: scale(0.9);
+  transition-duration: 0.1s;
+}
+
 /* Header Book CTA (outlined subtle pill-rect matching Ersa's refined top bar) */
 .ersa-header-book-btn {
   border: 1px solid #171717;
@@ -154,7 +171,13 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.28s var(--ease-editorial),
+    color 0.28s var(--ease-editorial),
+    border-color 0.28s var(--ease-editorial),
+    box-shadow 0.28s var(--ease-editorial),
+    transform 0.28s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ersa-header-book-btn:hover,
@@ -162,6 +185,30 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   background-color: #000000;
   color: #ffffff;
   border-color: #000000;
+  transform: translateY(-1px);
+}
+
+.ersa-header-book-btn:active {
+  transform: scale(0.95) translateY(0);
+  transition-duration: 0.1s;
+}
+
+.drawer-link {
+  transition: color 0.24s ease, opacity 0.24s ease, transform 0.26s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.drawer-link svg {
+  transition: transform 0.28s var(--ease-editorial);
+}
+
+.drawer-link:hover svg {
+  transform: translateX(3px);
+}
+
+.drawer-link:active {
+  transform: scale(0.98);
+  transition-duration: 0.1s;
 }
 
 /* ==========================================================================
@@ -257,19 +304,30 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   min-width: 224px;
   padding: 13px 26px;
   border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.86);
+  background-color: rgba(255, 255, 255, 0.88);
   color: #0b0b0b;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  transition: background-color 0.2s ease, transform 0.2s var(--ease-editorial);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  transition:
+    background-color 0.28s var(--ease-editorial),
+    box-shadow 0.28s var(--ease-editorial),
+    transform 0.28s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ersa-btn-hero-frosted:hover {
   background-color: #ffffff;
-  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.38);
+  transform: translateY(-2px);
+}
+
+.ersa-btn-hero-frosted:active {
+  transform: scale(0.965) translateY(0);
+  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.3);
+  transition-duration: 0.11s;
 }
 
 .ersa-btn-hero-outline {
@@ -286,13 +344,26 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   border: 1px solid rgba(255, 255, 255, 0.78);
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-editorial);
+  transition:
+    background-color 0.28s var(--ease-editorial),
+    color 0.28s var(--ease-editorial),
+    border-color 0.28s var(--ease-editorial),
+    box-shadow 0.28s var(--ease-editorial),
+    transform 0.28s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ersa-btn-hero-outline:hover {
   background-color: #ffffff;
   color: #0b0b0b;
-  transform: translateY(-1px);
+  border-color: #ffffff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+.ersa-btn-hero-outline:active {
+  transform: scale(0.965) translateY(0);
+  transition-duration: 0.11s;
 }
 
 /* Hero Carousel Dots (Exact Ersa Pill + Circles) */
@@ -302,7 +373,19 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.85);
   background-color: transparent;
-  transition: width 0.28s var(--ease-editorial), background-color 0.24s ease;
+  transition:
+    width 0.34s var(--ease-spring),
+    background-color 0.26s ease,
+    transform 0.22s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ersa-carousel-dot:hover {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.ersa-carousel-dot:active {
+  transform: scale(0.88);
 }
 
 .ersa-carousel-dot.is-current {
@@ -355,16 +438,29 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  transition: background-color 0.2s ease, transform 0.18s var(--ease-editorial);
+  transition:
+    background-color 0.28s var(--ease-editorial),
+    border-color 0.28s var(--ease-editorial),
+    box-shadow 0.28s var(--ease-editorial),
+    transform 0.28s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ersa-btn-black svg,
+.ersa-btn-outline svg {
+  transition: transform 0.28s var(--ease-editorial);
 }
 
 .ersa-btn-black:hover {
   background-color: #242424;
-  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.52);
+  transform: translateY(-1.5px);
 }
 
 .ersa-btn-black:active {
-  transform: scale(0.985);
+  transform: scale(0.965) translateY(0);
+  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.4);
+  transition-duration: 0.11s;
 }
 
 .ersa-btn-outline {
@@ -380,21 +476,31 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--ease-editorial);
+  transition:
+    border-color 0.28s var(--ease-editorial),
+    background-color 0.28s var(--ease-editorial),
+    color 0.28s var(--ease-editorial),
+    box-shadow 0.28s var(--ease-editorial),
+    transform 0.28s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ersa-btn-outline:hover {
   border-color: var(--ersa-black);
   background-color: var(--ersa-alabaster);
-  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.22);
+  transform: translateY(-1.5px);
 }
 
 .ersa-btn-outline:active {
-  transform: scale(0.985);
+  transform: scale(0.965) translateY(0);
+  background-color: #efefef;
+  transition-duration: 0.11s;
 }
 
 /* Underlined Editorial Action Link (Exact Ersa "SHOP THE LOOK" style) */
 .ersa-underlined-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -405,11 +511,18 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   color: var(--ersa-ink);
   border-bottom: 1px solid var(--ersa-ink);
   padding-bottom: 2px;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.24s ease, transform 0.26s var(--ease-spring), letter-spacing 0.28s var(--ease-editorial);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ersa-underlined-link:hover {
-  opacity: 0.65;
+  opacity: 0.72;
+  letter-spacing: 0.14em;
+}
+
+.ersa-underlined-link:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
 }
 
 /* ==========================================================================
@@ -420,6 +533,13 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   border-radius: 10px;
   overflow: hidden;
   position: relative;
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.3s var(--ease-editorial);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ersa-product-card .ersa-card-media:active {
+  transform: scale(0.98);
+  transition-duration: 0.11s;
 }
 
 .ersa-product-card img {
@@ -440,6 +560,16 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   border-radius: 4px;
 }
 
+.ersa-category-tile {
+  transition: transform 0.28s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ersa-category-tile:active {
+  transform: scale(0.975);
+  transition-duration: 0.11s;
+}
+
 .ersa-category-tile img {
   transition: transform 0.55s var(--ease-editorial);
 }
@@ -458,29 +588,44 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   color: var(--ersa-ink);
   border: 1px solid #e2e2e2;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.18s var(--ease-editorial),
-    box-shadow 0.2s ease;
+    background-color 0.3s var(--ease-editorial),
+    border-color 0.3s var(--ease-editorial),
+    color 0.3s var(--ease-editorial),
+    transform 0.28s var(--ease-spring),
+    box-shadow 0.3s var(--ease-editorial);
   -webkit-tap-highlight-color: transparent;
 }
 
 .menu-btn:hover {
   border-color: #171717;
   background-color: #fafafa;
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.24);
 }
 
 .menu-btn:active {
-  transform: scale(0.985);
+  transform: scale(0.968) translateY(0);
+  transition-duration: 0.11s;
 }
 
 .menu-btn.is-selected {
   background-color: var(--ersa-black);
   color: var(--ersa-white);
   border-color: var(--ersa-black);
-  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.52);
+}
+
+.menu-btn.is-selected:hover {
+  background-color: #161616;
+}
+
+.menu-btn .price-badge,
+.menu-btn .deal-badge,
+.menu-btn .sub-note {
+  transition:
+    background-color 0.3s var(--ease-editorial),
+    color 0.3s var(--ease-editorial),
+    border-color 0.3s var(--ease-editorial);
 }
 
 .menu-btn .price-badge {
@@ -515,6 +660,14 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   color: rgba(255, 255, 255, 0.74);
 }
 
+.menu-btn .radio-ring {
+  transition: border-color 0.28s var(--ease-editorial);
+}
+
+.menu-btn .radio-dot {
+  transition: transform 0.3s var(--ease-spring), opacity 0.24s ease, background-color 0.24s ease;
+}
+
 .menu-btn.is-selected .radio-ring {
   border-color: rgba(255, 255, 255, 0.85) !important;
 }
@@ -523,6 +676,105 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   background-color: #ffffff !important;
   transform: scale(1);
   opacity: 1;
+}
+
+/* Subtle micro-pulse when total updates & smooth panel/modal reveals */
+@keyframes ersaPriceSettle {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#total-price.is-updating {
+  animation: ersaPriceSettle 0.28s var(--ease-spring);
+}
+
+@keyframes ersaPanelReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#parking-address-panel.is-revealed {
+  animation: ersaPanelReveal 0.32s var(--ease-editorial) both;
+}
+
+/* Interactive Google Map Container (Explicit Height Required — Prevents 0px Collapse) */
+#parking-map {
+  width: 100%;
+  height: 360px;
+  background-color: #f3f1ef;
+}
+
+@media (min-width: 640px) {
+  #parking-map {
+    height: 420px;
+  }
+}
+
+.ersa-map-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #0b0b0b;
+  border: 1.5px solid #141414;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.24s var(--ease-spring), background-color 0.24s ease, color 0.24s ease;
+  white-space: nowrap;
+}
+
+.ersa-map-pin:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.ersa-map-pin.is-active {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  transform: scale(1.08);
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.58);
+}
+
+.ersa-map-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #0b0b0b;
+  flex-shrink: 0;
+}
+
+.ersa-map-pin.is-active .ersa-map-pin-dot {
+  background-color: #4ade80;
+}
+
+#reset-btn,
+#close-lightbox {
+  transition: color 0.24s ease, background-color 0.24s ease, transform 0.26s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#reset-btn:active,
+#close-lightbox:active {
+  transform: scale(0.93);
+  transition-duration: 0.1s;
 }
 
 /* ==========================================================================
@@ -610,6 +862,21 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
 /* Lightbox & Toast */
 #lightbox {
   background-color: rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transition: opacity 0.26s var(--ease-editorial);
+}
+
+#lightbox.is-open {
+  opacity: 1;
+}
+
+#lightbox > div {
+  transform: scale(0.95) translate3d(0, 10px, 0);
+  transition: transform 0.32s var(--ease-spring);
+}
+
+#lightbox.is-open > div {
+  transform: scale(1) translate3d(0, 0, 0);
 }
 
 #toast {
@@ -618,6 +885,7 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   border-radius: 6px;
   letter-spacing: 0.04em;
   box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.26s var(--ease-editorial), transform 0.28s var(--ease-spring);
 }
 
 /* Focus Accessibility Rings */
@@ -633,12 +901,25 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ersa-marquee-track {
-    animation: none !important;
-  }
+  .ersa-marquee-track,
   .page-view.enter-right,
   .page-view.enter-left,
-  .page-view.enter-up {
+  .page-view.enter-up,
+  #total-price.is-updating,
+  #parking-address-panel.is-revealed {
     animation: none !important;
+  }
+  .ersa-btn-black,
+  .ersa-btn-outline,
+  .ersa-btn-hero-frosted,
+  .ersa-btn-hero-outline,
+  .ersa-header-book-btn,
+  .ersa-header-icon-btn,
+  .ersa-nav-link,
+  .drawer-link,
+  .menu-btn,
+  .ersa-underlined-link,
+  .ersa-carousel-dot {
+    transition: none !important;
   }
 }

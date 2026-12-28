@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -16,6 +17,13 @@ export function createApp() {
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     next();
+  });
+
+  app.get('/api/maps-config', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      apiKey: process.env.VITE_GOOGLE_MAPS_API_KEY || '',
+    });
   });
 
   app.use(express.static(PUBLIC_DIR, { index: 'index.html' }));

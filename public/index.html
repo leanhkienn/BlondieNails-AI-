@@ -563,6 +563,25 @@
               </a>
             </div>
           </div>
+
+          <!-- Interactive Google Map of Nearby Malden Parking -->
+          <div id="parking-map-shell" class="bg-white border border-[#e2e2e2] rounded-xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-[#ececec] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="map" class="w-4 h-4 text-[#0b0b0b] stroke-[1.6]"></i>
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0b0b]">Interactive Malden Parking Map</span>
+              </div>
+              <button id="parking-map-fit-all" type="button" class="ersa-btn-outline px-3 py-1.5 text-[10.5px] hidden">
+                <span>Show All 3 Lots</span>
+              </button>
+            </div>
+            <div class="relative">
+              <div id="parking-map" role="region" aria-label="Interactive Google Map of nearby parking in Malden, MA"></div>
+              <div id="parking-map-status" class="absolute inset-0 flex items-center justify-center bg-[#f5f3f1] px-6 text-center text-xs sm:text-sm text-[#595959]">
+                Loading interactive parking map…
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -700,7 +719,7 @@
           <p class="text-xs text-neutral-300 leading-relaxed">
             Reserve your next custom set on Google Calendar. Foreign or our set gel removal is always included free.
           </p>
-          <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-4 py-3 rounded-md border border-white/40 text-xs font-semibold uppercase tracking-[0.1em] text-white hover:bg-white hover:text-black transition-colors">
+          <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-4 py-3 rounded-md border border-white/40 text-xs font-semibold uppercase tracking-[0.1em] text-white hover:bg-white hover:text-black hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-300">
             <span>Open Google Calendar</span>
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </a>
@@ -1010,11 +1029,17 @@
       lightboxDesc.textContent = set.desc;
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
+      requestAnimationFrame(() => lightbox.classList.add('is-open'));
     }
 
     function closeLightbox() {
-      lightbox.classList.add('hidden');
-      lightbox.classList.remove('flex');
+      lightbox.classList.remove('is-open');
+      setTimeout(() => {
+        if (!lightbox.classList.contains('is-open')) {
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+        }
+      }, 240);
     }
 
     document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
@@ -1206,7 +1231,13 @@
       `;
 
       summaryList.innerHTML = paidRows + removalRow;
-      totalEl.textContent = `$${total}`;
+      const nextTotalText = `$${total}`;
+      if (totalEl.textContent !== nextTotalText) {
+        totalEl.textContent = nextTotalText;
+        totalEl.classList.remove('is-updating');
+        void totalEl.offsetWidth;
+        totalEl.classList.add('is-updating');
+      }
     }
 
     document.getElementById('reset-btn').addEventListener('click', () => {
@@ -1228,10 +1259,226 @@
     });
 
     /* ======================================================================
-       Parking Info Selector
+       Parking Info Selector & Interactive Google Map (Maps JS + Places New)
        ====================================================================== */
+    const GMP_ATTRIBUTION_IDS = ['gmp_mcp_codeassist_v1_aistudio'];
     let selectedParkingId = null;
     const parkingButtonRegistry = new Map();
+
+    let parkingMapInitStarted = false;
+    let parkingMap = null;
+    let parkingInfoWindow = null;
+    let parkingAllBounds = null;
+    const parkingMarkerMap = new Map();
+
+    function loadGoogleMapsBootstrap(apiKey) {
+      if (window.google?.maps?.importLibrary) return;
+      ((g) => {
+        var h, a, k, p = 'The Google Maps JavaScript API', c = 'google', l = 'importLibrary', q = '__ib__', m = document, b = window;
+        b = b[c] || (b[c] = {});
+        var d = b.maps || (b.maps = {}), r = new Set(), e = new URLSearchParams(),
+          u = () => h || (h = new Promise(async (f, n) => {
+            await (a = m.createElement('script'));
+            e.set('libraries', [...r] + '');
+            for (k in g) e.set(k.replace(/[A-Z]/g, t => '_' + t[0].toLowerCase()), g[k]);
+            e.set('callback', c + '.maps.' + q);
+            a.src = `https://maps.${c}apis.com/maps/api/js?` + e;
+            d[q] = f;
+            a.onerror = () => (h = n(Error(p + ' could not load.')));
+            a.nonce = m.querySelector('script[nonce]')?.nonce || '';
+            m.head.append(a);
+          }));
+        d[l] ? console.warn(p + ' only loads once. Ignoring:', g) : (d[l] = (f, ...n) => r.add(f) && u().then(() => d[l](f, ...n)));
+      })({
+        key: apiKey,
+        v: 'weekly',
+        language: 'en',
+        region: 'US'
+      });
+    }
+
+    function setParkingMapStatus(message, visible) {
+      const statusEl = document.getElementById('parking-map-status');
+      if (!statusEl) return;
+      if (message) statusEl.textContent = message;
+      statusEl.classList.toggle('hidden', !visible);
+      statusEl.classList.toggle('flex', visible);
+    }
+
+    function buildInfoWindowContent(loc, resolvedAddress) {
+      const wrap = document.createElement('div');
+      wrap.style.fontFamily = "'Nunito', system-ui, sans-serif";
+      wrap.style.padding = '2px 4px';
+      wrap.style.maxWidth = '230px';
+
+      const title = document.createElement('p');
+      title.textContent = loc.name;
+      title.style.fontWeight = '700';
+      title.style.fontSize = '13px';
+      title.style.color = '#0b0b0b';
+      title.style.margin = '0 0 4px 0';
+
+      const addr = document.createElement('p');
+      addr.textContent = resolvedAddress || loc.address;
+      addr.style.fontSize = '12px';
+      addr.style.color = '#595959';
+      addr.style.margin = '0 0 8px 0';
+      addr.style.lineHeight = '1.4';
+
+      const link = document.createElement('a');
+      link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.mapsQuery)}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Open in Google Maps →';
+      link.style.fontSize = '11px';
+      link.style.fontWeight = '700';
+      link.style.letterSpacing = '0.06em';
+      link.style.textTransform = 'uppercase';
+      link.style.color = '#000000';
+      link.style.textDecoration = 'underline';
+
+      wrap.append(title, addr, link);
+      return wrap;
+    }
+
+    function focusParkingOnMap(parkingId) {
+      parkingMarkerMap.forEach((entry, id) => {
+        entry.pinEl.classList.toggle('is-active', id === parkingId);
+      });
+
+      const target = parkingMarkerMap.get(parkingId);
+      if (!parkingMap || !target) return;
+
+      parkingMap.panTo(target.location);
+      parkingMap.setZoom(16);
+      if (parkingInfoWindow) {
+        parkingInfoWindow.setContent(buildInfoWindowContent(target.loc, target.resolvedAddress));
+        parkingInfoWindow.open({
+          map: parkingMap,
+          anchor: target.marker,
+          shouldFocus: false
+        });
+      }
+    }
+
+    async function initParkingGoogleMap() {
+      if (parkingMapInitStarted) return;
+      parkingMapInitStarted = true;
+
+      const mapEl = document.getElementById('parking-map');
+      const fitAllBtn = document.getElementById('parking-map-fit-all');
+      if (!mapEl) return;
+
+      try {
+        const configRes = await fetch('/api/maps-config');
+        if (!configRes.ok) throw new Error('Unable to load map configuration');
+        const { apiKey } = await configRes.json();
+        if (!apiKey) {
+          setParkingMapStatus('Interactive map unavailable right now — use the Open in Google Maps button above.', true);
+          return;
+        }
+
+        loadGoogleMapsBootstrap(apiKey);
+
+        const [{ Map, InfoWindow }, { AdvancedMarkerElement }, { Place }, { LatLngBounds }] = await Promise.all([
+          google.maps.importLibrary('maps'),
+          google.maps.importLibrary('marker'),
+          google.maps.importLibrary('places'),
+          google.maps.importLibrary('core')
+        ]);
+
+        // Resolve all 3 Malden parking locations dynamically via Places API (New)
+        // Doc: https://developers.google.com/maps/documentation/javascript/place-search?utm_campaign=gmp_mcp_codeassist_v1_aistudio
+        const resolvedResults = await Promise.all(
+          PARKING_LOCATIONS.map(async (loc) => {
+            try {
+              const { places } = await Place.searchByText({
+                textQuery: loc.mapsQuery,
+                fields: ['displayName', 'location', 'formattedAddress'],
+                language: 'en-US',
+                region: 'us',
+                maxResultCount: 1,
+                internalUsageAttributionIds: GMP_ATTRIBUTION_IDS
+              });
+              const place = places?.[0];
+              if (!place?.location) return null;
+              return { loc, location: place.location, resolvedAddress: place.formattedAddress || loc.address };
+            } catch (err) {
+              console.warn('Could not resolve parking location:', loc.name, err);
+              return null;
+            }
+          })
+        );
+
+        const validPlaces = resolvedResults.filter(Boolean);
+        if (!validPlaces.length) {
+          setParkingMapStatus('Unable to load parking locations on the map. Please use Open in Google Maps above.', true);
+          return;
+        }
+
+        parkingMap = new Map(mapEl, {
+          center: validPlaces[0].location,
+          zoom: 15,
+          mapId: 'DEMO_MAP_ID',
+          gestureHandling: 'cooperative',
+          mapTypeControl: false,
+          streetViewControl: false,
+          fullscreenControl: true,
+          internalUsageAttributionIds: GMP_ATTRIBUTION_IDS
+        });
+
+        parkingInfoWindow = new InfoWindow();
+        parkingAllBounds = new LatLngBounds();
+
+        validPlaces.forEach(({ loc, location, resolvedAddress }) => {
+          const shortLabel = loc.name.split('(')[0].trim();
+          const pinEl = document.createElement('div');
+          pinEl.className = 'ersa-map-pin';
+          const dot = document.createElement('span');
+          dot.className = 'ersa-map-pin-dot';
+          const label = document.createElement('span');
+          label.textContent = shortLabel;
+          pinEl.append(dot, label);
+
+          const marker = new AdvancedMarkerElement({
+            map: parkingMap,
+            position: location,
+            title: loc.name
+          });
+          marker.append(pinEl);
+
+          marker.addListener('click', () => {
+            selectedParkingId = loc.id;
+            renderParking();
+          });
+
+          parkingMarkerMap.set(loc.id, { marker, pinEl, location, loc, resolvedAddress });
+          parkingAllBounds.extend(location);
+        });
+
+        if (validPlaces.length > 1) {
+          parkingMap.fitBounds(parkingAllBounds, { top: 48, right: 48, bottom: 48, left: 48 });
+        }
+
+        if (fitAllBtn) {
+          fitAllBtn.classList.remove('hidden');
+          fitAllBtn.addEventListener('click', () => {
+            if (!parkingMap || !parkingAllBounds) return;
+            parkingInfoWindow?.close();
+            parkingMap.fitBounds(parkingAllBounds, { top: 48, right: 48, bottom: 48, left: 48 });
+          });
+        }
+
+        setParkingMapStatus('', false);
+
+        if (selectedParkingId) {
+          focusParkingOnMap(selectedParkingId);
+        }
+      } catch (err) {
+        console.error('Google Maps initialization error:', err);
+        setParkingMapStatus('Unable to load the interactive map right now. Please check your connection or use Open in Google Maps above.', true);
+      }
+    }
 
     function renderParking() {
       const panel = document.getElementById('parking-address-panel');
@@ -1251,7 +1498,7 @@
       const active = PARKING_LOCATIONS.find(loc => loc.id === selectedParkingId);
       if (!active) {
         panel.classList.add('hidden');
-        panel.classList.remove('flex');
+        panel.classList.remove('flex', 'is-revealed');
         return;
       }
 
@@ -1259,8 +1506,12 @@
       addressEl.textContent = active.address;
       noteEl.textContent = active.note;
       mapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(active.mapsQuery)}`;
-      panel.classList.remove('hidden');
+      panel.classList.remove('hidden', 'is-revealed');
       panel.classList.add('flex');
+      void panel.offsetWidth;
+      panel.classList.add('is-revealed');
+
+      focusParkingOnMap(active.id);
     }
 
     function initParkingButtons() {
@@ -1443,6 +1694,10 @@
 
       window.scrollTo({ top: 0, behavior: 'instant' });
       syncHeaderAppearance();
+
+      if (targetId === 'parking') {
+        void initParkingGoogleMap();
+      }
     }
 
     function initMultiPageRouter() {

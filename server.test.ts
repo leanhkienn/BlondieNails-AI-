@@ -125,6 +125,15 @@ test('Express static server serves multi-page routes, assets, and protects proje
     assert.equal(res.status, 200, `Expected 200 for ${asset}`);
   }
 
+  const mapsConfigRes = await fetch(`${baseUrl}/api/maps-config`);
+  assert.equal(mapsConfigRes.status, 200);
+  assert.equal(mapsConfigRes.headers.get('cache-control'), 'no-store');
+  const mapsConfig = (await mapsConfigRes.json()) as { apiKey: string };
+  assert.equal(typeof mapsConfig.apiKey, 'string');
+  assert.match(html, /id="parking-map"/);
+  assert.match(html, /gmp_mcp_codeassist_v1_aistudio/);
+  assert.doesNotMatch(html, /gmp_git_agentskills_v1/);
+
   for (const blocked of ['/package.json', '/server.js', '/.env.example']) {
     const res = await fetch(`${baseUrl}${blocked}`);
     assert.equal(res.status, 404, `Expected 404 for ${blocked}`);
