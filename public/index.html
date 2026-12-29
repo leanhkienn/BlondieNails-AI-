@@ -100,30 +100,30 @@
           </button>
         </div>
 
-        <nav aria-label="Drawer navigation" class="flex flex-col divide-y divide-[#efefef]">
-          <a href="/" data-route="home" class="drawer-link py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
+        <nav aria-label="Drawer navigation" class="flex flex-col">
+          <a href="/" data-route="home" class="drawer-link py-3.5 border-b border-[#efefef] flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
             <span>Home</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
           </a>
-          <a href="/work" data-route="work" class="drawer-link py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
+          <a href="/work" data-route="work" class="drawer-link py-3.5 border-b border-[#efefef] flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
             <span>Recent Sets</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
           </a>
-          <a href="/estimator" data-route="estimator" class="drawer-link py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
+          <a href="/estimator" data-route="estimator" class="drawer-link py-3.5 border-b border-[#efefef] flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
             <span>Price Estimator</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
           </a>
-          <a href="/menu" data-route="menu" class="drawer-link py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
+          <a href="/menu" data-route="menu" class="drawer-link py-3.5 border-b border-[#efefef] flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
             <span>Service Menu</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
           </a>
-          <a href="/parking" data-route="parking" class="drawer-link py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
+          <a href="/parking" data-route="parking" class="drawer-link py-3.5 border-b border-[#efefef] flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
             <span>Parking Info</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
           </a>
-          <a href="/book" data-route="book" class="drawer-link py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 hover:opacity-65">
+          <a href="/book" data-route="book" class="drawer-link drawer-link-book mt-4 px-4 py-3.5 rounded-lg flex items-center justify-between text-xs font-extrabold uppercase tracking-[0.12em]">
             <span>Book &amp; Contact</span>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+            <i data-lucide="chevron-right" class="w-4 h-4 drawer-link-book-icon"></i>
           </a>
         </nav>
       </div>
@@ -134,10 +134,6 @@
         </p>
         <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" data-track-id="btn_drawer_book_calendar" data-track-label="Drawer: Book on Google Calendar" data-track-category="button" class="ersa-btn-black w-full py-3 px-4">
           <span>Book on Google Calendar</span>
-        </a>
-        <a href="/insights" data-route="insights" data-track-ignore="true" class="flex items-center justify-center gap-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-500 hover:text-black transition-colors">
-          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
-          <span>Owner Click Insights</span>
         </a>
       </div>
     </aside>
@@ -179,9 +175,8 @@
               <p class="text-sm sm:text-[15px] text-white/90 leading-relaxed max-w-md">
                 Custom one-on-one gel sets in Malden, MA starting from $25. Next to the Orange Line · Free removal included.
               </p>
-              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2">
-                <a href="/work" data-route="work" class="ersa-btn-hero-frosted">View Recent Sets</a>
-                <a href="/estimator" data-route="estimator" class="ersa-btn-hero-outline">Build Your Estimate</a>
+              <div class="flex items-start pt-2">
+                <a href="/book" data-route="book" class="ersa-btn-hero-frosted">Book Now</a>
               </div>
             </div>
           </div>
@@ -228,8 +223,8 @@
                 Explore real client work, calculate your custom set total in seconds, and reserve directly on Google Calendar.
               </p>
               <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2">
-                <a href="/book" data-route="book" class="ersa-btn-hero-frosted">Book Appointment</a>
-                <a href="/estimator" data-route="estimator" class="ersa-btn-hero-outline">Estimate Price</a>
+                <a href="/work" data-route="work" class="ersa-btn-hero-frosted">View Recent Sets</a>
+                <a href="/estimator" data-route="estimator" class="ersa-btn-hero-outline">Build Your Estimate</a>
               </div>
             </div>
           </div>
@@ -898,7 +893,6 @@
           <ul class="space-y-2.5 text-xs uppercase tracking-[0.08em] text-neutral-300">
             <li><a href="/parking" data-route="parking" class="hover:text-white transition-colors">Parking Info</a></li>
             <li><a href="/book" data-route="book" class="hover:text-white transition-colors">Location &amp; Contact</a></li>
-            <li><a href="/insights" data-route="insights" data-track-ignore="true" class="hover:text-white transition-colors text-neutral-400">Owner Insights</a></li>
             <li><span class="text-neutral-400">Malden, MA · Orange Line</span></li>
             <li><span class="text-neutral-400">Cash Only Appointments</span></li>
           </ul>
@@ -934,7 +928,7 @@
             <i data-lucide="message-circle" class="w-4 h-4"></i>
           </a>
         </div>
-        <p class="text-center">© 2027, <span class="ersa-wordmark text-sm text-white not-italic font-serif">The Blondie Nails</span> · Malden, MA · Cash Only</p>
+        <p class="text-center"><span id="owner-insights-trigger" data-track-ignore="true" class="select-none cursor-default">©</span> 2027, <span class="ersa-wordmark text-sm text-white not-italic font-serif">The Blondie Nails</span> · Malden, MA · Cash Only</p>
         <p class="text-[11px] uppercase tracking-[0.1em] text-neutral-400">Free Removal Included</p>
       </div>
     </footer>
@@ -2463,6 +2457,34 @@
       navigateToPage(initialPage, { pushHistory: false, animate: false });
     }
 
+    function initOwnerInsightsTrigger() {
+      const trigger = document.getElementById('owner-insights-trigger');
+      let tapCount = 0;
+      let resetTimer = null;
+
+      if (trigger) {
+        trigger.addEventListener('click', () => {
+          tapCount += 1;
+          clearTimeout(resetTimer);
+          if (tapCount >= 3) {
+            tapCount = 0;
+            navigateToPage('insights', { pushHistory: true, animate: true });
+            return;
+          }
+          resetTimer = setTimeout(() => {
+            tapCount = 0;
+          }, 1500);
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'i') {
+          e.preventDefault();
+          navigateToPage('insights', { pushHistory: true, animate: true });
+        }
+      });
+    }
+
     initPortfolioGrids();
     initEstimatorButtons();
     initParkingButtons();
@@ -2470,6 +2492,7 @@
     initHeroCarousel();
     initGlobalClickTracking();
     initMultiPageRouter();
+    initOwnerInsightsTrigger();
     if (window.lucide) {
       lucide.createIcons();
     }
