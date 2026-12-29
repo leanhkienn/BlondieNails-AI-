@@ -13,6 +13,10 @@ import {
   MAX_ELEMENT_ID_LEN,
   MAX_LABEL_LEN,
   MAX_ROUTE_LEN,
+  OWNER_IGNORE_STORAGE_KEY,
+  readIgnoreDeviceFlag,
+  writeIgnoreDeviceFlag,
+  shouldSkipClickTracking,
 } from './public/click-analytics.js';
 
 function createMockNode({
@@ -164,3 +168,47 @@ test('summarizeAnalytics ranks tabs, sections, buttons, supports filtering, and 
   assert.match(csv, /^Rank,Element ID,Label,Category,Section,Route,Clicks,Last Clicked/);
   assert.match(csv, /tab_header_estimator/);
 });
+
+test('owner click exclusion skips clicks for signed-in admins and ignored devices', () => {
+  assert.equal(shouldSkipClickTracking(), false);
+  assert.equal(shouldSkipClickTracking({ isAdmin: false, ignoreDeviceFlag: false }), false);
+  assert.equal(shouldSkipClickTracking({ isAdmin: true, ignoreDeviceFlag: false }), true);
+  assert.equal(shouldSkipClickTracking({ isAdmin: false, ignoreDeviceFlag: true }), true);
+  assert.equal(shouldSkipClickTracking({ isAdmin: true, ignoreDeviceFlag: true }), true);
+
+  const backing = new Map<string, string>();
+  const mockStorage = {
+    getItem: (k: string) => (backing.has(k) ? backing.get(k)! : null),
+    setItem: (k: string, v: string) => {
+      backing.set(k, v);
+    },
+    removeItem: (k: string) => {
+      backing.delete(k);
+    },
+  };
+
+  assert.equal(readIgnoreDeviceFlag(mockStorage), false);
+  assert.equal(writeIgnoreDeviceFlag(mockStorage, true), true);
+  assert.equal(backing.get(OWNER_IGNORE_STORAGE_KEY), 'true');
+  assert.equal(readIgnoreDeviceFlag(mockStorage), true);
+
+  assert.equal(writeIgnoreDeviceFlag(mockStorage, false), false);
+  assert.equal(backing.has(OWNER_IGNORE_STORAGE_KEY), false);
+  assert.equal(readIgnoreDeviceFlag(mockStorage), false);
+
+  const brokenStorage = {
+    getItem: () => {
+      throw new Error('SecurityError');
+    },
+    setItem: () => {
+      throw new Error('SecurityError');
+    },
+    removeItem: () => {
+      throw new Error('SecurityError');
+    },
+  };
+  assert.equal(readIgnoreDeviceFlag(null), false);
+  assert.equal(readIgnoreDeviceFlag(brokenStorage), false);
+  assert.equal(writeIgnoreDeviceFlag(brokenStorage, true), true);
+});
+

@@ -441,3 +441,32 @@ export function buildCsvExport(counters = []) {
   });
   return [header.join(','), ...rows].join('\n');
 }
+
+export const OWNER_IGNORE_STORAGE_KEY = 'blondie_ignore_owner_clicks';
+
+export function readIgnoreDeviceFlag(storage) {
+  try {
+    return storage?.getItem?.(OWNER_IGNORE_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function writeIgnoreDeviceFlag(storage, enabled) {
+  const next = Boolean(enabled);
+  try {
+    if (next) {
+      storage?.setItem?.(OWNER_IGNORE_STORAGE_KEY, 'true');
+    } else {
+      storage?.removeItem?.(OWNER_IGNORE_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage quota or private browsing errors
+  }
+  return next;
+}
+
+export function shouldSkipClickTracking({ isAdmin = false, ignoreDeviceFlag = false } = {}) {
+  return Boolean(isAdmin || ignoreDeviceFlag);
+}
+

@@ -28,6 +28,9 @@ import {
 import {
   buildTrackedElementPayload,
   getViewportBucket,
+  readIgnoreDeviceFlag,
+  writeIgnoreDeviceFlag,
+  shouldSkipClickTracking,
 } from '/click-analytics.js';
 
 export const OperationType = Object.freeze({
@@ -48,6 +51,32 @@ let db = null;
 let googleProvider = null;
 let initPromise = null;
 let lastClickStamp = new Map();
+let cachedAdminUid = null;
+let cachedIsAdmin = false;
+
+function isBootstrappedAdmin(user) {
+  return Boolean(
+    user &&
+      user.emailVerified &&
+      String(user.email || '').toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL,
+  );
+}
+
+function getBrowserStorage() {
+  try {
+    return typeof window !== 'undefined' ? window.localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+export function isDeviceIgnored() {
+  return readIgnoreDeviceFlag(getBrowserStorage());
+}
+
+export function setDeviceIgnored(enabled) {
+  return writeIgnoreDeviceFlag(getBrowserStorage(), enabled);
+}
 
 export function handleFirestoreError(error, operationType, path) {
   const currentUser = auth?.currentUser;
@@ -95,6 +124,9 @@ export async function initFirebase() {
     auth = getAuth(firebaseApp);
     db = getFirestore(firebaseApp, cfg.firestoreDatabaseId);
     googleProvider = new GoogleAuthProvider();
+    onAuthStateChanged(auth, async (user) => {
+      await resolveAdminStatus(user);
+    });
     void testConnection();
     return { app: firebaseApp, auth, db, config: cfg };
   })();
@@ -103,7 +135,7 @@ export async function initFirebase() {
 
 export async function isCurrentUserAdmin(user) {
   if (!user || !user.emailVerified) return false;
-  if (String(user.email || '').toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL) {
+  if (isBootstrappedAdmin(user)) {
     return true;
   }
   try {
@@ -120,6 +152,26 @@ export async function isCurrentUserAdmin(user) {
   return false;
 }
 
+async function resolveAdminStatus(user) {
+  if (!user) {
+    cachedAdminUid = null;
+    cachedIsAdmin = false;
+    return false;
+  }
+  if (isBootstrappedAdmin(user)) {
+    cachedAdminUid = user.uid;
+    cachedIsAdmin = true;
+    return true;
+  }
+  if (cachedAdminUid === user.uid) {
+    return cachedIsAdmin;
+  }
+  const admin = await isCurrentUserAdmin(user);
+  cachedAdminUid = user.uid;
+  cachedIsAdmin = admin;
+  return admin;
+}
+
 export async function signInWithGoogle() {
   await initFirebase();
   return signInWithPopup(auth, googleProvider);
@@ -127,13 +179,15 @@ export async function signInWithGoogle() {
 
 export async function signOutOwner() {
   await initFirebase();
+  cachedAdminUid = null;
+  cachedIsAdmin = false;
   return signOut(auth);
 }
 
 export async function subscribeAuthState(callback) {
   await initFirebase();
   return onAuthStateChanged(auth, async (user) => {
-    const admin = user ? await isCurrentUserAdmin(user) : false;
+    const admin = await resolveAdminStatus(user);
     callback({ user, isAdmin: admin, authReady: true });
   });
 }
@@ -145,7 +199,19 @@ export async function subscribeAuthState(callback) {
  */
 export async function recordClick({ elementId, label, category, section, route }) {
   try {
+    if (shouldSkipClickTracking({ ignoreDeviceFlag: isDeviceIgnored() })) {
+      return null;
+    }
+
     await initFirebase();
+    if (typeof auth?.authStateReady === 'function') {
+      await auth.authStateReady();
+    }
+    const isAdmin = await resolveAdminStatus(auth?.currentUser);
+    if (shouldSkipClickTracking({ isAdmin, ignoreDeviceFlag: isDeviceIgnored() })) {
+      return null;
+    }
+
     const payload = buildTrackedElementPayload({
       elementId,
       label,

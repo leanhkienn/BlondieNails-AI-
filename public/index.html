@@ -702,23 +702,27 @@
             </p>
           </div>
           <div id="insights-owner-actions" class="hidden flex-wrap items-center gap-2">
-            <button id="insights-live-toggle" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px]" aria-pressed="false">
+            <button id="insights-ignore-device-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px] whitespace-nowrap" aria-pressed="false" title="Exclude clicks from this browser even when signed out">
+              <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+              <span id="insights-ignore-device-label">Ignore Device: Off</span>
+            </button>
+            <button id="insights-live-toggle" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px] whitespace-nowrap" aria-pressed="false">
               <i data-lucide="radio" class="w-3.5 h-3.5"></i>
               <span id="insights-live-label">Live Sync: Off</span>
             </button>
-            <button id="insights-refresh-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px]">
+            <button id="insights-refresh-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px] whitespace-nowrap">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
               <span>Refresh</span>
             </button>
-            <button id="insights-export-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px]">
+            <button id="insights-export-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px] whitespace-nowrap">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span>Export CSV</span>
             </button>
-            <button id="insights-reset-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px] text-red-700 border-red-200 hover:border-red-600">
+            <button id="insights-reset-btn" type="button" class="ersa-btn-outline px-3.5 py-2 text-[10.5px] whitespace-nowrap text-red-700 border-red-200 hover:border-red-600">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               <span id="insights-reset-label">Reset</span>
             </button>
-            <button id="insights-signout-btn" type="button" class="ersa-btn-black px-3.5 py-2 text-[10.5px]">
+            <button id="insights-signout-btn" type="button" class="ersa-btn-black px-3.5 py-2 text-[10.5px] whitespace-nowrap">
               <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
               <span>Sign Out</span>
             </button>
@@ -748,11 +752,25 @@
             </button>
           </div>
           <p id="insights-gate-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2.5 max-w-md mx-auto"></p>
+          <div id="insights-gate-ignored-note" class="hidden pt-2 border-t border-[#e5e5e5] max-w-md mx-auto flex flex-wrap items-center justify-center gap-2 text-xs text-[#595959]">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5 text-[#0b0b0b] shrink-0"></i>
+            <span>This browser is excluded from click tracking.</span>
+            <button id="insights-gate-resume-btn" type="button" class="underline underline-offset-4 font-semibold text-[#0b0b0b] hover:opacity-70">
+              Resume Tracking
+            </button>
+          </div>
         </div>
 
         <!-- Authenticated Owner Dashboard -->
         <div id="insights-dashboard" class="hidden space-y-8">
           <div id="insights-error-banner" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-xl px-5 py-3.5 text-xs sm:text-sm"></div>
+
+          <div id="insights-exclusion-banner" class="bg-[#f9f9f9] border border-[#eaeaea] rounded-xl px-4 py-3 flex items-center gap-3 text-xs text-[#595959]">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#0b0b0b] shrink-0"></i>
+            <p id="insights-exclusion-text" class="leading-relaxed">
+              Your clicks are automatically excluded while signed in. Turn on <strong class="font-semibold text-[#0b0b0b]">Ignore Device</strong> above to keep excluding this browser even after signing out.
+            </p>
+          </div>
 
           <!-- Top 4 KPI Summary Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -999,6 +1017,8 @@
     import {
       initFirebase,
       recordClick,
+      isDeviceIgnored,
+      setDeviceIgnored,
       subscribeAuthState,
       signInWithGoogle,
       signOutOwner,
@@ -2242,9 +2262,33 @@
       if (!btn || !label) return;
       btn.setAttribute('aria-pressed', String(insightsState.liveSync));
       label.textContent = insightsState.liveSync ? 'Live Sync: On' : 'Live Sync: Off';
-      btn.classList.toggle('bg-black', insightsState.liveSync);
-      btn.classList.toggle('text-white', insightsState.liveSync);
-      btn.classList.toggle('border-black', insightsState.liveSync);
+      btn.classList.toggle('ersa-btn-black', insightsState.liveSync);
+      btn.classList.toggle('ersa-btn-outline', !insightsState.liveSync);
+    }
+
+    function updateIgnoreDeviceUi() {
+      const ignored = isDeviceIgnored();
+      const btn = document.getElementById('insights-ignore-device-btn');
+      const label = document.getElementById('insights-ignore-device-label');
+      const exclusionText = document.getElementById('insights-exclusion-text');
+      const gateIgnoredNote = document.getElementById('insights-gate-ignored-note');
+
+      if (btn && label) {
+        btn.setAttribute('aria-pressed', ignored ? 'true' : 'false');
+        label.textContent = ignored ? 'Ignore Device: On' : 'Ignore Device: Off';
+        btn.classList.toggle('ersa-btn-black', ignored);
+        btn.classList.toggle('ersa-btn-outline', !ignored);
+      }
+
+      if (exclusionText) {
+        exclusionText.innerHTML = ignored
+          ? 'Owner exclusion active: clicks are skipped while signed in, and <strong class="font-semibold text-[#0b0b0b]">this browser stays excluded even when signed out</strong>.'
+          : 'Your clicks are automatically excluded while signed in. Turn on <strong class="font-semibold text-[#0b0b0b]">Ignore Device</strong> above to keep excluding this browser even after signing out.';
+      }
+
+      if (gateIgnoredNote) {
+        gateIgnoredNote.classList.toggle('hidden', !ignored);
+      }
     }
 
     async function loadInsightsData() {
@@ -2303,6 +2347,8 @@
       const ownerEmailEl = document.getElementById('insights-owner-email');
 
       if (!gate || !dash || !actions) return;
+
+      updateIgnoreDeviceUi();
 
       if (insightsState.isAdmin && insightsState.user) {
         gate.classList.add('hidden');
@@ -2378,9 +2424,21 @@
         void loadInsightsData();
         showToast('Refreshed click insights');
       });
+      document.getElementById('insights-ignore-device-btn')?.addEventListener('click', () => {
+        const next = setDeviceIgnored(!isDeviceIgnored());
+        updateIgnoreDeviceUi();
+        showToast(next ? 'This browser is now ignored in analytics' : 'Click tracking resumed for this browser');
+      });
+      document.getElementById('insights-gate-resume-btn')?.addEventListener('click', () => {
+        setDeviceIgnored(false);
+        updateIgnoreDeviceUi();
+        showToast('Click tracking resumed for this browser');
+      });
       document.getElementById('insights-live-toggle')?.addEventListener('click', () => {
         void toggleLiveSync();
       });
+
+      updateIgnoreDeviceUi();
 
       document.getElementById('insights-export-btn')?.addEventListener('click', () => {
         const csv = buildCsvExport(insightsState.counters);
