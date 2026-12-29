@@ -252,6 +252,84 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   transition-duration: 0.1s;
 }
 
+/* FreeFrontend-Inspired 4-Layer CSS + SVG Liquid Glass Timezone Reminder */
+.ersa-lg-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background:
+    radial-gradient(64% 96% at 12% 16%, rgba(244, 169, 200, 0.84) 0%, rgba(244, 169, 200, 0) 68%),
+    radial-gradient(60% 94% at 88% 20%, rgba(164, 198, 255, 0.8) 0%, rgba(164, 198, 255, 0) 66%),
+    radial-gradient(70% 96% at 54% 96%, rgba(214, 182, 250, 0.78) 0%, rgba(214, 182, 250, 0) 68%),
+    linear-gradient(125deg, #f8eef4 0%, #eef2fb 52%, #f4edf9 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.ersa-lg-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ersa-lg-card {
+  position: relative;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  background: transparent;
+  box-shadow:
+    0 10px 24px -10px rgba(17, 17, 26, 0.22),
+    0 2px 8px -2px rgba(17, 17, 26, 0.1);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+.ersa-lg-card:hover {
+  transform: scale(1.012);
+}
+
+.ersa-lg-filter {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(4px) saturate(145%);
+  backdrop-filter: blur(4px) saturate(145%);
+  filter: url(#lg-dist);
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.ersa-lg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+}
+
+.ersa-lg-specular {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  overflow: hidden;
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 8px rgba(255, 255, 255, 0.72),
+    inset 0 4px 16px rgba(17, 17, 26, 0.05),
+    inset 0 8px 24px rgba(17, 17, 26, 0.04);
+  pointer-events: none;
+}
+
+.ersa-lg-content {
+  position: relative;
+  z-index: 3;
+  padding: 0.95rem 1.15rem;
+}
+
 /* ==========================================================================
    Slide-Over Luxury Navigation Drawer (Exact Ersa Left Drawer)
    ========================================================================== */
@@ -1040,6 +1118,7 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .ersa-marquee-track,
+  .ersa-lg-stage,
   .page-view.enter-right,
   .page-view.enter-left,
   .page-view.enter-up,
