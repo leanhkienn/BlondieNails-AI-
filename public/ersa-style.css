@@ -836,6 +836,103 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   animation: ersaPanelReveal 0.32s var(--ease-editorial) both;
 }
 
+/* ==========================================================================
+   Conditional Estimator Step Transition (FreeFrontend Clip-Path + Grid Slide)
+   ========================================================================== */
+.ersa-step-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-top 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-bottom 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.24s ease-in,
+    visibility 0s linear 0.38s;
+}
+
+.ersa-step-reveal.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 1.75rem !important;
+  margin-bottom: -16px !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    grid-template-rows 0.48s var(--ease-editorial),
+    margin-top 0.48s var(--ease-editorial),
+    margin-bottom 0.48s var(--ease-editorial),
+    opacity 0.34s ease-out 0.06s,
+    visibility 0s linear 0s;
+}
+
+.ersa-step-reveal-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ersa-step-reveal-content {
+  padding-bottom: 16px;
+  transform: translate3d(0, -14px, 0) scale(0.985);
+  clip-path: inset(0 0 100% 0 round 12px);
+  transform-origin: top center;
+  will-change: transform, clip-path;
+  transition:
+    transform 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+    clip-path 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ersa-step-reveal.is-open .ersa-step-reveal-content {
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0% 0 round 0px);
+  transition:
+    transform 0.48s var(--ease-editorial),
+    clip-path 0.46s var(--ease-editorial);
+}
+
+@keyframes ersaStepOptionEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ersa-step-reveal.is-open #finger-options .menu-btn {
+  animation: ersaStepOptionEnter 0.42s var(--ease-editorial) both;
+}
+
+.ersa-step-reveal.is-open #finger-options .menu-btn:nth-child(2) {
+  animation-delay: 0.07s;
+}
+
+@keyframes ersaStepNumSwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ersa-step-num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.ersa-step-num.is-bumped {
+  animation: ersaStepNumSwap 0.34s var(--ease-editorial) both;
+}
+
 /* Interactive Google Map Container (Explicit Height Required — Prevents 0px Collapse) */
 #parking-map {
   width: 100%;
@@ -1123,7 +1220,9 @@ button:focus-visible {
   .page-view.enter-left,
   .page-view.enter-up,
   #total-price.is-updating,
-  #parking-address-panel.is-revealed {
+  #parking-address-panel.is-revealed,
+  .ersa-step-reveal.is-open #finger-options .menu-btn,
+  .ersa-step-num.is-bumped {
     animation: none !important;
   }
   .ersa-btn-black,
@@ -1138,7 +1237,9 @@ button:focus-visible {
   .ersa-underlined-link,
   .ersa-carousel-dot,
   .insights-filter-pill,
-  .insights-bar-fill {
+  .insights-bar-fill,
+  .ersa-step-reveal,
+  .ersa-step-reveal-content {
     transition: none !important;
   }
 }

@@ -395,17 +395,25 @@
               <div id="addon-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
 
-            <div class="space-y-3.5 pt-5 border-t border-[#efefef]">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]">4. How Many Fingers Will Have the Design?</h3>
-                <span class="shrink-0 whitespace-nowrap text-xs text-[#737373]">Select 0 or 1</span>
+            <div id="finger-step-section" class="ersa-step-reveal" aria-hidden="true" inert>
+              <div class="ersa-step-reveal-inner">
+                <div class="ersa-step-reveal-content space-y-3.5 pt-5 border-t border-[#efefef]">
+                  <div class="flex items-center justify-between gap-3">
+                    <h3 class="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]">
+                      <span id="finger-step-number" class="ersa-step-num">4</span>. How Many Fingers Will Have the Design?
+                    </h3>
+                    <span class="shrink-0 whitespace-nowrap text-xs text-[#737373]">Select 0 or 1</span>
+                  </div>
+                  <div id="finger-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
               </div>
-              <div id="finger-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
 
             <div class="space-y-3.5 pt-5 border-t border-[#efefef]">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]">5. Nail Removal — Always Free</h3>
+                <h3 class="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]">
+                  <span id="removal-step-number" class="ersa-step-num">4</span>. Nail Removal — Always Free
+                </h3>
                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums text-emerald-700">
                   <span class="line-through text-neutral-400 font-normal">$10–$15</span>
                   <span>$0 · Foreign or Our Set</span>
@@ -1026,6 +1034,11 @@
       subscribeLiveAnalytics,
       resetAllAnalytics
     } from '/firebase-tracker.js';
+    import {
+      hasDesignAddon,
+      getEstimatorStepNumbers,
+      reconcileFingersSelection
+    } from '/estimator-logic.js';
 
     const PORTFOLIO_SETS = [
       {
@@ -1442,7 +1455,7 @@
           items.push({ label: addon.name, price: addon.price });
         }
       });
-      if (state.fingersId) {
+      if (state.fingersId && hasDesignAddon(state.selectedAddons)) {
         const fingers = DESIGN_FINGERS.find(f => f.id === state.fingersId);
         if (fingers) items.push({ label: fingers.label, price: fingers.price });
       }
@@ -1459,6 +1472,26 @@
     function renderEstimator() {
       const summaryList = document.getElementById('summary-list');
       const totalEl = document.getElementById('total-price');
+
+      const stepNumbers = getEstimatorStepNumbers(state.selectedAddons);
+      state.fingersId = reconcileFingersSelection(state.selectedAddons, state.fingersId);
+
+      const fingerStepEl = document.getElementById('finger-step-section');
+      const removalStepNumEl = document.getElementById('removal-step-number');
+      if (fingerStepEl) {
+        const wasOpen = fingerStepEl.classList.contains('is-open');
+        fingerStepEl.classList.toggle('is-open', stepNumbers.showFingers);
+        fingerStepEl.setAttribute('aria-hidden', stepNumbers.showFingers ? 'false' : 'true');
+        fingerStepEl.inert = !stepNumbers.showFingers;
+        if (wasOpen !== stepNumbers.showFingers && removalStepNumEl) {
+          removalStepNumEl.classList.remove('is-bumped');
+          void removalStepNumEl.offsetWidth;
+          removalStepNumEl.classList.add('is-bumped');
+        }
+      }
+      if (removalStepNumEl && removalStepNumEl.textContent !== String(stepNumbers.removal)) {
+        removalStepNumEl.textContent = String(stepNumbers.removal);
+      }
 
       BASE_SERVICES.forEach(i => buttonRegistry.get(i.id)?.classList.toggle('is-selected', state.baseId === i.id));
       ENHANCEMENTS.forEach(i => buttonRegistry.get(i.id)?.classList.toggle('is-selected', state.enhancementId === i.id));
