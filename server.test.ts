@@ -87,9 +87,27 @@ test('Express static server serves multi-page routes, assets, and protects proje
   assert.match(html, /data-page="book"/);
   assert.match(html, /198 Exchange St, Malden, MA 02148, United States/);
   assert.match(html, /Gateway Garage \(0\.2 mile away\)/);
-  assert.match(html, /mapsQuery:\s*'Gateway Garage Malden'/);
+  assert.match(html, /mapsQuery:\s*['"]Gateway Garage Malden['"]/);
   assert.doesNotMatch(html, /triggerWaterDrop/);
   assert.doesNotMatch(html, /backdrop-blur-/);
+  assert.doesNotMatch(html, /lekien418@gmail\.com/i);
+
+  assert.equal(homeRes.headers.get('x-powered-by'), null);
+  assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(homeRes.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  assert.equal(homeRes.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
+  assert.equal(homeRes.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups');
+
+  const insightsRes = await fetch(`${baseUrl}/insights`);
+  assert.equal(insightsRes.status, 200);
+  assert.equal(insightsRes.headers.get('x-robots-tag'), 'noindex, nofollow, noarchive');
+  assert.equal(insightsRes.headers.get('cache-control'), 'no-store');
+
+  const robotsRes = await fetch(`${baseUrl}/robots.txt`);
+  assert.equal(robotsRes.status, 200);
+  const robotsTxt = await robotsRes.text();
+  assert.match(robotsTxt, /Disallow:\s*\/insights/);
+  assert.match(robotsTxt, /Disallow:\s*\/api\//);
 
   const cssRes = await fetch(`${baseUrl}/ersa-style.css`);
   assert.equal(cssRes.status, 200);
@@ -155,9 +173,18 @@ test('Express static server serves multi-page routes, assets, and protects proje
   for (const mod of ['/click-analytics.js', '/firebase-tracker.js']) {
     const modRes = await fetch(`${baseUrl}${mod}`);
     assert.equal(modRes.status, 200, `Expected 200 for ${mod}`);
+    const modCode = await modRes.text();
+    assert.doesNotMatch(modCode, /lekien418@gmail\.com/i);
+    assert.doesNotMatch(modCode, /sourceMappingURL/);
   }
 
-  for (const blocked of ['/package.json', '/server.js', '/.env.example']) {
+  for (const blocked of [
+    '/package.json',
+    '/server.js',
+    '/.env.example',
+    '/firestore.rules',
+    '/scripts/build-dist.mjs',
+  ]) {
     const res = await fetch(`${baseUrl}${blocked}`);
     assert.equal(res.status, 404, `Expected 404 for ${blocked}`);
   }

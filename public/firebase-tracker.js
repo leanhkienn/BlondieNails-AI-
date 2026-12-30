@@ -10,7 +10,6 @@ import {
   getFirestore,
   doc,
   collection,
-  getDoc,
   getDocFromServer,
   getDocs,
   setDoc,
@@ -43,7 +42,6 @@ export const OperationType = Object.freeze({
   WRITE: 'write',
 });
 
-const BOOTSTRAPPED_ADMIN_EMAIL = 'lekien418@gmail.com';
 const CLICK_DEDUPE_MS = 150;
 
 let firebaseApp = null;
@@ -55,11 +53,13 @@ let lastClickStamp = new Map();
 let cachedAdminUid = null;
 let cachedIsAdmin = false;
 
-function isBootstrappedAdmin(user) {
-  return Boolean(
-    user &&
-      user.emailVerified &&
-      String(user.email || '').toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL,
+function isPermissionDeniedError(error) {
+  const code = String(error?.code || '').toLowerCase();
+  const msg = String(error?.message || '').toLowerCase();
+  return (
+    code === 'permission-denied' ||
+    code === 'firestore/permission-denied' ||
+    msg.includes('missing or insufficient permissions')
   );
 }
 
@@ -104,15 +104,10 @@ export function handleFirestoreError(error, operationType, path) {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
       userId: currentUser?.uid ?? null,
-      email: currentUser?.email ?? null,
       emailVerified: currentUser?.emailVerified ?? null,
       isAnonymous: currentUser?.isAnonymous ?? null,
       tenantId: currentUser?.tenantId ?? null,
-      providerInfo:
-        currentUser?.providerData?.map((provider) => ({
-          providerId: provider.providerId,
-          email: provider.email,
-        })) || [],
+      providers: currentUser?.providerData?.map((provider) => provider.providerId) || [],
     },
     operationType,
     path,
@@ -153,18 +148,24 @@ export async function initFirebase() {
   return initPromise;
 }
 
+/**
+ * Verifies studio owner privileges strictly via Firebase server-side security rules.
+ * Never embeds personal admin emails in client-side code.
+ */
 export async function isCurrentUserAdmin(user) {
   if (!user || !user.emailVerified) return false;
-  if (isBootstrappedAdmin(user)) {
-    return true;
-  }
   try {
     await initFirebase();
-    const adminSnap = await getDoc(doc(db, 'admins', user.uid));
-    return adminSnap.exists() && adminSnap.data()?.role === 'admin';
+    // Server-side firestore.rules enforces `allow list: if isAdmin()` on /admins,
+    // which verifies both the bootstrapped studio owner and any /admins/{uid} entry.
+    await getDocs(query(collection(db, 'admins'), limit(1)));
+    return true;
   } catch (error) {
+    if (isPermissionDeniedError(error)) {
+      return false;
+    }
     try {
-      handleFirestoreError(error, OperationType.GET, `admins/${user.uid}`);
+      handleFirestoreError(error, OperationType.LIST, 'admins');
     } catch {
       return false;
     }
@@ -178,11 +179,6 @@ async function resolveAdminStatus(user) {
     cachedIsAdmin = false;
     return false;
   }
-  if (isBootstrappedAdmin(user)) {
-    cachedAdminUid = user.uid;
-    cachedIsAdmin = true;
-    return true;
-  }
   if (cachedAdminUid === user.uid) {
     return cachedIsAdmin;
   }
@@ -194,6 +190,8 @@ async function resolveAdminStatus(user) {
 
 export async function signInWithGoogle() {
   await initFirebase();
+  cachedAdminUid = null;
+  cachedIsAdmin = false;
   return signInWithPopup(auth, googleProvider);
 }
 
