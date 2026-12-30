@@ -5,6 +5,8 @@ import {
   hasDesignAddon,
   getEstimatorStepNumbers,
   reconcileFingersSelection,
+  isFingersSelectionRequired,
+  getEstimatorTotalDisplay,
 } from './public/estimator-logic.js';
 
 test('hasDesignAddon detects simple or detailed design add-ons only', () => {
@@ -65,3 +67,26 @@ test('reconcileFingersSelection clears hidden finger selection when no design ad
   assert.equal(reconcileFingersSelection(new Set(), 'fingers5to10'), null);
   assert.equal(reconcileFingersSelection(new Set(['design5']), null), null);
 });
+
+test('mandatory finger selection gates total price until fingers are chosen for design add-ons', () => {
+  assert.equal(isFingersSelectionRequired(new Set(), null), false);
+  assert.equal(isFingersSelectionRequired(new Set(['extracolor']), null), false);
+  assert.equal(isFingersSelectionRequired(new Set(['design5']), null), true);
+  assert.equal(isFingersSelectionRequired(new Set(['design10']), null), true);
+  assert.equal(isFingersSelectionRequired(new Set(['design5']), 'fingers1to4'), false);
+  assert.equal(isFingersSelectionRequired(new Set(['design10']), 'fingers5to10'), false);
+
+  assert.deepEqual(
+    getEstimatorTotalDisplay({ selectedAddons: new Set(['design5']), fingersId: null, total: 30 }),
+    { isReady: false, needsFingers: true, displayText: '—' },
+  );
+  assert.deepEqual(
+    getEstimatorTotalDisplay({ selectedAddons: new Set(['design10']), fingersId: 'fingers1to4', total: 40 }),
+    { isReady: true, needsFingers: false, displayText: '$40' },
+  );
+  assert.deepEqual(
+    getEstimatorTotalDisplay({ selectedAddons: new Set(['extracolor']), fingersId: null, total: 35 }),
+    { isReady: true, needsFingers: false, displayText: '$35' },
+  );
+});
+

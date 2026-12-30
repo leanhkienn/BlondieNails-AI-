@@ -30,6 +30,7 @@ import {
   getViewportBucket,
   readIgnoreDeviceFlag,
   writeIgnoreDeviceFlag,
+  isPreviewEnvironment,
   shouldSkipClickTracking,
 } from '/click-analytics.js';
 
@@ -76,6 +77,25 @@ export function isDeviceIgnored() {
 
 export function setDeviceIgnored(enabled) {
   return writeIgnoreDeviceFlag(getBrowserStorage(), enabled);
+}
+
+export function isPreviewMode() {
+  if (typeof window === 'undefined') return false;
+  let isEmbedded = false;
+  try {
+    isEmbedded = window.self !== window.top;
+  } catch {
+    isEmbedded = true;
+  }
+  const ancestorOrigins = window.location?.ancestorOrigins
+    ? Array.from(window.location.ancestorOrigins)
+    : [];
+  return isPreviewEnvironment({
+    hostname: window.location?.hostname || '',
+    isEmbedded,
+    ancestorOrigins,
+    referrer: typeof document !== 'undefined' ? document.referrer || '' : '',
+  });
 }
 
 export function handleFirestoreError(error, operationType, path) {
@@ -199,7 +219,7 @@ export async function subscribeAuthState(callback) {
  */
 export async function recordClick({ elementId, label, category, section, route }) {
   try {
-    if (shouldSkipClickTracking({ ignoreDeviceFlag: isDeviceIgnored() })) {
+    if (shouldSkipClickTracking({ ignoreDeviceFlag: isDeviceIgnored(), isPreview: isPreviewMode() })) {
       return null;
     }
 
@@ -208,7 +228,7 @@ export async function recordClick({ elementId, label, category, section, route }
       await auth.authStateReady();
     }
     const isAdmin = await resolveAdminStatus(auth?.currentUser);
-    if (shouldSkipClickTracking({ isAdmin, ignoreDeviceFlag: isDeviceIgnored() })) {
+    if (shouldSkipClickTracking({ isAdmin, ignoreDeviceFlag: isDeviceIgnored(), isPreview: isPreviewMode() })) {
       return null;
     }
 

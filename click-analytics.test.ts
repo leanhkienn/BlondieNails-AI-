@@ -16,6 +16,7 @@ import {
   OWNER_IGNORE_STORAGE_KEY,
   readIgnoreDeviceFlag,
   writeIgnoreDeviceFlag,
+  isPreviewEnvironment,
   shouldSkipClickTracking,
 } from './public/click-analytics.js';
 
@@ -210,5 +211,42 @@ test('owner click exclusion skips clicks for signed-in admins and ignored device
   assert.equal(readIgnoreDeviceFlag(null), false);
   assert.equal(readIgnoreDeviceFlag(brokenStorage), false);
   assert.equal(writeIgnoreDeviceFlag(brokenStorage, true), true);
+
+  assert.equal(shouldSkipClickTracking({ isPreview: true }), true);
+  assert.equal(
+    isPreviewEnvironment({ hostname: 'ais-dev-wuz66adnainb4twiubjs6o-782160457177.us-west2.run.app' }),
+    true,
+  );
+  assert.equal(
+    isPreviewEnvironment({ hostname: 'ais-pre-wuz66adnainb4twiubjs6o-782160457177.us-west2.run.app' }),
+    true,
+  );
+  assert.equal(isPreviewEnvironment({ hostname: 'localhost' }), true);
+  assert.equal(isPreviewEnvironment({ hostname: '127.0.0.1' }), true);
+  assert.equal(
+    isPreviewEnvironment({
+      hostname: 'the-blondie-nails.run.app',
+      isEmbedded: true,
+      ancestorOrigins: ['https://aistudio.google.com'],
+    }),
+    true,
+  );
+  assert.equal(
+    isPreviewEnvironment({
+      hostname: 'theblondienails.com',
+      isEmbedded: false,
+      ancestorOrigins: [],
+      referrer: 'https://l.instagram.com/',
+    }),
+    false,
+  );
+  assert.equal(
+    isPreviewEnvironment({
+      hostname: 'blondie-nails-prod-782160457177.us-west2.run.app',
+      isEmbedded: false,
+    }),
+    false,
+  );
 });
+
 

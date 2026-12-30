@@ -933,6 +933,65 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   animation: ersaStepNumSwap 0.34s var(--ease-editorial) both;
 }
 
+.ersa-reminder-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-top 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.22s ease-in,
+    visibility 0s linear 0.34s;
+}
+
+.ersa-reminder-reveal.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 1.25rem !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    grid-template-rows 0.42s var(--ease-editorial),
+    margin-top 0.42s var(--ease-editorial),
+    opacity 0.3s ease-out 0.05s,
+    visibility 0s linear 0s;
+}
+
+.ersa-reminder-reveal-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+#finger-options.is-needs-selection .menu-btn:not(.is-selected) {
+  border-color: #e9c8d5;
+  background-color: #fffcfd;
+}
+
+#finger-options.is-needs-selection .menu-btn:not(.is-selected):hover {
+  border-color: #171717;
+  background-color: #fafafa;
+}
+
+@keyframes ersaGentleNudge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  30% {
+    transform: translate3d(0, -3px, 0);
+  }
+  65% {
+    transform: translate3d(0, 1px, 0);
+  }
+}
+
+#finger-options.is-nudged {
+  animation: ersaGentleNudge 0.46s var(--ease-editorial);
+}
+
 /* Interactive Google Map Container (Explicit Height Required — Prevents 0px Collapse) */
 #parking-map {
   width: 100%;
@@ -1222,7 +1281,8 @@ button:focus-visible {
   #total-price.is-updating,
   #parking-address-panel.is-revealed,
   .ersa-step-reveal.is-open #finger-options .menu-btn,
-  .ersa-step-num.is-bumped {
+  .ersa-step-num.is-bumped,
+  #finger-options.is-nudged {
     animation: none !important;
   }
   .ersa-btn-black,
@@ -1239,7 +1299,8 @@ button:focus-visible {
   .insights-filter-pill,
   .insights-bar-fill,
   .ersa-step-reveal,
-  .ersa-step-reveal-content {
+  .ersa-step-reveal-content,
+  .ersa-reminder-reveal {
     transition: none !important;
   }
 }

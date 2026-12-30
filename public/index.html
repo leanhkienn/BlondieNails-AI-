@@ -402,7 +402,7 @@
                     <h3 class="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]">
                       <span id="finger-step-number" class="ersa-step-num">4</span>. How Many Fingers Will Have the Design?
                     </h3>
-                    <span class="shrink-0 whitespace-nowrap text-xs text-[#737373]">Select 0 or 1</span>
+                    <span id="finger-step-hint" class="shrink-0 whitespace-nowrap text-xs font-medium text-[#737373] transition-colors">Required</span>
                   </div>
                   <div id="finger-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
@@ -436,9 +436,26 @@
 
             <ul id="summary-list" class="space-y-2.5 text-sm"></ul>
 
+            <div id="fingers-reminder-banner" class="ersa-reminder-reveal" role="status" aria-live="polite" aria-hidden="true" inert>
+              <div class="ersa-reminder-reveal-inner">
+                <div class="bg-[#fdf4f7] border border-[#f2d6e0] rounded-lg px-4 py-3 text-xs text-[#5e2138] leading-relaxed flex items-start gap-2.5">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-[#8b264e] shrink-0 mt-0.5 stroke-[1.7]"></i>
+                  <div class="space-y-1">
+                    <p class="font-medium">
+                      Almost there — please choose <strong class="font-bold text-[#4a162b]">how many fingers</strong> will have the design to reveal your total.
+                    </p>
+                    <button id="fingers-reminder-jump" type="button" class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#7a1e42] underline underline-offset-4 hover:opacity-75 transition-opacity">
+                      <span>Choose fingers</span>
+                      <span aria-hidden="true">↑</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="pt-4 border-t border-[#e6e6e6] flex items-baseline justify-between">
-              <span class="text-xs font-bold uppercase tracking-[0.12em] text-[#595959]">Estimated Total</span>
-              <span id="total-price" class="font-serif text-4xl font-normal tracking-tight text-[#0b0b0b] tabular-nums">$25</span>
+              <span class="text-xs font-bold uppercase tracking-[0.12em] text-[#595959]">Total</span>
+              <span id="total-price" class="font-serif text-4xl font-normal tracking-tight text-[#0b0b0b] tabular-nums transition-colors">$25</span>
             </div>
 
             <div class="bg-white border border-[#e6e6e6] flex items-start gap-2.5 px-4 py-3 rounded-lg text-[#262626] text-xs font-medium leading-relaxed">
@@ -1027,6 +1044,7 @@
       recordClick,
       isDeviceIgnored,
       setDeviceIgnored,
+      isPreviewMode,
       subscribeAuthState,
       signInWithGoogle,
       signOutOwner,
@@ -1037,7 +1055,9 @@
     import {
       hasDesignAddon,
       getEstimatorStepNumbers,
-      reconcileFingersSelection
+      reconcileFingersSelection,
+      isFingersSelectionRequired,
+      getEstimatorTotalDisplay
     } from '/estimator-logic.js';
 
     const PORTFOLIO_SETS = [
@@ -1422,7 +1442,7 @@
           prefix: '+$',
           shape: 'round',
           onClick: () => {
-            state.fingersId = state.fingersId === item.id ? null : item.id;
+            state.fingersId = item.id;
             renderEstimator();
           }
         }));
@@ -1477,7 +1497,20 @@
       state.fingersId = reconcileFingersSelection(state.selectedAddons, state.fingersId);
 
       const fingerStepEl = document.getElementById('finger-step-section');
+      const fingerHintEl = document.getElementById('finger-step-hint');
+      const fingerOptionsEl = document.getElementById('finger-options');
+      const reminderBannerEl = document.getElementById('fingers-reminder-banner');
       const removalStepNumEl = document.getElementById('removal-step-number');
+
+      const items = getSelectedItems();
+      const removal = getRemovalSummaryItem();
+      const total = items.reduce((sum, i) => sum + i.price, 0);
+      const totalDisplay = getEstimatorTotalDisplay({
+        selectedAddons: state.selectedAddons,
+        fingersId: state.fingersId,
+        total
+      });
+
       if (fingerStepEl) {
         const wasOpen = fingerStepEl.classList.contains('is-open');
         fingerStepEl.classList.toggle('is-open', stepNumbers.showFingers);
@@ -1489,6 +1522,20 @@
           removalStepNumEl.classList.add('is-bumped');
         }
       }
+      if (fingerHintEl) {
+        fingerHintEl.textContent = totalDisplay.needsFingers ? 'Required' : 'Select 1';
+        fingerHintEl.classList.toggle('text-[#8b264e]', totalDisplay.needsFingers);
+        fingerHintEl.classList.toggle('font-semibold', totalDisplay.needsFingers);
+        fingerHintEl.classList.toggle('text-[#737373]', !totalDisplay.needsFingers);
+      }
+      if (fingerOptionsEl) {
+        fingerOptionsEl.classList.toggle('is-needs-selection', totalDisplay.needsFingers);
+      }
+      if (reminderBannerEl) {
+        reminderBannerEl.classList.toggle('is-open', totalDisplay.needsFingers);
+        reminderBannerEl.setAttribute('aria-hidden', totalDisplay.needsFingers ? 'false' : 'true');
+        reminderBannerEl.inert = !totalDisplay.needsFingers;
+      }
       if (removalStepNumEl && removalStepNumEl.textContent !== String(stepNumbers.removal)) {
         removalStepNumEl.textContent = String(stepNumbers.removal);
       }
@@ -1498,10 +1545,6 @@
       ADDONS.forEach(i => buttonRegistry.get(i.id)?.classList.toggle('is-selected', state.selectedAddons.has(i.id)));
       DESIGN_FINGERS.forEach(i => buttonRegistry.get(i.id)?.classList.toggle('is-selected', state.fingersId === i.id));
       REMOVAL_OPTIONS.forEach(i => buttonRegistry.get(i.id)?.classList.toggle('is-selected', state.removalId === i.id));
-
-      const items = getSelectedItems();
-      const removal = getRemovalSummaryItem();
-      const total = items.reduce((sum, i) => sum + i.price, 0);
 
       const paidRows = items.map(i => `
         <li class="flex items-center justify-between text-[#141414] tabular-nums">
@@ -1522,14 +1565,30 @@
       `;
 
       summaryList.innerHTML = paidRows + removalRow;
-      const nextTotalText = `$${total}`;
-      if (totalEl.textContent !== nextTotalText) {
-        totalEl.textContent = nextTotalText;
+      totalEl.classList.toggle('text-[#9ca3af]', !totalDisplay.isReady);
+      totalEl.classList.toggle('text-[#0b0b0b]', totalDisplay.isReady);
+      if (totalEl.textContent !== totalDisplay.displayText) {
+        totalEl.textContent = totalDisplay.displayText;
         totalEl.classList.remove('is-updating');
         void totalEl.offsetWidth;
         totalEl.classList.add('is-updating');
       }
     }
+
+    function focusFingerStep() {
+      const fingerStepEl = document.getElementById('finger-step-section');
+      const fingerOptionsEl = document.getElementById('finger-options');
+      if (fingerStepEl) {
+        fingerStepEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (fingerOptionsEl) {
+        fingerOptionsEl.classList.remove('is-nudged');
+        void fingerOptionsEl.offsetWidth;
+        fingerOptionsEl.classList.add('is-nudged');
+      }
+    }
+
+    document.getElementById('fingers-reminder-jump')?.addEventListener('click', focusFingerStep);
 
     document.getElementById('reset-btn').addEventListener('click', () => {
       state.baseId = 'solid';
@@ -1542,6 +1601,11 @@
     });
 
     document.getElementById('copy-estimate-btn').addEventListener('click', () => {
+      if (isFingersSelectionRequired(state.selectedAddons, state.fingersId)) {
+        focusFingerStep();
+        showToast('Please select how many fingers first');
+        return;
+      }
       const items = getSelectedItems();
       const removal = getRemovalSummaryItem();
       const total = items.reduce((sum, i) => sum + i.price, 0);
@@ -2314,9 +2378,15 @@
       }
 
       if (exclusionText) {
-        exclusionText.innerHTML = ignored
-          ? 'Owner exclusion active: clicks are skipped while signed in, and <strong class="font-semibold text-[#0b0b0b]">this browser stays excluded even when signed out</strong>.'
-          : 'Your clicks are automatically excluded while signed in. Turn on <strong class="font-semibold text-[#0b0b0b]">Ignore Device</strong> above to keep excluding this browser even after signing out.';
+        if (isPreviewMode()) {
+          exclusionText.innerHTML = ignored
+            ? 'Preview mode &amp; device exclusion active: clicks in preview are <strong class="font-semibold text-[#0b0b0b]">automatically skipped</strong>, and this browser will also stay excluded on the published site.'
+            : 'Preview mode detected: clicks here are <strong class="font-semibold text-[#0b0b0b]">automatically excluded</strong> from analytics. On the published site, your clicks are skipped while signed in or with <strong class="font-semibold text-[#0b0b0b]">Ignore Device</strong> enabled.';
+        } else {
+          exclusionText.innerHTML = ignored
+            ? 'Owner exclusion active: clicks are skipped while signed in, and <strong class="font-semibold text-[#0b0b0b]">this browser stays excluded even when signed out</strong>.'
+            : 'Your clicks are automatically excluded while signed in. Turn on <strong class="font-semibold text-[#0b0b0b]">Ignore Device</strong> above to keep excluding this browser even after signing out.';
+        }
       }
 
       if (gateIgnoredNote) {

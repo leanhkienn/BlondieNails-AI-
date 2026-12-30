@@ -35,3 +35,24 @@ export function reconcileFingersSelection(selectedAddons, fingersId) {
   }
   return fingersId || null;
 }
+
+export function isFingersSelectionRequired(selectedAddons, fingersId) {
+  return hasDesignAddon(selectedAddons) && !fingersId;
+}
+
+export function getEstimatorTotalDisplay({ selectedAddons, fingersId, total = 0 }) {
+  const needsFingers = isFingersSelectionRequired(selectedAddons, fingersId);
+  if (needsFingers) {
+    return {
+      isReady: false,
+      needsFingers: true,
+      displayText: '—',
+    };
+  }
+  return {
+    isReady: true,
+    needsFingers: false,
+    displayText: `$${total}`,
+  };
+}
+

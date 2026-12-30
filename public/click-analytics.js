@@ -466,7 +466,58 @@ export function writeIgnoreDeviceFlag(storage, enabled) {
   return next;
 }
 
-export function shouldSkipClickTracking({ isAdmin = false, ignoreDeviceFlag = false } = {}) {
-  return Boolean(isAdmin || ignoreDeviceFlag);
+/**
+ * @param {{
+ *   hostname?: string,
+ *   isEmbedded?: boolean,
+ *   ancestorOrigins?: Iterable<string> | ArrayLike<string>,
+ *   referrer?: string,
+ * }} [env]
+ */
+export function isPreviewEnvironment({
+  hostname = '',
+  isEmbedded = false,
+  ancestorOrigins = [],
+  referrer = '',
+} = {}) {
+  const host = String(hostname || '').trim().toLowerCase();
+  if (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '0.0.0.0' ||
+    host === '[::1]' ||
+    host === '::1' ||
+    host.endsWith('.local') ||
+    host.startsWith('ais-dev-') ||
+    host.startsWith('ais-pre-')
+  ) {
+    return true;
+  }
+
+  if (isEmbedded) {
+    const origins = Array.isArray(ancestorOrigins) ? ancestorOrigins : Array.from(ancestorOrigins || []);
+    const candidates = [...origins, String(referrer || '')].map((s) => String(s || '').toLowerCase());
+    if (
+      candidates.some(
+        (entry) =>
+          entry.includes('aistudio.google.com') ||
+          entry.includes('ais-dev-') ||
+          entry.includes('ais-pre-'),
+      )
+    ) {
+      return true;
+    }
+  }
+
+  return false;
 }
+
+export function shouldSkipClickTracking({
+  isAdmin = false,
+  ignoreDeviceFlag = false,
+  isPreview = false,
+} = {}) {
+  return Boolean(isAdmin || ignoreDeviceFlag || isPreview);
+}
+
 
