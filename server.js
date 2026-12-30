@@ -5,6 +5,13 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { PAGE_ROUTES } from './public/liquid-router.js';
+import {
+  SESSION_COOLDOWN_MS,
+  createBookingRateLimiter,
+  parseCookieValue,
+} from './booking-rate-limit.js';
+
+const BOOKING_SESSION_COOKIE = 'blondie_br_session';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,10 +54,16 @@ export function resolveStaticDir() {
   }
 }
 
-export function createApp({ staticDir } = {}) {
+export function createApp({ staticDir, rateLimiter } = {}) {
   const app = express();
   const activeStaticDir = staticDir || resolveStaticDir();
+  const bookingLimiter =
+    rateLimiter ||
+    createBookingRateLimiter({
+      secret: process.env.BOOKING_RATE_LIMIT_SECRET,
+    });
 
+  app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -80,6 +93,99 @@ export function createApp({ staticDir } = {}) {
   app.get('/firebase-applet-config.json', (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.sendFile(path.join(__dirname, 'firebase-applet-config.json'));
+  });
+
+  app.get('/api/booking-requests/status', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const sessionToken = parseCookieValue(req.headers.cookie, BOOKING_SESSION_COOKIE);
+    const status = bookingLimiter.checkStatus({
+      ip: req.ip || req.socket?.remoteAddress || '',
+      sessionToken,
+    });
+    res.json(status);
+  });
+
+  app.post('/api/booking-requests/authorize', express.json({ limit: '16kb' }), (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+
+    const requestedWith = String(req.headers['x-requested-with'] || '').toLowerCase();
+    const originHeader = String(req.headers.origin || '').trim();
+    const expectedHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+    if (originHeader) {
+      try {
+        const originHost = new URL(originHeader).host.toLowerCase();
+        if (expectedHost && originHost !== expectedHost) {
+          return res.status(403).json({
+            allowed: false,
+            reason: 'invalid_origin',
+            retryAfterSec: 0,
+            message: 'Invalid request origin.',
+          });
+        }
+      } catch {
+        return res.status(403).json({
+          allowed: false,
+          reason: 'invalid_origin',
+          retryAfterSec: 0,
+          message: 'Invalid request origin.',
+        });
+      }
+    }
+    if (requestedWith !== 'fetch') {
+      return res.status(400).json({
+        allowed: false,
+        reason: 'missing_header',
+        retryAfterSec: 0,
+        message: 'Invalid request format.',
+      });
+    }
+
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const honeypot = typeof body.website === 'string' ? body.website : '';
+    const elapsedMs = typeof body.elapsedMs === 'number' ? body.elapsedMs : Number(body.elapsedMs);
+    const contact = typeof body.contact === 'string' ? body.contact.slice(0, 120) : '';
+    const slots = Array.isArray(body.slots)
+      ? body.slots.filter((s) => typeof s === 'string').slice(0, 3)
+      : [];
+
+    const sessionToken = parseCookieValue(req.headers.cookie, BOOKING_SESSION_COOKIE);
+    const decision = bookingLimiter.authorizeSubmission({
+      ip: req.ip || req.socket?.remoteAddress || '',
+      sessionToken,
+      honeypot,
+      elapsedMs,
+      contact,
+      slots,
+    });
+
+    if (!decision.allowed) {
+      if (decision.retryAfterSec > 0) {
+        res.setHeader('Retry-After', String(decision.retryAfterSec));
+      }
+      return res.status(decision.statusCode || 429).json({
+        allowed: false,
+        reason: decision.reason,
+        retryAfterSec: decision.retryAfterSec,
+        message: decision.message,
+      });
+    }
+
+    const forwardedProto = String(req.headers['x-forwarded-proto'] || '').toLowerCase();
+    const isHttps = req.secure || forwardedProto === 'https';
+    const maxAgeSec = Math.round(SESSION_COOLDOWN_MS / 1000);
+    const cookieParts = [
+      `${BOOKING_SESSION_COOKIE}=${decision.sessionToken}`,
+      'Path=/',
+      `Max-Age=${maxAgeSec}`,
+      'HttpOnly',
+      isHttps ? 'Secure; SameSite=None; Partitioned' : 'SameSite=Lax',
+    ];
+    res.setHeader('Set-Cookie', cookieParts.join('; '));
+
+    return res.status(200).json({
+      allowed: true,
+      cooldownSec: decision.cooldownSec,
+    });
   });
 
   app.use(

@@ -67,6 +67,19 @@ service cloud.firestore {
       return val is string && val in ['mobile', 'tablet', 'desktop'];
     }
 
+    function isValidBookingStatus(val) {
+      return val is string && val in ['pending', 'confirmed', 'declined'];
+    }
+
+    function isValidBookingSlotList(slots) {
+      return slots is list
+        && slots.size() >= 1
+        && slots.size() <= 3
+        && slots[0] is string && slots[0].size() >= 5 && slots[0].size() <= 80
+        && (slots.size() < 2 || (slots[1] is string && slots[1].size() >= 5 && slots[1].size() <= 80))
+        && (slots.size() < 3 || (slots[2] is string && slots[2].size() >= 5 && slots[2].size() <= 80));
+    }
+
     // =========================================================================
     // Entity Validation Blueprints (Synchronized with firebase-blueprint.json)
     // =========================================================================
@@ -149,6 +162,75 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidBookingRequestCreate(data) {
+      return data.keys().hasAll([
+          'clientName',
+          'contact',
+          'slots',
+          'estimateSummary',
+          'notes',
+          'status',
+          'syncedToSheet',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'clientName',
+          'contact',
+          'slots',
+          'estimateSummary',
+          'notes',
+          'status',
+          'syncedToSheet',
+          'createdAt'
+        ])
+        && data.clientName is string
+        && data.clientName.size() >= 2
+        && data.clientName.size() <= 80
+        && data.contact is string
+        && data.contact.size() >= 2
+        && data.contact.size() <= 100
+        && isValidBookingSlotList(data.slots)
+        && data.estimateSummary is string
+        && data.estimateSummary.size() <= 240
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.status == 'pending'
+        && data.syncedToSheet == false
+        && data.createdAt is timestamp;
+    }
+
+    function isValidStudioSheetsConfig(data) {
+      return data.keys().hasAll([
+          'spreadsheetId',
+          'spreadsheetTitle',
+          'sheetName',
+          'spreadsheetUrl',
+          'autoSync',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'spreadsheetId',
+          'spreadsheetTitle',
+          'sheetName',
+          'spreadsheetUrl',
+          'autoSync',
+          'updatedAt'
+        ])
+        && isValidId(data.spreadsheetId)
+        && data.spreadsheetTitle is string
+        && data.spreadsheetTitle.size() >= 1
+        && data.spreadsheetTitle.size() <= 160
+        && data.sheetName is string
+        && data.sheetName.size() >= 1
+        && data.sheetName.size() <= 120
+        && data.spreadsheetUrl is string
+        && data.spreadsheetUrl.size() >= 1
+        && data.spreadsheetUrl.size() <= 300
+        && data.spreadsheetUrl.matches('^https://docs\\.google\\.com/spreadsheets/.*$')
+        && data.autoSync is bool
+        && data.updatedAt is timestamp;
+    }
+
     // =========================================================================
     // Collection Rules (Ordered: Auth -> Static Validation -> DB Lookups)
     // =========================================================================
@@ -222,6 +304,50 @@ service cloud.firestore {
         && isAdmin();
 
       allow delete: if isVerifiedUser() && isValidId(adminUid) && adminUid != request.auth.uid && isAdmin();
+    }
+
+    // Client appointment time requests (anonymous write-only, studio owner read/manage)
+    match /bookingRequests/{requestId} {
+      allow get: if isVerifiedUser() && isValidId(requestId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(requestId)
+        && isValidBookingRequestCreate(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(requestId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'syncedToSheet', 'updatedAt'])
+        && isValidBookingStatus(incoming().status)
+        && incoming().syncedToSheet is bool
+        && incoming().updatedAt == request.time
+        && incoming().clientName == existing().clientName
+        && incoming().contact == existing().contact
+        && incoming().slots == existing().slots
+        && incoming().createdAt == existing().createdAt
+        && isAdmin();
+
+      allow delete: if isVerifiedUser() && isValidId(requestId) && isAdmin();
+    }
+
+    // Private studio owner settings (e.g. linked Google Sheets spreadsheet config)
+    match /studioSettings/{settingId} {
+      allow get: if isVerifiedUser() && isValidId(settingId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(settingId)
+        && isValidStudioSheetsConfig(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedUser()
+        && isValidId(settingId)
+        && isValidStudioSheetsConfig(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow delete: if isVerifiedUser() && isValidId(settingId) && isAdmin();
     }
   }
 }

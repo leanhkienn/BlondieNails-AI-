@@ -172,7 +172,22 @@ test('Express static server serves multi-page routes, assets, and protects proje
   assert.equal(fbConfig.projectId, 'zippy-abode-gdrm3');
   assert.ok(fbConfig.firestoreDatabaseId.length > 0);
 
-  for (const mod of ['/click-analytics.js', '/firebase-tracker.js']) {
+  assert.match(html, /id="br-toggle-btn"/);
+  assert.match(html, /Or Propose a Time/);
+  assert.match(html, /id="booking-request-drawer"/);
+  assert.match(html, /id="booking-request-form"/);
+  assert.match(html, /id="br-website"/);
+  assert.doesNotMatch(html, /id="br-new-request-btn"/);
+  assert.doesNotMatch(html, /Submit Another Request/);
+  assert.match(html, /id="owner-bookings-panel"/);
+  assert.match(html, /id="sheets-confirm-modal"/);
+
+  for (const mod of [
+    '/click-analytics.js',
+    '/firebase-tracker.js',
+    '/booking-request-logic.js',
+    '/google-sheets-sync.js',
+  ]) {
     const modRes = await fetch(`${baseUrl}${mod}`);
     assert.equal(modRes.status, 200, `Expected 200 for ${mod}`);
     const modCode = await modRes.text();
@@ -183,6 +198,7 @@ test('Express static server serves multi-page routes, assets, and protects proje
   for (const blocked of [
     '/package.json',
     '/server.js',
+    '/booking-rate-limit.js',
     '/.env.example',
     '/firestore.rules',
     '/scripts/build-dist.mjs',
@@ -190,4 +206,55 @@ test('Express static server serves multi-page routes, assets, and protects proje
     const res = await fetch(`${baseUrl}${blocked}`);
     assert.equal(res.status, 404, `Expected 404 for ${blocked}`);
   }
+
+  // Anti-spam & session cooldown API integration checks
+  const statusBefore = await fetch(`${baseUrl}/api/booking-requests/status`);
+  assert.equal(statusBefore.status, 200);
+  const statusBeforeJson = (await statusBefore.json()) as { allowed: boolean };
+  assert.equal(statusBeforeJson.allowed, true);
+
+  const missingHeaderRes = await fetch(`${baseUrl}/api/booking-requests/authorize`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ elapsedMs: 5000, contact: '@test', slots: ['Fri, Jan 15, 2027 · 9:00 AM – 12:00 PM ET'] }),
+  });
+  assert.equal(missingHeaderRes.status, 400);
+
+  const honeypotRes = await fetch(`${baseUrl}/api/booking-requests/authorize`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' },
+    body: JSON.stringify({ website: 'http://spam.example', elapsedMs: 5000, contact: '@bot', slots: ['Fri, Jan 15, 2027 · 9:00 AM – 12:00 PM ET'] }),
+  });
+  assert.equal(honeypotRes.status, 400);
+
+  const firstAuthRes = await fetch(`${baseUrl}/api/booking-requests/authorize`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' },
+    body: JSON.stringify({ website: '', elapsedMs: 4200, contact: '@sarah', slots: ['Fri, Jan 15, 2027 · 9:00 AM – 12:00 PM ET'] }),
+  });
+  assert.equal(firstAuthRes.status, 200);
+  const setCookie = firstAuthRes.headers.get('set-cookie') || '';
+  assert.match(setCookie, /blondie_br_session=/);
+  assert.match(setCookie, /HttpOnly/i);
+  const cookiePair = setCookie.split(';')[0];
+
+  // Repeat submission with the signed HttpOnly session cookie is rate-limited (429)
+  const repeatAuthRes = await fetch(`${baseUrl}/api/booking-requests/authorize`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'fetch',
+      Cookie: cookiePair,
+    },
+    body: JSON.stringify({ website: '', elapsedMs: 5000, contact: '@sarah', slots: ['Sat, Jan 16, 2027 · 10:00 AM – 1:00 PM ET'] }),
+  });
+  assert.equal(repeatAuthRes.status, 429);
+  assert.ok(Number(repeatAuthRes.headers.get('retry-after')) > 0);
+
+  const statusAfter = await fetch(`${baseUrl}/api/booking-requests/status`, {
+    headers: { Cookie: cookiePair },
+  });
+  const statusAfterJson = (await statusAfter.json()) as { allowed: boolean; reason: string };
+  assert.equal(statusAfterJson.allowed, false);
+  assert.equal(statusAfterJson.reason, 'session_cooldown');
 });

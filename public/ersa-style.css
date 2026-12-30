@@ -1272,6 +1272,521 @@ button:focus-visible {
   color: #065f46;
 }
 
+/* ==========================================================================
+   Interactive Booking Request Form (3-Hour Sessions, 9 AM – 11 PM ET)
+   ========================================================================== */
+.br-cal-day {
+  aspect-ratio: 1 / 1;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #141414;
+  background-color: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color 0.24s var(--ease-editorial),
+    color 0.24s var(--ease-editorial),
+    border-color 0.24s var(--ease-editorial),
+    transform 0.24s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.br-cal-day:hover:not(:disabled) {
+  background-color: #f3f3f3;
+  border-color: #d4d4d4;
+  transform: translateY(-1px);
+}
+
+.br-cal-day:active:not(:disabled) {
+  transform: scale(0.93);
+  transition-duration: 0.1s;
+}
+
+.br-cal-day:disabled {
+  color: #c7c7c7;
+  cursor: not-allowed;
+}
+
+.br-cal-day.is-today:not(.is-selected) {
+  border-color: #141414;
+  font-weight: 700;
+}
+
+.br-cal-day.is-selected {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+}
+
+.br-cal-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: #0b0b0b;
+}
+
+.br-cal-day.is-selected .br-cal-dot {
+  background-color: #ffffff;
+}
+
+@keyframes brMonthSwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.br-month-animate {
+  animation: brMonthSwap 0.28s var(--ease-editorial) both;
+}
+
+.br-slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  background-color: #ffffff;
+  color: #141414;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.26s var(--ease-editorial),
+    border-color 0.26s var(--ease-editorial),
+    color 0.26s var(--ease-editorial),
+    transform 0.26s var(--ease-spring),
+    box-shadow 0.26s var(--ease-editorial);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.br-slot-btn:hover {
+  border-color: #141414;
+  background-color: #fafafa;
+  transform: translateY(-1.5px);
+}
+
+.br-slot-btn:active {
+  transform: scale(0.975);
+  transition-duration: 0.1s;
+}
+
+.br-slot-btn.is-selected {
+  background-color: #000000;
+  border-color: #000000;
+  color: #ffffff;
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+.br-slot-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background-color: #f3f3f3;
+  color: #525252;
+  border: 1px solid #e5e5e5;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+
+.br-slot-btn.is-selected .br-slot-badge {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.br-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s var(--ease-editorial),
+    opacity 0.26s ease;
+}
+
+.br-reveal.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.br-reveal-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.br-drawer-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-top 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.24s ease-in,
+    visibility 0s linear 0.42s;
+}
+
+.br-drawer-reveal.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 2rem !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    grid-template-rows 0.52s var(--ease-editorial),
+    margin-top 0.52s var(--ease-editorial),
+    opacity 0.34s ease-out 0.06s,
+    visibility 0s linear 0s;
+}
+
+.br-drawer-reveal-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.br-drawer-reveal-content {
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  transition: transform 0.5s var(--ease-editorial);
+}
+
+.br-drawer-reveal.is-open .br-drawer-reveal-content {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.br-toggle-chevron {
+  transition: transform 0.34s var(--ease-editorial);
+}
+
+#br-toggle-btn[aria-expanded="true"] .br-toggle-chevron {
+  transform: rotate(180deg);
+}
+
+@keyframes brChipIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.br-slot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 12px;
+  border-radius: 9999px;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  animation: brChipIn 0.28s var(--ease-spring) both;
+}
+
+.br-hp-field {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.br-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #dcdcdc;
+  background-color: #ffffff;
+  color: #0b0b0b;
+  font-size: 14px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.br-input:focus {
+  outline: none;
+  border-color: #000000;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Official-style Sign in with Google button (GSI Material style) */
+.gsi-material-button {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #747775;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  height: 44px;
+  letter-spacing: 0.02em;
+  outline: none;
+  overflow: hidden;
+  padding: 0 18px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.22s var(--ease-spring);
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  background-color: #f8f9fa;
+  border-color: #1f1f1f;
+  transform: translateY(-1px);
+}
+
+.gsi-material-button:active {
+  transform: scale(0.975);
+}
+
+.gsi-material-button-content-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gsi-material-button-icon {
+  height: 18px;
+  width: 18px;
+  min-width: 18px;
+}
+
+.br-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid #e5e5e5;
+  background-color: #f6f6f6;
+  color: #404040;
+}
+
+.br-status-badge[data-status="confirmed"] {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.br-status-badge[data-status="declined"] {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.br-status-badge[data-status="pending"] {
+  background-color: #fdf4f7;
+  border-color: #f2d6e0;
+  color: #7a1e42;
+}
+
+#sheets-confirm-modal {
+  background-color: rgba(0, 0, 0, 0.62);
+  opacity: 0;
+  transition: opacity 0.24s var(--ease-editorial);
+}
+
+#sheets-confirm-modal.is-open {
+  opacity: 1;
+}
+
+#sheets-confirm-modal > div {
+  transform: scale(0.96) translate3d(0, 8px, 0);
+  transition: transform 0.28s var(--ease-spring);
+}
+
+#sheets-confirm-modal.is-open > div {
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+/* Animated Circle-to-Check Booking Submission Modal */
+#br-submit-modal {
+  background-color: rgba(11, 11, 11, 0.56);
+  opacity: 0;
+  transition: opacity 0.28s var(--ease-editorial);
+}
+
+#br-submit-modal.is-open {
+  opacity: 1;
+}
+
+#br-submit-modal .br-submit-modal-card {
+  transform: scale(0.92) translate3d(0, 12px, 0);
+  opacity: 0;
+  transition:
+    transform 0.36s var(--ease-spring),
+    opacity 0.26s ease;
+}
+
+#br-submit-modal.is-open .br-submit-modal-card {
+  transform: scale(1) translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+@keyframes brCircleDraw {
+  0% {
+    stroke-dashoffset: 188.5;
+    opacity: 0.4;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes brCircleFillIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.74);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes brCheckDraw {
+  0% {
+    stroke-dashoffset: 52;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes brModalTextIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes brDotBlink {
+  0%, 80%, 100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.br-check-svg {
+  width: 72px;
+  height: 72px;
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.br-check-ring {
+  fill: none;
+  stroke: #0b0b0b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 188.5;
+  stroke-dashoffset: 188.5;
+  transform-origin: 36px 36px;
+  transform: rotate(-90deg);
+}
+
+.br-check-fill {
+  fill: #0b0b0b;
+  opacity: 0;
+  transform-origin: 36px 36px;
+  transform: scale(0.74);
+}
+
+.br-check-tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 52;
+  stroke-dashoffset: 52;
+  opacity: 0;
+}
+
+#br-submit-modal.is-open .br-check-ring {
+  animation: brCircleDraw 0.48s var(--ease-editorial) 0.08s forwards;
+}
+
+#br-submit-modal.is-open .br-check-fill {
+  animation: brCircleFillIn 0.36s var(--ease-spring) 0.46s forwards;
+}
+
+#br-submit-modal.is-open .br-check-tick {
+  animation: brCheckDraw 0.38s var(--ease-editorial) 0.62s forwards;
+}
+
+#br-submit-modal.is-open .br-modal-copy {
+  animation: brModalTextIn 0.38s var(--ease-editorial) 0.54s both;
+}
+
+.br-dot-pulse span {
+  display: inline-block;
+  animation: brDotBlink 1.2s infinite both;
+}
+
+.br-dot-pulse span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.br-dot-pulse span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ersa-marquee-track,
   .ersa-lg-stage,
@@ -1282,8 +1797,27 @@ button:focus-visible {
   #parking-address-panel.is-revealed,
   .ersa-step-reveal.is-open #finger-options .menu-btn,
   .ersa-step-num.is-bumped,
-  #finger-options.is-nudged {
+  #finger-options.is-nudged,
+  .br-month-animate,
+  .br-slot-chip,
+  #br-submit-modal.is-open .br-check-ring,
+  #br-submit-modal.is-open .br-check-fill,
+  #br-submit-modal.is-open .br-check-tick,
+  #br-submit-modal.is-open .br-modal-copy,
+  .br-dot-pulse span {
     animation: none !important;
+  }
+  #br-submit-modal.is-open .br-check-ring {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  #br-submit-modal.is-open .br-check-fill {
+    opacity: 1;
+    transform: scale(1);
+  }
+  #br-submit-modal.is-open .br-check-tick {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
   .ersa-btn-black,
   .ersa-btn-outline,
@@ -1300,7 +1834,18 @@ button:focus-visible {
   .insights-bar-fill,
   .ersa-step-reveal,
   .ersa-step-reveal-content,
-  .ersa-reminder-reveal {
+  .ersa-reminder-reveal,
+  .br-cal-day,
+  .br-slot-btn,
+  .br-reveal,
+  .br-drawer-reveal,
+  .br-drawer-reveal-content,
+  .br-toggle-chevron,
+  .gsi-material-button,
+  #sheets-confirm-modal,
+  #sheets-confirm-modal > div,
+  #br-submit-modal,
+  #br-submit-modal .br-submit-modal-card {
     transition: none !important;
   }
 }

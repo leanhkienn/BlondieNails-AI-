@@ -10,6 +10,7 @@ import {
   getFirestore,
   doc,
   collection,
+  getDoc,
   getDocFromServer,
   getDocs,
   setDoc,
@@ -42,6 +43,14 @@ export const OperationType = Object.freeze({
   WRITE: 'write',
 });
 
+export const WORKSPACE_SCOPES = Object.freeze([
+  'https://www.googleapis.com/auth/drive',
+  'https://www.googleapis.com/auth/drive.file',
+  'https://www.googleapis.com/auth/drive.readonly',
+  'https://www.googleapis.com/auth/spreadsheets',
+  'https://www.googleapis.com/auth/spreadsheets.readonly',
+]);
+
 const CLICK_DEDUPE_MS = 150;
 
 let firebaseApp = null;
@@ -52,6 +61,15 @@ let initPromise = null;
 let lastClickStamp = new Map();
 let cachedAdminUid = null;
 let cachedIsAdmin = false;
+let cachedWorkspaceAccessToken = null;
+
+export function getWorkspaceAccessToken() {
+  return cachedWorkspaceAccessToken;
+}
+
+export function clearWorkspaceAccessToken() {
+  cachedWorkspaceAccessToken = null;
+}
 
 function isPermissionDeniedError(error) {
   const code = String(error?.code || '').toLowerCase();
@@ -139,7 +157,13 @@ export async function initFirebase() {
     auth = getAuth(firebaseApp);
     db = getFirestore(firebaseApp, cfg.firestoreDatabaseId);
     googleProvider = new GoogleAuthProvider();
+    WORKSPACE_SCOPES.forEach((scope) => {
+      googleProvider.addScope(scope);
+    });
     onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        cachedWorkspaceAccessToken = null;
+      }
       await resolveAdminStatus(user);
     });
     void testConnection();
@@ -177,6 +201,7 @@ async function resolveAdminStatus(user) {
   if (!user) {
     cachedAdminUid = null;
     cachedIsAdmin = false;
+    cachedWorkspaceAccessToken = null;
     return false;
   }
   if (cachedAdminUid === user.uid) {
@@ -192,13 +217,17 @@ export async function signInWithGoogle() {
   await initFirebase();
   cachedAdminUid = null;
   cachedIsAdmin = false;
-  return signInWithPopup(auth, googleProvider);
+  const result = await signInWithPopup(auth, googleProvider);
+  const credential = GoogleAuthProvider.credentialFromResult(result);
+  cachedWorkspaceAccessToken = credential?.accessToken || null;
+  return result;
 }
 
 export async function signOutOwner() {
   await initFirebase();
   cachedAdminUid = null;
   cachedIsAdmin = false;
+  cachedWorkspaceAccessToken = null;
   return signOut(auth);
 }
 
@@ -206,7 +235,12 @@ export async function subscribeAuthState(callback) {
   await initFirebase();
   return onAuthStateChanged(auth, async (user) => {
     const admin = await resolveAdminStatus(user);
-    callback({ user, isAdmin: admin, authReady: true });
+    callback({
+      user,
+      isAdmin: admin,
+      authReady: true,
+      hasWorkspaceToken: Boolean(cachedWorkspaceAccessToken),
+    });
   });
 }
 
@@ -444,4 +478,130 @@ export async function resetAllAnalytics() {
   }
 
   return deletedCount;
+}
+
+/**
+ * Anonymous visitor submission of a validated appointment time request (no login required).
+ */
+export async function submitBookingRequest(payload) {
+  await initFirebase();
+  try {
+    const docRef = await addDoc(collection(db, 'bookingRequests'), {
+      clientName: payload.clientName,
+      contact: payload.contact,
+      slots: payload.slots,
+      estimateSummary: payload.estimateSummary || '',
+      notes: payload.notes || '',
+      status: 'pending',
+      syncedToSheet: false,
+      createdAt: serverTimestamp(),
+    });
+    return { id: docRef.id, ...payload };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, 'bookingRequests');
+  }
+}
+
+/**
+ * Owner-only bounded read of recent booking requests.
+ */
+export async function fetchBookingRequests() {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user) return [];
+  try {
+    const q = query(collection(db, 'bookingRequests'), orderBy('createdAt', 'desc'), limit(100));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, 'bookingRequests');
+  }
+}
+
+/**
+ * Owner-only live subscription to booking requests so new submissions arrive
+ * immediately and can auto-sync to Google Sheets when connected.
+ */
+export async function subscribeBookingRequests(onUpdate, onError) {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user) return () => {};
+  const q = query(collection(db, 'bookingRequests'), orderBy('createdAt', 'desc'), limit(100));
+  return onSnapshot(
+    q,
+    (snap) => {
+      const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      onUpdate(items);
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.LIST, 'bookingRequests');
+      } catch (wrapped) {
+        onError?.(wrapped);
+      }
+    },
+  );
+}
+
+/**
+ * Owner-only targeted update of a booking request's status or Google Sheets sync state.
+ */
+export async function updateBookingRequestRecord(requestId, { status, syncedToSheet }) {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user) return null;
+  const patch = { updatedAt: serverTimestamp() };
+  if (typeof status === 'string') patch.status = status;
+  if (typeof syncedToSheet === 'boolean') patch.syncedToSheet = syncedToSheet;
+  try {
+    await updateDoc(doc(db, 'bookingRequests', requestId), patch);
+    return patch;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, `bookingRequests/${requestId}`);
+  }
+}
+
+/**
+ * Owner-only read of saved Google Sheets link settings.
+ */
+export async function fetchStudioSheetsConfig() {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user) return null;
+  try {
+    const snap = await getDoc(doc(db, 'studioSettings', 'googleSheets'));
+    return snap.exists() ? snap.data() : null;
+  } catch (error) {
+    if (isPermissionDeniedError(error)) return null;
+    handleFirestoreError(error, OperationType.GET, 'studioSettings/googleSheets');
+  }
+}
+
+/**
+ * Owner-only save of linked Google Sheet configuration.
+ */
+export async function saveStudioSheetsConfig({
+  spreadsheetId,
+  spreadsheetTitle,
+  sheetName,
+  spreadsheetUrl,
+  autoSync = true,
+}) {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user) return null;
+  const record = {
+    spreadsheetId: String(spreadsheetId || '').trim(),
+    spreadsheetTitle: String(spreadsheetTitle || '').trim().slice(0, 160),
+    sheetName: String(sheetName || '').trim().slice(0, 120),
+    spreadsheetUrl: String(spreadsheetUrl || '').trim().slice(0, 300),
+    autoSync: Boolean(autoSync),
+    updatedAt: serverTimestamp(),
+  };
+  try {
+    await setDoc(doc(db, 'studioSettings', 'googleSheets'), record);
+    return record;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, 'studioSettings/googleSheets');
+  }
 }

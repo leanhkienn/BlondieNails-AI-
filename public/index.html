@@ -666,11 +666,18 @@
                 </svg>
               </div>
 
-              <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="ersa-btn-black w-full px-6 py-3.5">
-                <i data-lucide="calendar" class="w-4 h-4"></i>
-                <span>Open Google Calendar Booking</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </a>
+              <div class="space-y-2.5">
+                <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="ersa-btn-black w-full px-6 py-3.5">
+                  <i data-lucide="calendar" class="w-4 h-4"></i>
+                  <span>Open Google Calendar Booking</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+                <button id="br-toggle-btn" type="button" aria-expanded="false" aria-controls="booking-request-drawer" data-track-id="btn_propose_time_toggle" data-track-label="Or Propose a Time" data-track-category="button" class="ersa-btn-outline w-full px-6 py-3.5 bg-white">
+                  <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                  <span>Or Propose a Time</span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 br-toggle-chevron"></i>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -699,6 +706,181 @@
                 <i data-lucide="instagram" class="w-4 h-4"></i>
                 <span>Follow @theblondie.nails</span>
               </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Interactive 3-Hour Session Time Request Form (Smoothly Revealed on Click) -->
+        <div id="booking-request-drawer" class="br-drawer-reveal" aria-hidden="true" inert>
+          <div class="br-drawer-reveal-inner">
+            <div class="br-drawer-reveal-content">
+              <div id="booking-request-card" class="scroll-mt-24 bg-white border border-[#eaeaea] rounded-2xl p-6 sm:p-9 space-y-7 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#efefef] pb-5">
+                  <div class="space-y-1.5">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#737373]">3-Hour Sessions · Request Only</p>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-normal text-[#0b0b0b]">Propose a Date &amp; Time</h3>
+                    <p class="text-sm text-[#595959] max-w-2xl leading-relaxed">
+                      Choose up to <strong class="font-semibold text-[#0b0b0b]">3 preferred dates &amp; 3-hour session windows</strong>. <span class="text-[#737373]">Proposed times are not guaranteed until confirmed.</span>
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2 self-start sm:self-auto shrink-0">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#f6f6f6] border border-[#e5e5e5] text-[11px] font-bold uppercase tracking-[0.1em] text-[#0b0b0b]">
+                      <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                      <span>3 Hrs / Session</span>
+                    </span>
+                    <button id="br-close-drawer-btn" type="button" aria-label="Hide propose a time form" class="w-8 h-8 rounded-full border border-[#e2e2e2] bg-white text-[#595959] hover:text-[#0b0b0b] hover:border-[#0b0b0b] inline-flex items-center justify-center transition-colors">
+                      <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <form id="booking-request-form" class="space-y-6" novalidate>
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                    <!-- Step 1: Interactive Editorial Mini Calendar -->
+                    <div class="lg:col-span-5 bg-[#fafafa] border border-[#ececec] rounded-xl p-5 space-y-4">
+                      <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]">1. Select Date</p>
+                        <div class="flex items-center justify-between gap-2">
+                          <button id="br-cal-prev" type="button" aria-label="Previous month" class="w-8 h-8 rounded-full border border-[#e2e2e2] bg-white text-[#0b0b0b] inline-flex items-center justify-center hover:border-[#0b0b0b] transition-colors disabled:opacity-35 disabled:cursor-not-allowed">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                          </button>
+                          <span id="br-calendar-month-label" class="font-serif text-lg font-medium text-[#0b0b0b] text-center">Month</span>
+                          <button id="br-cal-next" type="button" aria-label="Next month" class="w-8 h-8 rounded-full border border-[#e2e2e2] bg-white text-[#0b0b0b] inline-flex items-center justify-center hover:border-[#0b0b0b] transition-colors">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-7 text-center text-[10px] font-bold uppercase tracking-[0.1em] text-[#737373] pb-1">
+                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                      </div>
+                      <div id="br-calendar-grid" class="grid grid-cols-7 gap-1" role="grid" aria-label="Choose appointment date"></div>
+
+                      <p class="text-[11px] text-[#737373] pt-1 border-t border-[#ececec] flex items-center justify-between">
+                        <span>All times in Eastern Time (ET)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#0b0b0b]"></span>Has slot</span>
+                      </p>
+                    </div>
+
+                    <!-- Step 2: Interactive 3-Hour Session Slot Picker -->
+                    <div class="lg:col-span-7 space-y-4">
+                      <div class="space-y-3">
+                        <div class="space-y-1">
+                          <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]">2. Choose 3-Hour Window</p>
+                          <p id="br-selected-date-label" class="font-serif text-lg sm:text-xl text-[#0b0b0b]">Select a date</p>
+                        </div>
+                        <div id="br-period-tabs" class="grid grid-cols-4 gap-1.5" role="group" aria-label="Filter slots by time of day">
+                          <button type="button" class="insights-filter-pill !px-1.5 !py-1.5 !text-[10px] !tracking-[0.05em] text-center whitespace-nowrap is-active" data-br-period="all">All</button>
+                          <button type="button" class="insights-filter-pill !px-1.5 !py-1.5 !text-[10px] !tracking-[0.05em] text-center whitespace-nowrap" data-br-period="morning">Morning</button>
+                          <button type="button" class="insights-filter-pill !px-1.5 !py-1.5 !text-[10px] !tracking-[0.05em] text-center whitespace-nowrap" data-br-period="afternoon">Afternoon</button>
+                          <button type="button" class="insights-filter-pill !px-1.5 !py-1.5 !text-[10px] !tracking-[0.05em] text-center whitespace-nowrap" data-br-period="evening">Evening</button>
+                        </div>
+                      </div>
+
+                      <div id="br-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Available 3-hour appointment slots"></div>
+
+                      <p id="br-slot-hint" class="text-xs text-[#737373] leading-relaxed">
+                        Sessions run 3 hours between 9:00 AM and 11:00 PM (last start 8:00 PM). Tap up to 3 preferred slots across any dates.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Smoothly Revealing Selected Proposed Slots Tray -->
+                  <div id="br-selected-slots-wrap" class="br-reveal" aria-live="polite">
+                    <div class="br-reveal-inner">
+                      <div class="bg-[#fafafa] border border-[#e6e6e6] rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]">Your Proposed 3-Hour Slots</span>
+                          <span id="br-selected-count" class="text-xs font-semibold text-[#595959] tabular-nums">0 / 3 selected</span>
+                        </div>
+                        <div id="br-selected-chips" class="flex flex-wrap gap-2"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: Client Details -->
+                  <div class="pt-2 border-t border-[#efefef] space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]">3. Your Details</span>
+                      <span class="text-xs text-[#737373]">Required fields marked *</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div class="space-y-1.5">
+                        <label for="br-client-name" class="block text-xs font-semibold text-[#262626]">Your Name *</label>
+                        <input id="br-client-name" name="clientName" type="text" required maxlength="80" autocomplete="name" placeholder="e.g. Sarah Nguyen" class="br-input" />
+                      </div>
+                      <div class="space-y-1.5">
+                        <label for="br-client-contact" class="block text-xs font-semibold text-[#262626]">Instagram Handle or Contact *</label>
+                        <input id="br-client-contact" name="contact" type="text" required maxlength="100" placeholder="e.g. @yourhandle or email" class="br-input" />
+                      </div>
+                    </div>
+
+                    <div id="br-estimate-carryover" class="hidden bg-[#f9f9f9] border border-[#e6e6e6] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-[#0b0b0b] shrink-0"></i>
+                        <span class="text-[#404040] truncate">Estimator set attached: <strong id="br-estimate-carryover-text" class="text-[#0b0b0b] font-semibold"></strong></span>
+                      </div>
+                      <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0b0b0b] cursor-pointer shrink-0">
+                        <input id="br-include-estimate" type="checkbox" checked class="accent-black" />
+                        <span>Include estimate</span>
+                      </label>
+                    </div>
+
+                    <div class="space-y-1.5">
+                      <label for="br-client-notes" class="block text-xs font-semibold text-[#262626]">Nail Inspo or Service Notes <span class="text-[#737373] font-normal">(Optional)</span></label>
+                      <textarea id="br-client-notes" name="notes" rows="2" maxlength="500" placeholder="Share preferred set style, nail length, colors, or anything helpful..." class="br-input resize-y"></textarea>
+                    </div>
+
+                    <div class="br-hp-field" aria-hidden="true">
+                      <label for="br-website">Website</label>
+                      <input id="br-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <div id="br-form-error" class="hidden bg-[#fdf4f7] border border-[#f2d6e0] text-[#7a1e42] rounded-xl px-4 py-3 text-xs font-medium" role="alert"></div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                      <p class="text-xs text-[#595959] leading-relaxed">
+                        <strong class="font-bold underline underline-offset-2 text-[#0b0b0b]">Cash only</strong> at appointment (<strong class="font-bold underline underline-offset-2 text-[#0b0b0b]">2 ATMs onsite</strong>) · Free gel removal included.
+                      </p>
+                      <button id="br-submit-btn" type="submit" data-track-id="btn_submit_booking_request" data-track-label="Submit & Text Me" data-track-category="button" class="ersa-btn-black px-7 py-3.5 whitespace-nowrap shrink-0">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                        <span id="br-submit-label">Submit &amp; Text Me</span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Smooth Confirmation Screen + Instagram DM Handoff (No Repeat Submit Button) -->
+                <div id="br-confirmation-panel" class="hidden py-6 sm:py-8 text-center space-y-5">
+                  <div class="w-12 h-12 rounded-full bg-black text-white mx-auto flex items-center justify-center">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                  </div>
+                  <div class="space-y-1.5 max-w-lg mx-auto">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#737373]">Request Submitted · Not Guaranteed Until Confirmed</p>
+                    <h4 class="font-serif text-2xl sm:text-3xl text-[#0b0b0b]">Thank You, <span id="br-confirm-name">Guest</span></h4>
+                    <p id="br-confirm-subtitle" class="text-sm text-[#595959] leading-relaxed">
+                      Your proposed time(s) have been saved and copied for Instagram DM (<strong id="br-confirm-contact" class="text-[#0b0b0b] font-semibold"></strong>). Tap below if Instagram didn't open automatically.
+                    </p>
+                  </div>
+                  <div id="br-confirm-slots" class="flex flex-wrap items-center justify-center gap-2 max-w-xl mx-auto"></div>
+                  <pre id="br-confirm-dm-preview" class="whitespace-pre-wrap text-left font-sans text-xs sm:text-[13px] text-[#262626] bg-[#fafafa] border border-[#e6e6e6] rounded-xl p-4 max-w-lg mx-auto leading-relaxed"></pre>
+                  <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <a id="br-confirm-ig-link" href="https://ig.me/m/theblondie.nails" target="_blank" rel="noopener noreferrer" class="ersa-btn-black px-6 py-3">
+                      <i data-lucide="instagram" class="w-4 h-4"></i>
+                      <span>Open Instagram DM</span>
+                      <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="br-confirm-copy-btn" type="button" class="ersa-btn-outline px-5 py-3">
+                      <i data-lucide="copy" class="w-4 h-4"></i>
+                      <span>Copy Message</span>
+                    </button>
+                  </div>
+                  <p id="br-confirm-cooldown-note" class="text-xs text-[#737373] max-w-md mx-auto leading-relaxed">
+                    Need to change your times? Message @theblondie.nails directly on Instagram.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -760,9 +942,19 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button id="insights-signin-btn" type="button" class="ersa-btn-black px-6 py-3.5">
-              <i data-lucide="lock-open" class="w-4 h-4"></i>
-              <span>Sign in with Google</span>
+            <button id="insights-signin-btn" type="button" class="gsi-material-button">
+              <div class="gsi-material-button-content-wrapper">
+                <div class="gsi-material-button-icon">
+                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="block w-full h-full">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                    <path fill="none" d="M0 0h48v48H0z"></path>
+                  </svg>
+                </div>
+                <span>Sign in with Google</span>
+              </div>
             </button>
             <button id="insights-gate-signout-btn" type="button" class="hidden ersa-btn-outline px-5 py-3">
               <span>Switch Account</span>
@@ -787,6 +979,70 @@
             <p id="insights-exclusion-text" class="leading-relaxed">
               Your clicks are automatically excluded while signed in. Turn on <strong class="font-semibold text-[#0b0b0b]">Ignore Device</strong> above to keep excluding this browser even after signing out.
             </p>
+          </div>
+
+          <!-- Booking Requests & Google Sheets Auto-Sync Hub -->
+          <div id="owner-bookings-panel" class="bg-white border border-[#eaeaea] rounded-xl p-6 space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#efefef] pb-4">
+              <div class="space-y-1">
+                <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Client Time Requests &amp; Google Sheets</p>
+                <h3 class="font-serif text-xl sm:text-2xl text-[#0b0b0b]">Booking Requests (<span id="owner-bookings-count">0</span>)</h3>
+                <p class="text-xs text-[#595959]">
+                  Client requests submitted on the Book page appear here privately and sync straight to your Google Sheet.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="sheets-reconnect-btn" type="button" class="hidden gsi-material-button !h-9 !text-xs !px-3.5">
+                  <div class="gsi-material-button-content-wrapper">
+                    <div class="gsi-material-button-icon !w-4 !h-4 !min-w-[16px]">
+                      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="block w-full h-full">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                        <path fill="none" d="M0 0h48v48H0z"></path>
+                      </svg>
+                    </div>
+                    <span>Connect Google Sheets</span>
+                  </div>
+                </button>
+                <button id="sheets-create-btn" type="button" class="hidden ersa-btn-black px-3.5 py-2 text-[10.5px] whitespace-nowrap">
+                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                  <span>Create New Booking Sheet</span>
+                </button>
+                <button id="sheets-pick-btn" type="button" class="hidden ersa-btn-outline px-3.5 py-2 text-[10.5px] whitespace-nowrap">
+                  <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                  <span>Link Existing Sheet</span>
+                </button>
+                <button id="sheets-autosync-btn" type="button" class="hidden ersa-btn-outline px-3.5 py-2 text-[10.5px] whitespace-nowrap" aria-pressed="false">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  <span id="sheets-autosync-label">Auto-Sync: Off</span>
+                </button>
+                <button id="sheets-sync-now-btn" type="button" class="hidden ersa-btn-black px-3.5 py-2 text-[10.5px] whitespace-nowrap">
+                  <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+                  <span id="sheets-sync-now-label">Sync to Google Sheets</span>
+                </button>
+                <a id="sheets-open-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden ersa-btn-outline px-3.5 py-2 text-[10.5px] whitespace-nowrap">
+                  <span>Open Sheet</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+
+            <div id="sheets-status-banner" class="bg-[#fafafa] border border-[#ececec] rounded-lg px-4 py-3 text-xs text-[#404040] flex flex-wrap items-center justify-between gap-2">
+              <span id="sheets-status-text">Connect Google Sheets to create or link a spreadsheet for incoming booking requests.</span>
+              <button id="sheets-change-btn" type="button" class="hidden underline underline-offset-4 font-semibold text-[#0b0b0b] hover:opacity-70">Change Sheet</button>
+            </div>
+
+            <div id="sheets-picker-wrap" class="hidden bg-[#fafafa] border border-[#e5e5e5] rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold uppercase tracking-[0.1em] text-[#0b0b0b]">Select a Spreadsheet from Your Google Drive</p>
+                <button id="sheets-picker-close" type="button" class="text-xs text-[#595959] underline underline-offset-2 hover:text-black">Cancel</button>
+              </div>
+              <div id="sheets-picker-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+            </div>
+
+            <div id="owner-bookings-list" class="space-y-3"></div>
           </div>
 
           <!-- Top 4 KPI Summary Cards -->
@@ -1009,6 +1265,58 @@
     </div>
   </div>
 
+  <!-- Custom Confirmation Modal for Google Sheets Mutations -->
+  <div id="sheets-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="sheets-confirm-title">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#e5e5e5] space-y-4">
+      <div class="space-y-1.5">
+        <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#737373]">Confirm Google Sheets Action</p>
+        <h3 id="sheets-confirm-title" class="font-serif text-2xl text-[#0b0b0b]">Confirm Update</h3>
+        <p id="sheets-confirm-body" class="text-sm text-[#595959] leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="sheets-confirm-cancel" type="button" class="ersa-btn-outline px-4 py-2.5 text-xs">Cancel</button>
+        <button id="sheets-confirm-proceed" type="button" class="ersa-btn-black px-5 py-2.5 text-xs">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Circle-to-Check Modal After Submitting Booking Request -->
+  <div id="br-submit-modal" class="fixed inset-0 z-[130] hidden items-center justify-center p-5" role="alertdialog" aria-modal="true" aria-labelledby="br-submit-modal-title" aria-describedby="br-submit-modal-sub">
+    <div class="br-submit-modal-card relative bg-white rounded-2xl max-w-sm w-full px-7 py-9 shadow-2xl border border-[#e6e6e6] text-center space-y-5">
+      <button id="br-submit-modal-close" type="button" aria-label="Close notice" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full border border-transparent text-[#8c8c8c] hover:text-[#0b0b0b] hover:border-[#e2e2e2] inline-flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="pt-1" aria-hidden="true">
+        <svg class="br-check-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle class="br-check-ring" cx="36" cy="36" r="30" />
+          <circle class="br-check-fill" cx="36" cy="36" r="30" />
+          <path class="br-check-tick" d="M22.5 37L32 46.5L50.5 26.5" />
+        </svg>
+      </div>
+
+      <div class="br-modal-copy space-y-2.5">
+        <h3 id="br-submit-modal-title" class="font-serif text-2xl font-normal text-[#0b0b0b] leading-snug">
+          Your request has been submitted
+        </h3>
+        <p id="br-submit-modal-sub" class="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#595959]">
+          <i data-lucide="instagram" class="w-3.5 h-3.5 text-[#0b0b0b]"></i>
+          <span id="br-submit-modal-status-text">Directing to Instagram<span class="br-dot-pulse" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
+        </p>
+        <p id="br-submit-modal-hint" class="text-xs text-[#737373] leading-relaxed">
+          Your selected times are copied — just tap Paste in Instagram DM.
+        </p>
+        <div class="pt-2">
+          <a id="br-submit-modal-ig-link" href="https://ig.me/m/theblondie.nails" rel="noopener noreferrer" class="ersa-btn-black w-full px-5 py-3 text-xs">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>Open Instagram DM</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 text-xs font-semibold uppercase opacity-0 pointer-events-none transition-opacity duration-200">
     Copied!
@@ -1036,9 +1344,16 @@
       subscribeAuthState,
       signInWithGoogle,
       signOutOwner,
+      getWorkspaceAccessToken,
+      clearWorkspaceAccessToken,
       fetchAnalyticsSnapshot,
       subscribeLiveAnalytics,
-      resetAllAnalytics
+      resetAllAnalytics,
+      submitBookingRequest,
+      subscribeBookingRequests,
+      updateBookingRequestRecord,
+      fetchStudioSheetsConfig,
+      saveStudioSheetsConfig
     } from '/firebase-tracker.js';
     import {
       hasDesignAddon,
@@ -1047,6 +1362,29 @@
       isFingersSelectionRequired,
       getEstimatorTotalDisplay
     } from '/estimator-logic.js';
+    import {
+      DAILY_THREE_HOUR_SLOTS,
+      MAX_PROPOSED_SLOTS,
+      getStudioTodayIso,
+      parseIsoDate,
+      formatDisplayDate,
+      buildCalendarMonthGrid,
+      toggleProposedSlot,
+      validateAndBuildBookingRequest,
+      isSafeGoogleSheetUrl,
+      buildInstagramBookingMessage,
+      buildInstagramDmUrl,
+      getInstagramRedirectStrategy,
+      formatCooldownDuration,
+      readClientBookingCooldown,
+      writeClientBookingCooldown
+    } from '/booking-request-logic.js';
+    import {
+      listUserSpreadsheets,
+      getSpreadsheetMetadata,
+      createBookingSpreadsheet,
+      appendBookingRowsToSheet
+    } from '/google-sheets-sync.js';
 
     const PORTFOLIO_SETS = [
       {
@@ -2071,6 +2409,9 @@
       if (targetId === 'parking') {
         void initParkingGoogleMap();
       }
+      if (targetId === 'book') {
+        syncBookingEstimateCarryover();
+      }
       if (targetId === 'insights') {
         void onEnterInsightsPage();
       } else {
@@ -2448,8 +2789,10 @@
         actions.classList.add('flex');
         if (ownerEmailEl) ownerEmailEl.textContent = insightsState.user.email || '';
         void loadInsightsData();
+        void startOwnerBookingRequestsSync();
       } else {
         stopLiveAnalytics();
+        stopOwnerBookingRequestsSync();
         insightsState.liveSync = false;
         updateLiveToggleUi();
         dash.classList.add('hidden');
@@ -2468,7 +2811,7 @@
           if (title) title.textContent = 'Owner Sign-In Required';
           if (desc) {
             desc.textContent =
-              'Every tab, section tile, estimator option, parking button, map pin, and booking CTA is automatically recorded in Firebase Firestore. Sign in with your studio Google account to view the live rankings.';
+              'Sign in with your studio Google account to view click insights, manage client booking requests, and sync responses to Google Sheets.';
           }
           signInBtn?.classList.remove('hidden');
           switchBtn?.classList.add('hidden');
@@ -2603,6 +2946,7 @@
 
     async function onEnterInsightsPage() {
       initInsightsControls();
+      initOwnerBookingControls();
       if (insightsState.authReady) {
         syncInsightsAuthUi();
       }
@@ -2610,8 +2954,1171 @@
 
     function onLeaveInsightsPage() {
       stopLiveAnalytics();
+      stopOwnerBookingRequestsSync();
       insightsState.liveSync = false;
       updateLiveToggleUi();
+    }
+
+    /* ======================================================================
+       Interactive 3-Hour Booking Request Form (9 AM – 11 PM ET, No Sign-In)
+       ====================================================================== */
+    const bookingFormState = {
+      todayIso: getStudioTodayIso(),
+      viewYear: 0,
+      viewMonth: 0,
+      activeDateIso: '',
+      activePeriod: 'all',
+      selectedSlots: [],
+      isSubmitting: false
+    };
+
+    function getCurrentEstimatorSummaryLine() {
+      if (isFingersSelectionRequired(state.selectedAddons, state.fingersId)) return '';
+      const items = getSelectedItems();
+      const total = items.reduce((sum, i) => sum + i.price, 0);
+      const isDefaultOnly =
+        state.baseId === 'solid' &&
+        !state.enhancementId &&
+        state.selectedAddons.size === 0 &&
+        !state.fingersId;
+      if (isDefaultOnly) return '';
+      return `${items.map((i) => i.label).join(' + ')} — $${total}`;
+    }
+
+    function syncBookingEstimateCarryover() {
+      const box = document.getElementById('br-estimate-carryover');
+      const textEl = document.getElementById('br-estimate-carryover-text');
+      if (!box || !textEl) return;
+      const summary = getCurrentEstimatorSummaryLine();
+      if (summary) {
+        textEl.textContent = summary;
+        box.classList.remove('hidden');
+      } else {
+        textEl.textContent = '';
+        box.classList.add('hidden');
+      }
+    }
+
+    function showBookingFormError(msg) {
+      const el = document.getElementById('br-form-error');
+      if (!el) return;
+      if (!msg) {
+        el.textContent = '';
+        el.classList.add('hidden');
+        return;
+      }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function renderBookingCalendar(animate = false) {
+      const gridEl = document.getElementById('br-calendar-grid');
+      const monthLabelEl = document.getElementById('br-calendar-month-label');
+      const prevBtn = document.getElementById('br-cal-prev');
+      if (!gridEl || !monthLabelEl) return;
+
+      const todayParsed = parseIsoDate(bookingFormState.todayIso);
+      const isAtMinMonth =
+        todayParsed &&
+        bookingFormState.viewYear === todayParsed.year &&
+        bookingFormState.viewMonth === todayParsed.monthIndex;
+      if (prevBtn) prevBtn.disabled = Boolean(isAtMinMonth);
+
+      const grid = buildCalendarMonthGrid(
+        bookingFormState.viewYear,
+        bookingFormState.viewMonth,
+        bookingFormState.todayIso
+      );
+      monthLabelEl.textContent = grid.monthLabel;
+
+      const datesWithSlots = new Set(bookingFormState.selectedSlots.map((s) => s.isoDate));
+      gridEl.textContent = '';
+      if (animate) {
+        gridEl.classList.remove('br-month-animate');
+        void gridEl.offsetWidth;
+        gridEl.classList.add('br-month-animate');
+      }
+
+      grid.cells.forEach((cell) => {
+        if (cell.empty) {
+          const spacer = document.createElement('span');
+          spacer.setAttribute('aria-hidden', 'true');
+          gridEl.appendChild(spacer);
+          return;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'br-cal-day';
+        btn.dataset.isoDate = cell.isoDate;
+        btn.disabled = cell.isPast;
+        if (cell.isToday) btn.classList.add('is-today');
+        if (cell.isoDate === bookingFormState.activeDateIso) {
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+        } else {
+          btn.setAttribute('aria-pressed', 'false');
+        }
+        btn.setAttribute('aria-label', formatDisplayDate(cell.isoDate));
+
+        const numSpan = document.createElement('span');
+        numSpan.textContent = String(cell.day);
+        btn.appendChild(numSpan);
+
+        if (datesWithSlots.has(cell.isoDate)) {
+          const dot = document.createElement('span');
+          dot.className = 'br-cal-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          bookingFormState.activeDateIso = cell.isoDate;
+          showBookingFormError('');
+          renderBookingCalendar(false);
+          renderBookingSlots(true);
+        });
+
+        gridEl.appendChild(btn);
+      });
+    }
+
+    function renderBookingSlots(animate = false) {
+      const slotsEl = document.getElementById('br-slots-grid');
+      const dateLabelEl = document.getElementById('br-selected-date-label');
+      if (!slotsEl || !dateLabelEl) return;
+
+      dateLabelEl.textContent = formatDisplayDate(bookingFormState.activeDateIso);
+      const selectedIds = new Set(bookingFormState.selectedSlots.map((s) => s.id));
+      const filteredSlots = DAILY_THREE_HOUR_SLOTS.filter(
+        (slot) => bookingFormState.activePeriod === 'all' || slot.period === bookingFormState.activePeriod
+      );
+
+      slotsEl.textContent = '';
+      if (animate) {
+        slotsEl.classList.remove('br-month-animate');
+        void slotsEl.offsetWidth;
+        slotsEl.classList.add('br-month-animate');
+      }
+
+      filteredSlots.forEach((slot) => {
+        const slotId = `${bookingFormState.activeDateIso}__${slot.startKey}`;
+        const isSelected = selectedIds.has(slotId);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `br-slot-btn${isSelected ? ' is-selected' : ''}`;
+        btn.dataset.slotStart = slot.startKey;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'text-xs sm:text-[13px] font-semibold tabular-nums';
+        timeSpan.textContent = slot.rangeLabel;
+
+        const badgeSpan = document.createElement('span');
+        badgeSpan.className = 'br-slot-badge';
+        badgeSpan.textContent = isSelected ? 'Selected' : '3 hrs';
+
+        btn.appendChild(timeSpan);
+        btn.appendChild(badgeSpan);
+
+        btn.addEventListener('click', () => {
+          const next = toggleProposedSlot(
+            bookingFormState.selectedSlots,
+            bookingFormState.activeDateIso,
+            slot.startKey
+          );
+          bookingFormState.selectedSlots = next.slots;
+          if (next.action === 'limit') {
+            showToast(next.message);
+          } else {
+            showBookingFormError('');
+          }
+          renderBookingCalendar(false);
+          renderBookingSlots(false);
+          renderSelectedSlotChips();
+        });
+
+        slotsEl.appendChild(btn);
+      });
+    }
+
+    function renderSelectedSlotChips() {
+      const wrap = document.getElementById('br-selected-slots-wrap');
+      const chipsEl = document.getElementById('br-selected-chips');
+      const countEl = document.getElementById('br-selected-count');
+      if (!wrap || !chipsEl || !countEl) return;
+
+      const count = bookingFormState.selectedSlots.length;
+      countEl.textContent = `${count} / ${MAX_PROPOSED_SLOTS} selected`;
+      wrap.classList.toggle('is-open', count > 0);
+
+      chipsEl.textContent = '';
+      bookingFormState.selectedSlots.forEach((slot) => {
+        const chip = document.createElement('span');
+        chip.className = 'br-slot-chip';
+
+        const text = document.createElement('span');
+        text.textContent = slot.label;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'w-4 h-4 rounded-full bg-white/20 hover:bg-white/35 inline-flex items-center justify-center text-[11px] leading-none transition-colors';
+        removeBtn.setAttribute('aria-label', `Remove ${slot.label}`);
+        removeBtn.textContent = '×';
+        removeBtn.addEventListener('click', () => {
+          const next = toggleProposedSlot(bookingFormState.selectedSlots, slot.isoDate, slot.startKey);
+          bookingFormState.selectedSlots = next.slots;
+          renderBookingCalendar(false);
+          renderBookingSlots(false);
+          renderSelectedSlotChips();
+        });
+
+        chip.appendChild(text);
+        chip.appendChild(removeBtn);
+        chipsEl.appendChild(chip);
+      });
+    }
+
+    function initBookingRequestForm() {
+      const form = document.getElementById('booking-request-form');
+      if (!form) return;
+
+      const drawer = document.getElementById('booking-request-drawer');
+      const toggleBtn = document.getElementById('br-toggle-btn');
+      const closeDrawerBtn = document.getElementById('br-close-drawer-btn');
+      const cardEl = document.getElementById('booking-request-card');
+
+      const setBookingDrawerOpen = (open, { scrollIntoView = false } = {}) => {
+        if (!drawer) return;
+        drawer.classList.toggle('is-open', open);
+        drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (open) {
+          drawer.removeAttribute('inert');
+          syncBookingEstimateCarryover();
+        } else {
+          drawer.setAttribute('inert', '');
+        }
+        toggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && scrollIntoView && cardEl) {
+          const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          window.setTimeout(() => {
+            cardEl.scrollIntoView({
+              behavior: reducedMotion ? 'auto' : 'smooth',
+              block: 'start'
+            });
+          }, reducedMotion ? 0 : 120);
+        }
+      };
+
+      toggleBtn?.addEventListener('click', () => {
+        const isOpen = drawer?.classList.contains('is-open');
+        setBookingDrawerOpen(!isOpen, { scrollIntoView: !isOpen });
+      });
+
+      closeDrawerBtn?.addEventListener('click', () => {
+        setBookingDrawerOpen(false);
+        toggleBtn?.focus?.();
+      });
+
+      bookingFormState.todayIso = getStudioTodayIso();
+      const parsedToday = parseIsoDate(bookingFormState.todayIso) || { year: 2027, monthIndex: 0, day: 1 };
+      bookingFormState.viewYear = parsedToday.year;
+      bookingFormState.viewMonth = parsedToday.monthIndex;
+      bookingFormState.activeDateIso = bookingFormState.todayIso;
+
+      document.getElementById('br-cal-prev')?.addEventListener('click', () => {
+        const min = parseIsoDate(bookingFormState.todayIso);
+        if (min && bookingFormState.viewYear === min.year && bookingFormState.viewMonth === min.monthIndex) return;
+        bookingFormState.viewMonth -= 1;
+        if (bookingFormState.viewMonth < 0) {
+          bookingFormState.viewMonth = 11;
+          bookingFormState.viewYear -= 1;
+        }
+        renderBookingCalendar(true);
+      });
+
+      document.getElementById('br-cal-next')?.addEventListener('click', () => {
+        bookingFormState.viewMonth += 1;
+        if (bookingFormState.viewMonth > 11) {
+          bookingFormState.viewMonth = 0;
+          bookingFormState.viewYear += 1;
+        }
+        renderBookingCalendar(true);
+      });
+
+      document.querySelectorAll('[data-br-period]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          bookingFormState.activePeriod = btn.dataset.brPeriod || 'all';
+          document.querySelectorAll('[data-br-period]').forEach((el) => {
+            el.classList.toggle('is-active', el === btn);
+          });
+          renderBookingSlots(true);
+        });
+      });
+
+      const submitModal = document.getElementById('br-submit-modal');
+      const submitModalCloseBtn = document.getElementById('br-submit-modal-close');
+      let submitRedirectTimer = null;
+
+      const closeSubmitModal = () => {
+        if (submitRedirectTimer) {
+          window.clearTimeout(submitRedirectTimer);
+          submitRedirectTimer = null;
+        }
+        if (!submitModal) return;
+        submitModal.classList.remove('is-open');
+        window.setTimeout(() => {
+          if (!submitModal.classList.contains('is-open')) {
+            submitModal.classList.add('hidden');
+            submitModal.classList.remove('flex');
+          }
+        }, 260);
+      };
+
+      const openSubmitModal = (igDmUrl, copied) => {
+        if (!submitModal) return;
+        const hintEl = document.getElementById('br-submit-modal-hint');
+        const modalIgLink = document.getElementById('br-submit-modal-ig-link');
+        const statusTextEl = document.getElementById('br-submit-modal-status-text');
+
+        let isEmbedded = false;
+        try {
+          isEmbedded = window.self !== window.top;
+        } catch {
+          isEmbedded = true;
+        }
+        const strategy = getInstagramRedirectStrategy({ isEmbedded });
+
+        if (hintEl) {
+          hintEl.textContent = copied
+            ? 'Your selected times are copied — just tap Paste in Instagram DM.'
+            : 'Tap Copy Message on the next screen if needed.';
+        }
+        if (modalIgLink) {
+          modalIgLink.setAttribute('href', igDmUrl);
+          if (strategy === 'same-tab') {
+            modalIgLink.removeAttribute('target');
+          } else {
+            modalIgLink.setAttribute('target', '_blank');
+          }
+        }
+        if (statusTextEl) {
+          statusTextEl.textContent = '';
+          statusTextEl.appendChild(document.createTextNode('Directing to Instagram'));
+          const dots = document.createElement('span');
+          dots.className = 'br-dot-pulse';
+          dots.setAttribute('aria-hidden', 'true');
+          for (let i = 0; i < 3; i += 1) {
+            const dot = document.createElement('span');
+            dot.textContent = '.';
+            dots.appendChild(dot);
+          }
+          statusTextEl.appendChild(dots);
+        }
+
+        submitModal.classList.remove('hidden', 'is-open');
+        submitModal.classList.add('flex');
+        void submitModal.offsetWidth;
+        submitModal.classList.add('is-open');
+
+        if (submitRedirectTimer) window.clearTimeout(submitRedirectTimer);
+        if (strategy === 'same-tab') {
+          const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          submitRedirectTimer = window.setTimeout(() => {
+            submitRedirectTimer = null;
+            window.location.assign(igDmUrl);
+          }, reducedMotion ? 600 : 1550);
+        }
+      };
+
+      submitModalCloseBtn?.addEventListener('click', closeSubmitModal);
+      submitModal?.addEventListener('click', (ev) => {
+        if (ev.target === submitModal) closeSubmitModal();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && submitModal?.classList.contains('is-open')) {
+          closeSubmitModal();
+        }
+      });
+
+      let formInteractionStartedAt = Date.now();
+
+      const getSafeStorage = () => {
+        try {
+          return window.localStorage;
+        } catch {
+          return null;
+        }
+      };
+
+      const renderSubmittedConfirmationState = ({
+        clientName = '',
+        contact = '',
+        slots = [],
+        dmMessage = '',
+        retryAfterSec = 1800,
+        serverMessage = ''
+      } = {}) => {
+        const confirmPanel = document.getElementById('br-confirmation-panel');
+        const confirmName = document.getElementById('br-confirm-name');
+        const confirmContact = document.getElementById('br-confirm-contact');
+        const confirmSubtitle = document.getElementById('br-confirm-subtitle');
+        const confirmSlots = document.getElementById('br-confirm-slots');
+        const confirmDmPreview = document.getElementById('br-confirm-dm-preview');
+        const confirmIgLink = document.getElementById('br-confirm-ig-link');
+        const confirmCopyBtn = document.getElementById('br-confirm-copy-btn');
+        const cooldownNote = document.getElementById('br-confirm-cooldown-note');
+
+        const igDmUrl = buildInstagramDmUrl();
+        if (confirmName) confirmName.textContent = clientName || 'Guest';
+        if (confirmContact) confirmContact.textContent = contact || '@theblondie.nails';
+
+        if (confirmSubtitle && !contact && serverMessage) {
+          confirmSubtitle.textContent = serverMessage;
+        }
+
+        if (confirmSlots) {
+          confirmSlots.textContent = '';
+          if (Array.isArray(slots) && slots.length > 0) {
+            slots.forEach((slotLabel) => {
+              const badge = document.createElement('span');
+              badge.className = 'br-slot-chip';
+              badge.textContent = slotLabel;
+              confirmSlots.appendChild(badge);
+            });
+            confirmSlots.classList.remove('hidden');
+          } else {
+            confirmSlots.classList.add('hidden');
+          }
+        }
+
+        if (confirmDmPreview) {
+          if (dmMessage) {
+            confirmDmPreview.textContent = dmMessage;
+            confirmDmPreview.classList.remove('hidden');
+            confirmCopyBtn?.classList.remove('hidden');
+          } else {
+            confirmDmPreview.textContent = '';
+            confirmDmPreview.classList.add('hidden');
+            confirmCopyBtn?.classList.add('hidden');
+          }
+        }
+
+        if (confirmIgLink) {
+          confirmIgLink.setAttribute('href', igDmUrl);
+        }
+
+        if (cooldownNote) {
+          const waitLabel = formatCooldownDuration(retryAfterSec);
+          cooldownNote.textContent = `Need to adjust your times? Message @theblondie.nails directly on Instagram. To prevent duplicate bookings, you can submit another request in ${waitLabel}.`;
+        }
+
+        form.classList.add('hidden');
+        confirmPanel?.classList.remove('hidden');
+        confirmPanel?.classList.add('br-month-animate');
+      };
+
+      const checkActiveCooldown = async () => {
+        const localCooldown = readClientBookingCooldown(getSafeStorage());
+        if (localCooldown) {
+          renderSubmittedConfirmationState({
+            clientName: localCooldown.clientName,
+            contact: localCooldown.contact,
+            slots: localCooldown.slots,
+            dmMessage: localCooldown.dmMessage,
+            retryAfterSec: localCooldown.retryAfterSec
+          });
+          return true;
+        }
+        try {
+          const statusRes = await fetch('/api/booking-requests/status', {
+            cache: 'no-store',
+            credentials: 'same-origin'
+          });
+          if (statusRes.ok) {
+            const status = await statusRes.json();
+            if (status && status.allowed === false) {
+              renderSubmittedConfirmationState({
+                clientName: '',
+                contact: '',
+                slots: [],
+                dmMessage: '',
+                retryAfterSec: status.retryAfterSec || 1800,
+                serverMessage: status.message || 'A time request was already submitted from this session.'
+              });
+              return true;
+            }
+          }
+        } catch {
+          // Non-blocking: server authorization still enforces limits on submit
+        }
+        return false;
+      };
+
+      const setBookingDrawerOpenWithTimer = () => {
+        formInteractionStartedAt = Math.min(formInteractionStartedAt, Date.now());
+        void checkActiveCooldown();
+      };
+      toggleBtn?.addEventListener('click', setBookingDrawerOpenWithTimer);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (bookingFormState.isSubmitting) return;
+
+        const nameInput = document.getElementById('br-client-name');
+        const contactInput = document.getElementById('br-client-contact');
+        const notesInput = document.getElementById('br-client-notes');
+        const includeEst = document.getElementById('br-include-estimate');
+        const hpInput = document.getElementById('br-website');
+        const submitBtn = document.getElementById('br-submit-btn');
+        const submitLabel = document.getElementById('br-submit-label');
+
+        const estimateSummary = includeEst?.checked ? getCurrentEstimatorSummaryLine() : '';
+        const validation = validateAndBuildBookingRequest({
+          clientName: nameInput?.value || '',
+          contact: contactInput?.value || '',
+          slots: bookingFormState.selectedSlots,
+          estimateSummary,
+          notes: notesInput?.value || '',
+          todayIso: bookingFormState.todayIso
+        });
+
+        if (!validation.ok) {
+          showBookingFormError(validation.error);
+          return;
+        }
+
+        const localCooldown = readClientBookingCooldown(getSafeStorage());
+        if (localCooldown) {
+          renderSubmittedConfirmationState(localCooldown);
+          return;
+        }
+
+        showBookingFormError('');
+        bookingFormState.isSubmitting = true;
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'Submitting...';
+
+        const dmMessage = buildInstagramBookingMessage(validation.payload);
+        const igDmUrl = buildInstagramDmUrl(validation.payload);
+
+        // Kick off clipboard write synchronously inside the user's submit gesture
+        // so iOS Safari and Android Chrome do not reject it after async network calls.
+        const clipboardPromise = (async () => {
+          try {
+            if (navigator.clipboard?.writeText) {
+              await navigator.clipboard.writeText(dmMessage);
+              return true;
+            }
+          } catch {
+            // Fallback below
+          }
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = dmMessage;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            ta.style.pointerEvents = 'none';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, dmMessage.length);
+            const ok = document.execCommand('copy');
+            ta.remove();
+            return Boolean(ok);
+          } catch {
+            return false;
+          }
+        })();
+
+        try {
+          const elapsedMs = Math.max(0, Date.now() - formInteractionStartedAt);
+          const authRes = await fetch('/api/booking-requests/authorize', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'fetch'
+            },
+            body: JSON.stringify({
+              website: hpInput?.value || '',
+              elapsedMs,
+              contact: validation.payload.contact,
+              slots: validation.payload.slots
+            })
+          });
+
+          const authData = await authRes.json().catch(() => ({}));
+          if (!authRes.ok || !authData.allowed) {
+            const retrySec = Number(authData.retryAfterSec) || 0;
+            if (authData.reason === 'session_cooldown' || authData.reason === 'duplicate') {
+              renderSubmittedConfirmationState({
+                clientName: validation.payload.clientName,
+                contact: validation.payload.contact,
+                slots: validation.payload.slots,
+                dmMessage,
+                retryAfterSec: retrySec || 1800,
+                serverMessage: authData.message || ''
+              });
+              return;
+            }
+            const waitHint = retrySec > 10 ? ` (Try again in ${formatCooldownDuration(retrySec)}.)` : '';
+            showBookingFormError(`${authData.message || 'Too many requests right now. Please message @theblondie.nails on Instagram.'}${waitHint}`);
+            return;
+          }
+
+          const [copied] = await Promise.all([
+            clipboardPromise,
+            submitBookingRequest(validation.payload)
+          ]);
+
+          const cooldownSec = Number(authData.cooldownSec) || 1800;
+          writeClientBookingCooldown(getSafeStorage(), {
+            clientName: validation.payload.clientName,
+            contact: validation.payload.contact,
+            slots: validation.payload.slots,
+            dmMessage,
+            cooldownSec
+          });
+
+          renderSubmittedConfirmationState({
+            clientName: validation.payload.clientName,
+            contact: validation.payload.contact,
+            slots: validation.payload.slots,
+            dmMessage,
+            retryAfterSec: cooldownSec
+          });
+
+          openSubmitModal(igDmUrl, copied);
+        } catch {
+          showBookingFormError('Could not send your request right now. Please try again in a moment.');
+        } finally {
+          bookingFormState.isSubmitting = false;
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitLabel) submitLabel.textContent = 'Submit & Text Me';
+        }
+      });
+
+      document.getElementById('br-confirm-copy-btn')?.addEventListener('click', async () => {
+        const previewText = document.getElementById('br-confirm-dm-preview')?.textContent || '';
+        if (!previewText) return;
+        try {
+          await navigator.clipboard.writeText(previewText);
+          showToast('Instagram DM message copied!');
+        } catch {
+          showToast('Select and copy the message above.');
+        }
+      });
+
+      void checkActiveCooldown();
+
+      renderBookingCalendar(false);
+      renderBookingSlots(false);
+      renderSelectedSlotChips();
+      syncBookingEstimateCarryover();
+    }
+
+    /* ======================================================================
+       Owner Booking Requests & Google Sheets Auto-Sync Engine (/insights)
+       ====================================================================== */
+    const sheetsSyncState = {
+      controlsBound: false,
+      unsubBookings: null,
+      requests: [],
+      config: null,
+      sessionAutoSyncApproved: false,
+      isSyncing: false
+    };
+
+    function openSheetsConfirmModal({ title, body, confirmLabel = 'Confirm' }) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('sheets-confirm-modal');
+        const titleEl = document.getElementById('sheets-confirm-title');
+        const bodyEl = document.getElementById('sheets-confirm-body');
+        const cancelBtn = document.getElementById('sheets-confirm-cancel');
+        const proceedBtn = document.getElementById('sheets-confirm-proceed');
+        if (!modal || !cancelBtn || !proceedBtn) {
+          resolve(false);
+          return;
+        }
+        if (titleEl) titleEl.textContent = title;
+        if (bodyEl) bodyEl.textContent = body;
+        proceedBtn.textContent = confirmLabel;
+
+        const close = (result) => {
+          modal.classList.remove('is-open');
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }, 220);
+          cancelBtn.removeEventListener('click', onCancel);
+          proceedBtn.removeEventListener('click', onProceed);
+          modal.removeEventListener('click', onBackdrop);
+          window.removeEventListener('keydown', onKey);
+          resolve(result);
+        };
+        const onCancel = () => close(false);
+        const onProceed = () => close(true);
+        const onBackdrop = (ev) => {
+          if (ev.target === modal) close(false);
+        };
+        const onKey = (ev) => {
+          if (ev.key === 'Escape') close(false);
+        };
+
+        cancelBtn.addEventListener('click', onCancel);
+        proceedBtn.addEventListener('click', onProceed);
+        modal.addEventListener('click', onBackdrop);
+        window.addEventListener('keydown', onKey);
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+      });
+    }
+
+    function updateGoogleSheetsToolbarUi() {
+      const hasToken = Boolean(getWorkspaceAccessToken());
+      const cfg = sheetsSyncState.config;
+      const unsyncedCount = sheetsSyncState.requests.filter((r) => !r.syncedToSheet).length;
+
+      const reconnectBtn = document.getElementById('sheets-reconnect-btn');
+      const createBtn = document.getElementById('sheets-create-btn');
+      const pickBtn = document.getElementById('sheets-pick-btn');
+      const autoBtn = document.getElementById('sheets-autosync-btn');
+      const autoLabel = document.getElementById('sheets-autosync-label');
+      const syncBtn = document.getElementById('sheets-sync-now-btn');
+      const syncLabel = document.getElementById('sheets-sync-now-label');
+      const openLink = document.getElementById('sheets-open-link');
+      const statusText = document.getElementById('sheets-status-text');
+      const changeBtn = document.getElementById('sheets-change-btn');
+
+      reconnectBtn?.classList.toggle('hidden', hasToken);
+      createBtn?.classList.toggle('hidden', !hasToken || Boolean(cfg));
+      pickBtn?.classList.toggle('hidden', !hasToken || Boolean(cfg));
+      autoBtn?.classList.toggle('hidden', !hasToken || !cfg);
+      syncBtn?.classList.toggle('hidden', !hasToken || !cfg);
+      changeBtn?.classList.toggle('hidden', !hasToken || !cfg);
+
+      if (openLink) {
+        if (cfg && isSafeGoogleSheetUrl(cfg.spreadsheetUrl)) {
+          openLink.href = cfg.spreadsheetUrl;
+          openLink.classList.remove('hidden');
+        } else {
+          openLink.classList.add('hidden');
+        }
+      }
+
+      if (autoBtn && autoLabel && cfg) {
+        const autoOn = Boolean(cfg.autoSync && sheetsSyncState.sessionAutoSyncApproved);
+        autoBtn.setAttribute('aria-pressed', autoOn ? 'true' : 'false');
+        autoLabel.textContent = autoOn ? 'Auto-Sync: On' : 'Auto-Sync: Off';
+        autoBtn.classList.toggle('ersa-btn-black', autoOn);
+        autoBtn.classList.toggle('ersa-btn-outline', !autoOn);
+      }
+
+      if (syncLabel) {
+        syncLabel.textContent = sheetsSyncState.isSyncing
+          ? 'Syncing...'
+          : unsyncedCount > 0
+            ? `Sync ${unsyncedCount} to Sheet`
+            : 'All Synced ✓';
+      }
+      if (syncBtn) {
+        syncBtn.disabled = sheetsSyncState.isSyncing || unsyncedCount === 0;
+      }
+
+      if (statusText) {
+        if (!hasToken && cfg) {
+          statusText.textContent = `Linked to "${cfg.spreadsheetTitle}" (tab: ${cfg.sheetName}). Click "Connect Google Sheets" to sync ${unsyncedCount} unsynced request(s).`;
+        } else if (!hasToken) {
+          statusText.textContent = 'Click "Connect Google Sheets" to create or link a Google Sheet for posting client booking requests.';
+        } else if (!cfg) {
+          statusText.textContent = 'Google Sheets connected. Create a new booking sheet or link an existing spreadsheet from Drive.';
+        } else {
+          const autoNote = cfg.autoSync && sheetsSyncState.sessionAutoSyncApproved
+            ? 'Auto-sync active for incoming requests.'
+            : `${unsyncedCount} unsynced request(s) ready to post.`;
+          statusText.textContent = `Linked to "${cfg.spreadsheetTitle}" (tab: ${cfg.sheetName}) — ${autoNote}`;
+        }
+      }
+    }
+
+    function renderOwnerBookingRequestsList() {
+      const countEl = document.getElementById('owner-bookings-count');
+      const listEl = document.getElementById('owner-bookings-list');
+      if (countEl) countEl.textContent = String(sheetsSyncState.requests.length);
+      if (!listEl) return;
+
+      listEl.textContent = '';
+      if (!sheetsSyncState.requests.length) {
+        const empty = document.createElement('p');
+        empty.className = 'text-xs text-[#737373] py-4 text-center';
+        empty.textContent = 'No client booking requests yet. Submissions from the Book page will appear here immediately.';
+        listEl.appendChild(empty);
+        updateGoogleSheetsToolbarUi();
+        return;
+      }
+
+      sheetsSyncState.requests.forEach((req) => {
+        const card = document.createElement('div');
+        card.className = 'border border-[#ececec] rounded-xl p-4 sm:p-5 bg-[#fcfcfc] space-y-3';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex flex-wrap items-start justify-between gap-3';
+
+        const meta = document.createElement('div');
+        meta.className = 'space-y-0.5';
+
+        const nameLine = document.createElement('div');
+        nameLine.className = 'flex flex-wrap items-center gap-2';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'font-semibold text-sm text-[#0b0b0b]';
+        nameEl.textContent = req.clientName || 'Guest';
+
+        const contactEl = document.createElement('span');
+        contactEl.className = 'text-xs text-[#595959]';
+        contactEl.textContent = req.contact || '';
+
+        const statusBadge = document.createElement('span');
+        statusBadge.className = 'br-status-badge';
+        statusBadge.dataset.status = req.status || 'pending';
+        statusBadge.textContent = req.status || 'pending';
+
+        const syncBadge = document.createElement('span');
+        syncBadge.className = `inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-[0.06em] border ${
+          req.syncedToSheet
+            ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+            : 'bg-neutral-100 border-neutral-200 text-neutral-600'
+        }`;
+        syncBadge.textContent = req.syncedToSheet ? 'In Google Sheet' : 'Pending Sheet Sync';
+
+        nameLine.append(nameEl, contactEl, statusBadge, syncBadge);
+
+        const timeEl = document.createElement('p');
+        timeEl.className = 'text-[11px] text-[#737373]';
+        timeEl.textContent = `Submitted ${formatRelativeTime(req.createdAt)}`;
+
+        meta.append(nameLine, timeEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap items-center gap-1.5';
+        ['pending', 'confirmed', 'declined'].forEach((statusOption) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isCurrent = (req.status || 'pending') === statusOption;
+          btn.className = `px-2.5 py-1 rounded-md text-[10.5px] font-bold uppercase tracking-[0.08em] border transition-colors ${
+            isCurrent
+              ? 'bg-black text-white border-black'
+              : 'bg-white text-[#404040] border-[#dcdcdc] hover:border-black'
+          }`;
+          btn.textContent = statusOption;
+          btn.disabled = isCurrent;
+          btn.addEventListener('click', async () => {
+            try {
+              await updateBookingRequestRecord(req.id, { status: statusOption });
+              showToast(`Marked as ${statusOption}`);
+            } catch {
+              setInsightsError('Could not update booking request status.');
+            }
+          });
+          actions.appendChild(btn);
+        });
+
+        topRow.append(meta, actions);
+        card.appendChild(topRow);
+
+        const slotsWrap = document.createElement('div');
+        slotsWrap.className = 'flex flex-wrap gap-1.5';
+        (Array.isArray(req.slots) ? req.slots : []).forEach((slotText) => {
+          const pill = document.createElement('span');
+          pill.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-[#e2e2e2] text-xs font-medium text-[#141414]';
+          pill.textContent = slotText;
+          slotsWrap.appendChild(pill);
+        });
+        card.appendChild(slotsWrap);
+
+        if (req.estimateSummary) {
+          const est = document.createElement('p');
+          est.className = 'text-xs text-[#262626]';
+          const strong = document.createElement('strong');
+          strong.textContent = 'Estimated Set: ';
+          est.append(strong, document.createTextNode(req.estimateSummary));
+          card.appendChild(est);
+        }
+
+        if (req.notes) {
+          const notes = document.createElement('p');
+          notes.className = 'text-xs text-[#595959]';
+          const strong = document.createElement('strong');
+          strong.className = 'text-[#262626]';
+          strong.textContent = 'Notes: ';
+          notes.append(strong, document.createTextNode(req.notes));
+          card.appendChild(notes);
+        }
+
+        listEl.appendChild(card);
+      });
+
+      updateGoogleSheetsToolbarUi();
+    }
+
+    async function syncUnsyncedBookingRequests({ requireConfirmation = true } = {}) {
+      const token = getWorkspaceAccessToken();
+      const cfg = sheetsSyncState.config;
+      if (!token || !cfg || sheetsSyncState.isSyncing) return;
+
+      const unsynced = sheetsSyncState.requests.filter((r) => !r.syncedToSheet);
+      if (unsynced.length === 0) return;
+
+      if (requireConfirmation) {
+        const confirmed = await openSheetsConfirmModal({
+          title: 'Post Requests to Google Sheets?',
+          body: `Append ${unsynced.length} new client booking request(s) to "${cfg.spreadsheetTitle}" (tab: ${cfg.sheetName})?`,
+          confirmLabel: `Post ${unsynced.length} Row(s)`
+        });
+        if (!confirmed) return;
+      }
+
+      sheetsSyncState.isSyncing = true;
+      updateGoogleSheetsToolbarUi();
+      setInsightsError('');
+
+      try {
+        await appendBookingRowsToSheet(token, {
+          spreadsheetId: cfg.spreadsheetId,
+          sheetName: cfg.sheetName,
+          requests: unsynced
+        });
+        for (const req of unsynced) {
+          await updateBookingRequestRecord(req.id, { syncedToSheet: true });
+        }
+        showToast(`Posted ${unsynced.length} booking request(s) to Google Sheets`);
+      } catch (err) {
+        if (err?.isAuthExpired) {
+          clearWorkspaceAccessToken();
+          sheetsSyncState.sessionAutoSyncApproved = false;
+          setInsightsError('Your Google Sheets session expired. Click "Connect Google Sheets" to reconnect.');
+        } else {
+          setInsightsError('Could not post rows to Google Sheets. Please check sheet access and try again.');
+        }
+      } finally {
+        sheetsSyncState.isSyncing = false;
+        updateGoogleSheetsToolbarUi();
+      }
+    }
+
+    function stopOwnerBookingRequestsSync() {
+      if (typeof sheetsSyncState.unsubBookings === 'function') {
+        sheetsSyncState.unsubBookings();
+        sheetsSyncState.unsubBookings = null;
+      }
+    }
+
+    async function startOwnerBookingRequestsSync() {
+      if (!insightsState.isAdmin) return;
+      stopOwnerBookingRequestsSync();
+
+      try {
+        sheetsSyncState.config = await fetchStudioSheetsConfig();
+      } catch {
+        sheetsSyncState.config = null;
+      }
+      updateGoogleSheetsToolbarUi();
+
+      try {
+        sheetsSyncState.unsubBookings = await subscribeBookingRequests(
+          (items) => {
+            sheetsSyncState.requests = items;
+            renderOwnerBookingRequestsList();
+            if (
+              getWorkspaceAccessToken() &&
+              sheetsSyncState.config?.autoSync &&
+              sheetsSyncState.sessionAutoSyncApproved
+            ) {
+              void syncUnsyncedBookingRequests({ requireConfirmation: false });
+            }
+          },
+          () => {
+            setInsightsError('Unable to stream live booking requests right now.');
+          }
+        );
+      } catch {
+        setInsightsError('Unable to connect to booking requests.');
+      }
+    }
+
+    function initOwnerBookingControls() {
+      if (sheetsSyncState.controlsBound) return;
+      sheetsSyncState.controlsBound = true;
+
+      const closePicker = () => {
+        document.getElementById('sheets-picker-wrap')?.classList.add('hidden');
+      };
+
+      const openDriveSheetPicker = async () => {
+        const token = getWorkspaceAccessToken();
+        if (!token) {
+          showToast('Please connect Google Sheets first');
+          return;
+        }
+        const wrap = document.getElementById('sheets-picker-wrap');
+        const listEl = document.getElementById('sheets-picker-list');
+        if (!wrap || !listEl) return;
+
+        wrap.classList.remove('hidden');
+        listEl.textContent = '';
+        const loading = document.createElement('p');
+        loading.className = 'text-xs text-[#737373] py-2';
+        loading.textContent = 'Loading your Google Spreadsheets...';
+        listEl.appendChild(loading);
+
+        try {
+          const files = await listUserSpreadsheets(token);
+          listEl.textContent = '';
+          if (!files.length) {
+            const empty = document.createElement('p');
+            empty.className = 'text-xs text-[#737373] py-2';
+            empty.textContent = 'No spreadsheets found in your Google Drive. Click "Create New Booking Sheet" instead.';
+            listEl.appendChild(empty);
+            return;
+          }
+          files.forEach((file) => {
+            const rowBtn = document.createElement('button');
+            rowBtn.type = 'button';
+            rowBtn.className = 'w-full text-left px-3.5 py-2.5 rounded-lg border border-[#e5e5e5] bg-white hover:border-black transition-colors flex items-center justify-between gap-3';
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'text-xs font-semibold text-[#0b0b0b] truncate';
+            nameSpan.textContent = file.name || 'Untitled Spreadsheet';
+
+            const pickSpan = document.createElement('span');
+            pickSpan.className = 'text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#595959] shrink-0';
+            pickSpan.textContent = 'Select';
+
+            rowBtn.append(nameSpan, pickSpan);
+            rowBtn.addEventListener('click', async () => {
+              try {
+                const meta = await getSpreadsheetMetadata(token, file.id);
+                const confirmed = await openSheetsConfirmModal({
+                  title: 'Link Existing Google Sheet?',
+                  body: `Link "${meta.spreadsheetTitle}" (tab: ${meta.sheetName}) so client booking requests can be appended to this sheet?`,
+                  confirmLabel: 'Link Sheet'
+                });
+                if (!confirmed) return;
+
+                const saved = await saveStudioSheetsConfig({
+                  spreadsheetId: meta.spreadsheetId,
+                  spreadsheetTitle: meta.spreadsheetTitle,
+                  sheetName: meta.sheetName,
+                  spreadsheetUrl: meta.spreadsheetUrl,
+                  autoSync: true
+                });
+                sheetsSyncState.config = saved;
+                sheetsSyncState.sessionAutoSyncApproved = true;
+                closePicker();
+                updateGoogleSheetsToolbarUi();
+                showToast(`Linked "${meta.spreadsheetTitle}"`);
+                void syncUnsyncedBookingRequests({ requireConfirmation: false });
+              } catch (err) {
+                if (err?.isAuthExpired) {
+                  clearWorkspaceAccessToken();
+                  updateGoogleSheetsToolbarUi();
+                }
+                setInsightsError('Could not link that Google Sheet. Please try again.');
+              }
+            });
+            listEl.appendChild(rowBtn);
+          });
+        } catch (err) {
+          if (err?.isAuthExpired) {
+            clearWorkspaceAccessToken();
+            updateGoogleSheetsToolbarUi();
+          }
+          closePicker();
+          setInsightsError('Unable to list Google Drive spreadsheets. Please reconnect Google Sheets.');
+        }
+      };
+
+      document.getElementById('sheets-reconnect-btn')?.addEventListener('click', async () => {
+        setInsightsError('');
+        try {
+          await signInWithGoogle();
+          updateGoogleSheetsToolbarUi();
+          showToast('Google Sheets connected');
+        } catch (err) {
+          if (err?.code !== 'auth/popup-closed-by-user') {
+            setInsightsError('Could not connect Google Sheets. Please allow popups and try again.');
+          }
+        }
+      });
+
+      document.getElementById('sheets-create-btn')?.addEventListener('click', async () => {
+        const token = getWorkspaceAccessToken();
+        if (!token) return;
+        const confirmed = await openSheetsConfirmModal({
+          title: 'Create New Booking Google Sheet?',
+          body: 'Create a new spreadsheet titled "The Blondie Nails — Booking Requests" in your Google Drive with columns for client name, contact, 3-hour proposed slots, estimate, and notes?',
+          confirmLabel: 'Create Sheet'
+        });
+        if (!confirmed) return;
+
+        setInsightsError('');
+        try {
+          const created = await createBookingSpreadsheet(token);
+          const saved = await saveStudioSheetsConfig({
+            spreadsheetId: created.spreadsheetId,
+            spreadsheetTitle: created.spreadsheetTitle,
+            sheetName: created.sheetName,
+            spreadsheetUrl: created.spreadsheetUrl,
+            autoSync: true
+          });
+          sheetsSyncState.config = saved;
+          sheetsSyncState.sessionAutoSyncApproved = true;
+          updateGoogleSheetsToolbarUi();
+          showToast('Created & linked Booking Requests Sheet!');
+          void syncUnsyncedBookingRequests({ requireConfirmation: false });
+        } catch (err) {
+          if (err?.isAuthExpired) {
+            clearWorkspaceAccessToken();
+            updateGoogleSheetsToolbarUi();
+          }
+          setInsightsError('Could not create the Google Sheet. Please reconnect and try again.');
+        }
+      });
+
+      document.getElementById('sheets-pick-btn')?.addEventListener('click', openDriveSheetPicker);
+      document.getElementById('sheets-change-btn')?.addEventListener('click', openDriveSheetPicker);
+      document.getElementById('sheets-picker-close')?.addEventListener('click', closePicker);
+
+      document.getElementById('sheets-autosync-btn')?.addEventListener('click', async () => {
+        const cfg = sheetsSyncState.config;
+        if (!cfg) return;
+        const currentlyActive = Boolean(cfg.autoSync && sheetsSyncState.sessionAutoSyncApproved);
+        if (!currentlyActive) {
+          const confirmed = await openSheetsConfirmModal({
+            title: 'Enable Auto-Sync to Google Sheets?',
+            body: `Automatically post unsynced and incoming client booking requests as new rows in "${cfg.spreadsheetTitle}" (tab: ${cfg.sheetName}) while you are signed in?`,
+            confirmLabel: 'Enable Auto-Sync'
+          });
+          if (!confirmed) return;
+          sheetsSyncState.sessionAutoSyncApproved = true;
+          sheetsSyncState.config = await saveStudioSheetsConfig({ ...cfg, autoSync: true });
+          updateGoogleSheetsToolbarUi();
+          showToast('Auto-sync to Google Sheets enabled');
+          void syncUnsyncedBookingRequests({ requireConfirmation: false });
+        } else {
+          sheetsSyncState.sessionAutoSyncApproved = false;
+          sheetsSyncState.config = await saveStudioSheetsConfig({ ...cfg, autoSync: false });
+          updateGoogleSheetsToolbarUi();
+          showToast('Auto-sync paused');
+        }
+      });
+
+      document.getElementById('sheets-sync-now-btn')?.addEventListener('click', () => {
+        void syncUnsyncedBookingRequests({ requireConfirmation: true });
+      });
     }
 
     function initMultiPageRouter() {
@@ -2666,6 +4173,7 @@
     initEstimatorButtons();
     initParkingButtons();
     renderEstimator();
+    initBookingRequestForm();
     initHeroCarousel();
     initGlobalClickTracking();
     initMultiPageRouter();

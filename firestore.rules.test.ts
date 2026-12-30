@@ -59,4 +59,11 @@ test('firestore.rules enforces default-deny, all blueprint collections, and Dirt
   // 12: ClickEvents are strictly immutable; admins cannot self-escalate
   assert.match(rules, /match \/clickEvents\/\{eventId\}[\s\S]*allow update:\s*if false;/);
   assert.match(rules, /match \/admins\/\{adminUid\}[\s\S]*allow create:[\s\S]*isAdmin\(\)/);
+
+  // 13 & 14: Booking requests are write-only for visitors, bounded 1..3 slots, and private to admins
+  assert.match(rules, /match \/bookingRequests\/\{requestId\}[\s\S]*allow get:\s*if isVerifiedUser\(\) && isValidId\(requestId\) && isAdmin\(\);/);
+  assert.match(rules, /data\.status == 'pending'/);
+  assert.match(rules, /data\.syncedToSheet == false/);
+  assert.match(rules, /slots\.size\(\) <= 3/);
+  assert.match(rules, /match \/studioSettings\/\{settingId\}[\s\S]*allow get:\s*if isVerifiedUser\(\) && isValidId\(settingId\) && isAdmin\(\);/);
 });

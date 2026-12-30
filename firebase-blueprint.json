@@ -174,6 +174,119 @@
         }
       },
       "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "BookingRequest": {
+      "title": "BookingRequest",
+      "description": "Visitor-submitted appointment time request with up to 3 preferred 3-hour slots (write-only for visitors, private to studio owner).",
+      "type": "object",
+      "properties": {
+        "clientName": {
+          "type": "string",
+          "description": "Client name for the appointment request.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "contact": {
+          "type": "string",
+          "description": "Client Instagram handle or preferred contact info.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "slots": {
+          "type": "array",
+          "description": "1 to 3 proposed 3-hour session date & time windows (9:00 AM – 11:00 PM ET)."
+        },
+        "estimateSummary": {
+          "type": "string",
+          "description": "Optional estimated set summary carried over from the Price Estimator.",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional nail art notes or inspiration details.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "description": "Booking review status managed by the studio owner.",
+          "enum": ["pending", "confirmed", "declined"]
+        },
+        "syncedToSheet": {
+          "type": "boolean",
+          "description": "Whether this request has been appended to the studio owner's linked Google Sheet."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the client submitted the request."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the studio owner updated status or sheet sync state."
+        }
+      },
+      "required": [
+        "clientName",
+        "contact",
+        "slots",
+        "estimateSummary",
+        "notes",
+        "status",
+        "syncedToSheet",
+        "createdAt"
+      ]
+    },
+    "StudioSheetsConfig": {
+      "title": "StudioSheetsConfig",
+      "description": "Private studio owner configuration linking a Google Sheet for automatic booking request syncing.",
+      "type": "object",
+      "properties": {
+        "spreadsheetId": {
+          "type": "string",
+          "description": "Google Sheets spreadsheet ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "spreadsheetTitle": {
+          "type": "string",
+          "description": "Human-readable title of the linked Google Sheet.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sheetName": {
+          "type": "string",
+          "description": "Target tab name inside the linked spreadsheet.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "spreadsheetUrl": {
+          "type": "string",
+          "description": "HTTPS URL to open the linked Google Sheet.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "autoSync": {
+          "type": "boolean",
+          "description": "Whether new booking requests should automatically append to Google Sheets when the owner is connected."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the spreadsheet configuration was last saved."
+        }
+      },
+      "required": [
+        "spreadsheetId",
+        "spreadsheetTitle",
+        "sheetName",
+        "spreadsheetUrl",
+        "autoSync",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -188,6 +301,14 @@
     "/admins/{adminUid}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Studio owner/admin allowlist for accessing analytics insights."
+    },
+    "/bookingRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/BookingRequest" },
+      "description": "Client-submitted appointment time requests (anonymous create-only, owner-only read/manage)."
+    },
+    "/studioSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StudioSheetsConfig" },
+      "description": "Private studio owner integration settings such as the linked Google Sheet."
     }
   }
 }
