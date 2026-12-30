@@ -91,6 +91,8 @@ test('Express static server serves multi-page routes, assets, and protects proje
   assert.doesNotMatch(html, /triggerWaterDrop/);
   assert.doesNotMatch(html, /backdrop-blur-/);
   assert.doesNotMatch(html, /lekien418@gmail\.com/i);
+  assert.doesNotMatch(html, /\+1\s*\(\d{3}\)\s*\d{3}-\d{4}/);
+  assert.doesNotMatch(html, /href="(tel|sms):/i);
 
   assert.equal(homeRes.headers.get('x-powered-by'), null);
   assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff');
