@@ -144,12 +144,37 @@ export function formatDisplayDate(isoDate) {
 }
 
 /**
+ * Computes the allowed calendar month window: strictly the current month
+ * and the immediately following month (including Dec -> Jan year rollover).
+ * @param {string} todayIso
+ */
+export function getBookingCalendarBounds(todayIso) {
+  const parsed = parseIsoDate(todayIso);
+  if (!parsed) return null;
+  const minYear = parsed.year;
+  const minMonth = parsed.monthIndex;
+  const maxYear = minMonth === 11 ? minYear + 1 : minYear;
+  const maxMonth = (minMonth + 1) % 12;
+  const lastDayOfMaxMonth = new Date(Date.UTC(maxYear, maxMonth + 1, 0)).getUTCDate();
+  const maxIsoDate = formatIsoDate(maxYear, maxMonth, lastDayOfMaxMonth);
+  return {
+    minYear,
+    minMonth,
+    maxYear,
+    maxMonth,
+    minIsoDate: formatIsoDate(parsed.year, parsed.monthIndex, parsed.day),
+    maxIsoDate,
+  };
+}
+
+/**
  * Builds calendar grid cells for a given month (Sunday-first, 6 rows or exact weeks).
  * @param {number} year
  * @param {number} monthIndex
  * @param {string} minIsoDate
+ * @param {string | null} [maxIsoDate]
  */
-export function buildCalendarMonthGrid(year, monthIndex, minIsoDate) {
+export function buildCalendarMonthGrid(year, monthIndex, minIsoDate, maxIsoDate = null) {
   const firstDayOfWeek = new Date(Date.UTC(year, monthIndex, 1)).getUTCDay();
   const daysInMonth = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
   const monthLabel = new Intl.DateTimeFormat('en-US', {
@@ -160,15 +185,19 @@ export function buildCalendarMonthGrid(year, monthIndex, minIsoDate) {
 
   const cells = [];
   for (let i = 0; i < firstDayOfWeek; i += 1) {
-    cells.push({ empty: true, isoDate: null, day: null, isPast: true });
+    cells.push({ empty: true, isoDate: null, day: null, isPast: true, isBeyondMax: false, isDisabled: true });
   }
   for (let day = 1; day <= daysInMonth; day += 1) {
     const isoDate = formatIsoDate(year, monthIndex, day);
+    const isPast = Boolean(minIsoDate && isoDate < minIsoDate);
+    const isBeyondMax = Boolean(maxIsoDate && isoDate > maxIsoDate);
     cells.push({
       empty: false,
       isoDate,
       day,
-      isPast: Boolean(minIsoDate && isoDate < minIsoDate),
+      isPast,
+      isBeyondMax,
+      isDisabled: isPast || isBeyondMax,
       isToday: isoDate === minIsoDate,
     });
   }
@@ -262,6 +291,7 @@ export function validateAndBuildBookingRequest({
     return { ok: false, error: `Please select at most ${MAX_PROPOSED_SLOTS} preferred slots.` };
   }
 
+  const bounds = getBookingCalendarBounds(todayIso);
   const normalizedSlots = [];
   const seen = new Set();
   for (const entry of slots) {
@@ -272,6 +302,9 @@ export function validateAndBuildBookingRequest({
     const startKey = String(entry.startKey || '').trim();
     if (!parseIsoDate(isoDate) || isoDate < todayIso) {
       return { ok: false, error: 'Please choose today or an upcoming date.' };
+    }
+    if (bounds && isoDate > bounds.maxIsoDate) {
+      return { ok: false, error: 'Please choose a date within the current or next month.' };
     }
     if (!VALID_START_KEYS.has(startKey)) {
       return { ok: false, error: 'Please pick a 3-hour session between 9:00 AM and 11:00 PM.' };
@@ -367,6 +400,56 @@ export function formatBookingRequestSheetRow(request) {
     sanitizeSheetCell(request?.notes || ''),
     sanitizeSheetCell(request?.id || ''),
   ];
+}
+
+/**
+ * Returns true only for pending booking requests (missing status defaults to pending).
+ * Confirmed and declined requests return false so Owner Insights only shows pending items.
+ * @param {{ status?: string } | null | undefined} request
+ */
+export function isPendingBookingRequest(request) {
+  const normalized = String(request?.status ?? 'pending').trim().toLowerCase();
+  return normalized === '' || normalized === 'pending';
+}
+
+/**
+ * Splits booking requests into `{ pending, resolved }` where `resolved` contains
+ * confirmed/declined records that should be removed from Owner Insights.
+ * @param {Array<{ id?: string, status?: string }>} requests
+ */
+export function partitionBookingRequests(requests) {
+  const pending = [];
+  const resolved = [];
+  if (!Array.isArray(requests)) {
+    return { pending, resolved };
+  }
+  for (const req of requests) {
+    if (!req || typeof req !== 'object') continue;
+    if (isPendingBookingRequest(req)) {
+      pending.push(req);
+    } else {
+      resolved.push(req);
+    }
+  }
+  return { pending, resolved };
+}
+
+/**
+ * Finds the 1-based Google Sheet row number matching `requestId` in column J (`Request ID`),
+ * skipping row 1 (header row). Returns `null` if not found.
+ * @param {Array<Array<unknown>>} idColumnValues
+ * @param {string} requestId
+ */
+export function findSheetRowNumberByRequestId(idColumnValues, requestId) {
+  const target = String(requestId || '').trim();
+  if (!target || !Array.isArray(idColumnValues)) return null;
+  for (let i = 1; i < idColumnValues.length; i += 1) {
+    const cell = String(idColumnValues[i]?.[0] ?? '').trim();
+    if (cell === target) {
+      return i + 1;
+    }
+  }
+  return null;
 }
 
 /**

@@ -15,6 +15,7 @@ import {
   getDocs,
   setDoc,
   updateDoc,
+  deleteDoc,
   addDoc,
   query,
   orderBy,
@@ -558,6 +559,22 @@ export async function updateBookingRequestRecord(requestId, { status, syncedToSh
     return patch;
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, `bookingRequests/${requestId}`);
+  }
+}
+
+/**
+ * Owner-only permanent deletion of a resolved (confirmed or declined) booking request
+ * so Owner Insights stays focused strictly on pending requests.
+ */
+export async function deleteBookingRequestRecord(requestId) {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user || !requestId) return false;
+  try {
+    await deleteDoc(doc(db, 'bookingRequests', requestId));
+    return true;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `bookingRequests/${requestId}`);
   }
 }
 

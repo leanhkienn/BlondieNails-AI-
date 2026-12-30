@@ -193,3 +193,81 @@ test('client booking cooldown persists submitted summary, expires cleanly, and f
   assert.equal(expired, null);
   assert.equal(store.size, 0);
 });
+
+test('pending-only helpers filter out confirmed and declined requests and partition resolved items for deletion', async () => {
+  const {
+    isPendingBookingRequest,
+    partitionBookingRequests,
+    findSheetRowNumberByRequestId,
+  } = await import('./public/booking-request-logic.js');
+
+  assert.equal(isPendingBookingRequest({ status: 'pending' }), true);
+  assert.equal(isPendingBookingRequest({ status: ' PENDING ' }), true);
+  assert.equal(isPendingBookingRequest({}), true);
+  assert.equal(isPendingBookingRequest({ status: 'confirmed' }), false);
+  assert.equal(isPendingBookingRequest({ status: 'declined' }), false);
+
+  const { pending, resolved } = partitionBookingRequests([
+    { id: 'req_1', status: 'pending' },
+    { id: 'req_2', status: 'confirmed' },
+    { id: 'req_3', status: 'declined' },
+    { id: 'req_4' },
+  ]);
+  assert.deepEqual(
+    pending.map((r) => r.id),
+    ['req_1', 'req_4'],
+  );
+  assert.deepEqual(
+    resolved.map((r) => r.id),
+    ['req_2', 'req_3'],
+  );
+
+  const sheetColumnJ = [
+    ['Request ID'],
+    ['req_alpha'],
+    ['req_beta'],
+    ['req_gamma'],
+  ];
+  assert.equal(findSheetRowNumberByRequestId(sheetColumnJ, 'req_beta'), 3);
+  assert.equal(findSheetRowNumberByRequestId(sheetColumnJ, 'Request ID'), null);
+  assert.equal(findSheetRowNumberByRequestId(sheetColumnJ, 'req_missing'), null);
+});
+
+test('getBookingCalendarBounds and validation allow only current month and next month (including year rollover)', async () => {
+  const { getBookingCalendarBounds } = await import('./public/booking-request-logic.js');
+
+  const decBounds = getBookingCalendarBounds('2026-12-30');
+  assert.deepEqual(decBounds, {
+    minYear: 2026,
+    minMonth: 11,
+    maxYear: 2027,
+    maxMonth: 0,
+    minIsoDate: '2026-12-30',
+    maxIsoDate: '2027-01-31',
+  });
+
+  const janLeapBounds = getBookingCalendarBounds('2028-01-15');
+  assert.equal(janLeapBounds?.maxIsoDate, '2028-02-29');
+
+  const febGrid = buildCalendarMonthGrid(2027, 1, '2026-12-30', decBounds?.maxIsoDate);
+  const feb1 = febGrid.cells.find((c) => c.isoDate === '2027-02-01');
+  assert.equal(feb1?.isBeyondMax, true);
+  assert.equal(feb1?.isDisabled, true);
+
+  const inNextMonth = validateAndBuildBookingRequest({
+    clientName: 'Maya Lin',
+    contact: '@mayalin',
+    slots: [{ isoDate: '2027-01-31', startKey: '10:00' }],
+    todayIso: '2026-12-30',
+  });
+  assert.equal(inNextMonth.ok, true);
+
+  const twoMonthsAhead = validateAndBuildBookingRequest({
+    clientName: 'Maya Lin',
+    contact: '@mayalin',
+    slots: [{ isoDate: '2027-02-01', startKey: '10:00' }],
+    todayIso: '2026-12-30',
+  });
+  assert.equal(twoMonthsAhead.ok, false);
+  assert.match(twoMonthsAhead.error, /current or next month/i);
+});

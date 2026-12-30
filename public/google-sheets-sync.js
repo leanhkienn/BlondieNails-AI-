@@ -7,6 +7,8 @@
 import {
   BOOKING_SHEET_HEADERS,
   formatBookingRequestSheetRow,
+  findSheetRowNumberByRequestId,
+  sanitizeSheetCell,
   isSafeGoogleSheetUrl,
 } from '/booking-request-logic.js';
 
@@ -200,4 +202,50 @@ export async function appendBookingRowsToSheet(accessToken, { spreadsheetId, she
   );
 
   return { appendedCount: rows.length };
+}
+
+/**
+ * Updates the Status cell (column B) of an already-synced booking row in Google Sheets,
+ * or appends a new row with the final status if the request was not yet in the sheet.
+ * @param {string} accessToken
+ * @param {{ spreadsheetId: string, sheetName: string, request: any, status: 'confirmed' | 'declined' }} params
+ */
+export async function syncResolvedBookingStatusToSheet(
+  accessToken,
+  { spreadsheetId, sheetName, request, status },
+) {
+  if (!request || !spreadsheetId || !sheetName) {
+    return { mode: 'skipped' };
+  }
+  await ensureSheetHeaders(accessToken, spreadsheetId, sheetName);
+
+  const safeId = encodeURIComponent(String(spreadsheetId).trim());
+  const idColRange = encodeURIComponent(`${quoteSheetTabName(sheetName)}!J:J`);
+  const idColData = await googleApiFetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${safeId}/values/${idColRange}`,
+    accessToken,
+  );
+  const rowNumber = findSheetRowNumberByRequestId(idColData?.values, request.id);
+
+  if (rowNumber) {
+    const statusCellRange = encodeURIComponent(`${quoteSheetTabName(sheetName)}!B${rowNumber}`);
+    await googleApiFetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${safeId}/values/${statusCellRange}?valueInputOption=RAW`,
+      accessToken,
+      {
+        method: 'PUT',
+        body: JSON.stringify({
+          values: [[sanitizeSheetCell(status)]],
+        }),
+      },
+    );
+    return { mode: 'updated', rowNumber };
+  }
+
+  await appendBookingRowsToSheet(accessToken, {
+    spreadsheetId,
+    sheetName,
+    requests: [{ ...request, status }],
+  });
+  return { mode: 'appended' };
 }
