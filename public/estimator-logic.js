@@ -5,6 +5,56 @@
  */
 
 export const DESIGN_ADDON_IDS = Object.freeze(['design5', 'design10']);
+export const REMOVAL_ONLY_BASE_ID = 'removal-only';
+
+export const ESTIMATOR_BASE_SERVICES = Object.freeze([
+  Object.freeze({
+    id: 'solid',
+    name: 'Solid Color',
+    price: 25,
+    desc: 'Classic single-color gel set',
+  }),
+  Object.freeze({
+    id: 'cateye',
+    name: 'Cat Eye Color',
+    price: 30,
+    desc: 'Magnetic velvet shimmer (+$5)',
+  }),
+  Object.freeze({
+    id: 'presson',
+    name: 'Press-On Set',
+    price: 25,
+    desc: 'Custom sized press-on nails',
+  }),
+  Object.freeze({
+    id: REMOVAL_ONLY_BASE_ID,
+    name: 'Removal Only',
+    label: 'Removal Only (No Set)',
+    price: 15,
+    desc: 'Soak-off only, without a full set',
+  }),
+]);
+
+export const ESTIMATOR_ENHANCEMENTS = Object.freeze([
+  Object.freeze({
+    id: 'gelx',
+    name: 'Gel X',
+    price: 15,
+    desc: 'Soft gel extensions',
+  }),
+  Object.freeze({
+    id: 'builder',
+    name: 'Builder Gel',
+    price: 15,
+    desc: 'Added strength & structure',
+  }),
+  Object.freeze({
+    id: 'refill',
+    name: 'Refill',
+    price: 15,
+    desc: 'Fill & rebalance existing set',
+  }),
+]);
 
 export const ESTIMATOR_ADDONS = Object.freeze([
   Object.freeze({
@@ -33,6 +83,10 @@ export const ESTIMATOR_ADDONS = Object.freeze([
   }),
 ]);
 
+export function isRemovalOnlyMode(baseId) {
+  return baseId === REMOVAL_ONLY_BASE_ID;
+}
+
 export function formatOptionPriceText({ price = 0, prefix = '$', hidePrice = false } = {}) {
   if (hidePrice) return '';
   return `${prefix}${price}`;
@@ -55,31 +109,35 @@ export function hasDesignAddon(selectedAddons) {
   return false;
 }
 
-export function getEstimatorStepNumbers(selectedAddons) {
-  const showFingers = hasDesignAddon(selectedAddons);
+export function getEstimatorStepNumbers(selectedAddons, baseId = 'solid') {
+  const removalOnly = isRemovalOnlyMode(baseId);
+  const showFingers = !removalOnly && hasDesignAddon(selectedAddons);
   return {
     base: 1,
-    enhancement: 2,
-    addons: 3,
+    enhancement: removalOnly ? null : 2,
+    addons: removalOnly ? null : 3,
     fingers: showFingers ? 4 : null,
-    removal: showFingers ? 5 : 4,
+    removal: removalOnly ? null : showFingers ? 5 : 4,
     showFingers,
+    isRemovalOnly: removalOnly,
+    showSetOptions: !removalOnly,
   };
 }
 
-export function reconcileFingersSelection(selectedAddons, fingersId) {
-  if (!hasDesignAddon(selectedAddons)) {
+export function reconcileFingersSelection(selectedAddons, fingersId, baseId = 'solid') {
+  if (isRemovalOnlyMode(baseId) || !hasDesignAddon(selectedAddons)) {
     return null;
   }
   return fingersId || null;
 }
 
-export function isFingersSelectionRequired(selectedAddons, fingersId) {
+export function isFingersSelectionRequired(selectedAddons, fingersId, baseId = 'solid') {
+  if (isRemovalOnlyMode(baseId)) return false;
   return hasDesignAddon(selectedAddons) && !fingersId;
 }
 
-export function getEstimatorTotalDisplay({ selectedAddons, fingersId, total = 0 }) {
-  const needsFingers = isFingersSelectionRequired(selectedAddons, fingersId);
+export function getEstimatorTotalDisplay({ selectedAddons, fingersId, total = 0, baseId = 'solid' }) {
+  const needsFingers = isFingersSelectionRequired(selectedAddons, fingersId, baseId);
   if (needsFingers) {
     return {
       isReady: false,

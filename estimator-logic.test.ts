@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DESIGN_ADDON_IDS,
+  REMOVAL_ONLY_BASE_ID,
+  ESTIMATOR_BASE_SERVICES,
+  ESTIMATOR_ENHANCEMENTS,
   ESTIMATOR_ADDONS,
+  isRemovalOnlyMode,
   formatOptionPriceText,
   formatEstimateCopyItem,
   hasDesignAddon,
@@ -11,6 +15,21 @@ import {
   isFingersSelectionRequired,
   getEstimatorTotalDisplay,
 } from './public/estimator-logic.js';
+
+test('ESTIMATOR_ENHANCEMENTS includes Refill at $15 and ESTIMATOR_BASE_SERVICES includes Removal Only at $15', () => {
+  const refill = ESTIMATOR_ENHANCEMENTS.find((e) => e.id === 'refill');
+  const removalOnly = ESTIMATOR_BASE_SERVICES.find((b) => b.id === REMOVAL_ONLY_BASE_ID);
+
+  assert.ok(refill);
+  assert.equal(refill.name, 'Refill');
+  assert.equal(refill.price, 15);
+
+  assert.ok(removalOnly);
+  assert.equal(removalOnly.name, 'Removal Only');
+  assert.equal(removalOnly.price, 15);
+  assert.equal(isRemovalOnlyMode(REMOVAL_ONLY_BASE_ID), true);
+  assert.equal(isRemovalOnlyMode('solid'), false);
+});
 
 test('ESTIMATOR_ADDONS sets Simple design to $0 with no displayed price and Detailed design to $5', () => {
   const simple = ESTIMATOR_ADDONS.find((a) => a.id === 'design5');
@@ -47,7 +66,7 @@ test('hasDesignAddon detects simple or detailed design add-ons only', () => {
   assert.equal(hasDesignAddon(['design10']), true);
 });
 
-test('getEstimatorStepNumbers hides finger question and renumbers removal to 4 unless design add-on is selected', () => {
+test('getEstimatorStepNumbers hides set steps for Removal Only and handles finger step numbering', () => {
   assert.deepEqual(getEstimatorStepNumbers(new Set()), {
     base: 1,
     enhancement: 2,
@@ -55,6 +74,8 @@ test('getEstimatorStepNumbers hides finger question and renumbers removal to 4 u
     fingers: null,
     removal: 4,
     showFingers: false,
+    isRemovalOnly: false,
+    showSetOptions: true,
   });
 
   assert.deepEqual(getEstimatorStepNumbers(new Set(['extracolor'])), {
@@ -64,6 +85,8 @@ test('getEstimatorStepNumbers hides finger question and renumbers removal to 4 u
     fingers: null,
     removal: 4,
     showFingers: false,
+    isRemovalOnly: false,
+    showSetOptions: true,
   });
 
   assert.deepEqual(getEstimatorStepNumbers(new Set(['design5'])), {
@@ -73,33 +96,39 @@ test('getEstimatorStepNumbers hides finger question and renumbers removal to 4 u
     fingers: 4,
     removal: 5,
     showFingers: true,
+    isRemovalOnly: false,
+    showSetOptions: true,
   });
 
-  assert.deepEqual(getEstimatorStepNumbers(new Set(['design10', 'extracolor'])), {
+  assert.deepEqual(getEstimatorStepNumbers(new Set(['design10', 'extracolor']), REMOVAL_ONLY_BASE_ID), {
     base: 1,
-    enhancement: 2,
-    addons: 3,
-    fingers: 4,
-    removal: 5,
-    showFingers: true,
+    enhancement: null,
+    addons: null,
+    fingers: null,
+    removal: null,
+    showFingers: false,
+    isRemovalOnly: true,
+    showSetOptions: false,
   });
 });
 
-test('reconcileFingersSelection clears hidden finger selection when no design add-on is active', () => {
+test('reconcileFingersSelection clears hidden finger selection when no design add-on or removal-only is active', () => {
   assert.equal(reconcileFingersSelection(new Set(['design5']), 'fingers1to4'), 'fingers1to4');
   assert.equal(reconcileFingersSelection(new Set(['design10']), 'fingers5to10'), 'fingers5to10');
+  assert.equal(reconcileFingersSelection(new Set(['design10']), 'fingers5to10', REMOVAL_ONLY_BASE_ID), null);
   assert.equal(reconcileFingersSelection(new Set(['extracolor']), 'fingers1to4'), null);
   assert.equal(reconcileFingersSelection(new Set(), 'fingers5to10'), null);
   assert.equal(reconcileFingersSelection(new Set(['design5']), null), null);
 });
 
-test('mandatory finger selection gates total price until fingers are chosen for design add-ons', () => {
+test('mandatory finger selection gates total price until fingers are chosen for design add-ons, except in removal-only mode', () => {
   assert.equal(isFingersSelectionRequired(new Set(), null), false);
   assert.equal(isFingersSelectionRequired(new Set(['extracolor']), null), false);
   assert.equal(isFingersSelectionRequired(new Set(['design5']), null), true);
   assert.equal(isFingersSelectionRequired(new Set(['design10']), null), true);
   assert.equal(isFingersSelectionRequired(new Set(['design5']), 'fingers1to4'), false);
   assert.equal(isFingersSelectionRequired(new Set(['design10']), 'fingers5to10'), false);
+  assert.equal(isFingersSelectionRequired(new Set(['design10']), null, REMOVAL_ONLY_BASE_ID), false);
 
   assert.deepEqual(
     getEstimatorTotalDisplay({ selectedAddons: new Set(['design5']), fingersId: null, total: 25 }),
@@ -112,6 +141,10 @@ test('mandatory finger selection gates total price until fingers are chosen for 
   assert.deepEqual(
     getEstimatorTotalDisplay({ selectedAddons: new Set(['design10']), fingersId: 'fingers1to4', total: 35 }),
     { isReady: true, needsFingers: false, displayText: '$35' },
+  );
+  assert.deepEqual(
+    getEstimatorTotalDisplay({ selectedAddons: new Set(['design10']), fingersId: null, total: 15, baseId: REMOVAL_ONLY_BASE_ID }),
+    { isReady: true, needsFingers: false, displayText: '$15' },
   );
   assert.deepEqual(
     getEstimatorTotalDisplay({ selectedAddons: new Set(['extracolor']), fingersId: null, total: 35 }),
