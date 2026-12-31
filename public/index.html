@@ -637,31 +637,26 @@
             </div>
 
             <div class="space-y-4">
-              <div class="ersa-lg-stage rounded-2xl p-2.5 sm:p-3">
-                <div id="booking-tz-notice" role="note" class="ersa-lg-card">
-                  <div class="ersa-lg-filter" aria-hidden="true"></div>
-                  <div class="ersa-lg-overlay" aria-hidden="true"></div>
-                  <div class="ersa-lg-specular" aria-hidden="true"></div>
-                  <div class="ersa-lg-content text-left space-y-1.5">
-                    <div class="flex items-center gap-2 text-[#111111]">
-                      <i data-lucide="clock" class="w-4 h-4 shrink-0 stroke-[1.9]"></i>
-                      <p class="text-[11px] font-extrabold uppercase tracking-[0.12em]">Timezone Reminder</p>
-                    </div>
-                    <p class="text-xs sm:text-[13px] text-[#1f1f24] leading-relaxed">
-                      Please check that Google Calendar is set to <strong class="font-extrabold text-[#000000]">Eastern Time — New York</strong> before picking a slot—even if your phone is already on EST.
-                    </p>
-                  </div>
+              <div id="booking-tz-notice" role="note" class="ersa-lg-card">
+                <div class="ersa-lg-filter" aria-hidden="true"></div>
+                <div class="ersa-lg-overlay" aria-hidden="true"></div>
+                <div class="ersa-lg-specular" aria-hidden="true"></div>
+                <div class="ersa-lg-content flex items-center gap-2 text-[#111111]">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0 stroke-[1.9]"></i>
+                  <p class="text-[11.5px] sm:text-[12.5px] text-[#1f1f24] leading-snug whitespace-nowrap">
+                    Set Calendar to <strong class="font-extrabold text-[#000000]">Eastern Time (New York)</strong>
+                  </p>
                 </div>
-                <svg class="ersa-lg-svg-defs" aria-hidden="true" focusable="false">
-                  <defs>
-                    <filter id="lg-dist" x="0%" y="0%" width="100%" height="100%">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
-                      <feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
-                      <feDisplacementMap in="SourceGraphic" in2="blurred" scale="52" xChannelSelector="R" yChannelSelector="G" />
-                    </filter>
-                  </defs>
-                </svg>
               </div>
+              <svg class="ersa-lg-svg-defs" aria-hidden="true" focusable="false">
+                <defs>
+                  <filter id="lg-dist" x="0%" y="0%" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
+                    <feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
+                    <feDisplacementMap in="SourceGraphic" in2="blurred" scale="36" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
+                </defs>
+              </svg>
 
               <div class="space-y-2.5">
                 <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="ersa-btn-black w-full px-6 py-3.5">

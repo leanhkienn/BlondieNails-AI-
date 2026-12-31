@@ -243,19 +243,7 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   transition-duration: 0.1s;
 }
 
-/* FreeFrontend-Inspired 4-Layer CSS + SVG Liquid Glass Timezone Reminder */
-.ersa-lg-stage {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  background:
-    radial-gradient(64% 96% at 12% 16%, rgba(244, 169, 200, 0.84) 0%, rgba(244, 169, 200, 0) 68%),
-    radial-gradient(60% 94% at 88% 20%, rgba(164, 198, 255, 0.8) 0%, rgba(164, 198, 255, 0) 66%),
-    radial-gradient(70% 96% at 54% 96%, rgba(214, 182, 250, 0.78) 0%, rgba(214, 182, 250, 0) 68%),
-    linear-gradient(125deg, #f8eef4 0%, #eef2fb 52%, #f4edf9 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
+/* Single-Block Translucent Liquid Glass Timezone Reminder (pastel iridescence inside the block) */
 .ersa-lg-svg-defs {
   position: absolute;
   width: 0;
@@ -266,17 +254,23 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
 
 .ersa-lg-card {
   position: relative;
-  border-radius: 1.15rem;
+  border-radius: 0.9rem;
   overflow: hidden;
   background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.86);
   box-shadow:
-    0 10px 24px -10px rgba(17, 17, 26, 0.22),
-    0 2px 8px -2px rgba(17, 17, 26, 0.1);
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+    0 8px 20px -12px rgba(17, 17, 26, 0.16),
+    0 1px 4px rgba(17, 17, 26, 0.05),
+    0 0 0 1px rgba(206, 192, 218, 0.28);
+  transition: transform 0.36s cubic-bezier(0.175, 0.885, 0.32, 2.2), box-shadow 0.3s ease;
 }
 
 .ersa-lg-card:hover {
-  transform: scale(1.012);
+  transform: scale(1.01);
+  box-shadow:
+    0 10px 24px -12px rgba(17, 17, 26, 0.2),
+    0 2px 6px rgba(17, 17, 26, 0.06),
+    0 0 0 1px rgba(206, 192, 218, 0.38);
 }
 
 .ersa-lg-filter {
@@ -284,8 +278,8 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  -webkit-backdrop-filter: blur(4px) saturate(145%);
-  backdrop-filter: blur(4px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
   filter: url(#lg-dist);
   isolation: isolate;
   pointer-events: none;
@@ -296,7 +290,11 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  background: rgba(255, 255, 255, 0.42);
+  background:
+    radial-gradient(58% 150% at 10% 18%, rgba(244, 169, 200, 0.38) 0%, rgba(244, 169, 200, 0) 68%),
+    radial-gradient(56% 150% at 88% 20%, rgba(164, 198, 255, 0.36) 0%, rgba(164, 198, 255, 0) 66%),
+    radial-gradient(66% 150% at 52% 96%, rgba(214, 182, 250, 0.34) 0%, rgba(214, 182, 250, 0) 68%),
+    rgba(255, 255, 255, 0.36);
   pointer-events: none;
 }
 
@@ -307,18 +305,17 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   border-radius: inherit;
   overflow: hidden;
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.94),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 0 8px rgba(255, 255, 255, 0.72),
-    inset 0 4px 16px rgba(17, 17, 26, 0.05),
-    inset 0 8px 24px rgba(17, 17, 26, 0.04);
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 0 10px rgba(255, 255, 255, 0.58),
+    inset 0 4px 14px rgba(17, 17, 26, 0.04);
   pointer-events: none;
 }
 
 .ersa-lg-content {
   position: relative;
   z-index: 3;
-  padding: 0.95rem 1.15rem;
+  padding: 0.65rem 0.95rem;
 }
 
 /* ==========================================================================
@@ -1780,7 +1777,7 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .ersa-marquee-track,
-  .ersa-lg-stage,
+  .ersa-lg-card,
   .page-view.enter-right,
   .page-view.enter-left,
   .page-view.enter-up,
