@@ -194,6 +194,7 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
 }
 
 .drawer-link {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   transition: color 0.24s ease, opacity 0.24s ease, transform 0.26s var(--ease-spring);
   -webkit-tap-highlight-color: transparent;
 }
@@ -211,44 +212,34 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   transition-duration: 0.1s;
 }
 
-/* Highlighted Pastel Pink CTA inside the Slide-Out Menu Drawer (WCAG AAA 9.2:1 contrast) */
+/* Pastel Pink Text Link inside the Slide-Out Menu Drawer (no box or border) */
 .drawer-link-book {
-  background-color: #fce4ec;
-  color: #6b1839;
-  border: 1px solid #f2b6cc;
-  box-shadow: 0 4px 14px -8px rgba(107, 24, 57, 0.24);
-  transition:
-    background-color 0.26s var(--ease-editorial),
-    border-color 0.26s var(--ease-editorial),
-    color 0.26s var(--ease-editorial),
-    box-shadow 0.26s var(--ease-editorial),
-    transform 0.26s var(--ease-spring);
+  background-color: transparent;
+  color: #e27a9f;
+  border: none;
+  box-shadow: none;
+  transition: color 0.24s var(--ease-editorial), opacity 0.24s ease, transform 0.26s var(--ease-spring);
 }
 
 .drawer-link-book .drawer-link-book-icon {
-  color: #8f2950;
+  color: #e27a9f;
 }
 
-.drawer-link-book:hover {
-  background-color: #f9d1df;
-  border-color: #e497b3;
-  color: #54112b;
-  box-shadow: 0 10px 20px -12px rgba(107, 24, 57, 0.34);
-  transform: translateY(-1px);
-}
-
-.drawer-link-book:hover .drawer-link-book-icon {
-  color: #54112b;
-}
-
+.drawer-link-book:hover,
 .drawer-link-book[aria-current="page"] {
-  background-color: #f9d1df;
-  border-color: #d97c9f;
-  color: #54112b;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: #cc5e86;
+}
+
+.drawer-link-book:hover .drawer-link-book-icon,
+.drawer-link-book[aria-current="page"] .drawer-link-book-icon {
+  color: #cc5e86;
 }
 
 .drawer-link-book:active {
-  transform: scale(0.98) translateY(0);
+  transform: scale(0.98);
   transition-duration: 0.1s;
 }
 
