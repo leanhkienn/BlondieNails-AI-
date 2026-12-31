@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import crypto from 'node:crypto';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -54,9 +55,43 @@ export function resolveStaticDir() {
   }
 }
 
+function resolveAppVersion(dir) {
+  const versionFile = path.join(dir, 'version.json');
+  try {
+    if (fs.existsSync(versionFile)) {
+      const parsed = JSON.parse(fs.readFileSync(versionFile, 'utf8'));
+      if (typeof parsed?.version === 'string' && parsed.version.trim()) {
+        return parsed.version.trim();
+      }
+    }
+  } catch {
+    // Fall back to computing content hash below
+  }
+  try {
+    const hash = crypto.createHash('sha256');
+    const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
+    for (const entry of entries) {
+      if (entry.isDirectory()) continue;
+      const ext = path.extname(entry.name).toLowerCase();
+      if (ext === '.html' || ext === '.js' || ext === '.css') {
+        hash.update(entry.name);
+        hash.update('\0');
+        hash.update(fs.readFileSync(path.join(dir, entry.name)));
+        hash.update('\0');
+      }
+    }
+    return hash.digest('hex').slice(0, 12);
+  } catch {
+    return 'dev';
+  }
+}
+
 export function createApp({ staticDir, rateLimiter } = {}) {
   const app = express();
   const activeStaticDir = staticDir || resolveStaticDir();
+  const appVersion = resolveAppVersion(activeStaticDir);
   const bookingLimiter =
     rateLimiter ||
     createBookingRateLimiter({
@@ -81,6 +116,13 @@ export function createApp({ staticDir, rateLimiter } = {}) {
     res.type('text/plain; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=86400');
     res.send('User-agent: *\nAllow: /\nDisallow: /insights\nDisallow: /api/\n');
+  });
+
+  app.get('/api/version', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    res.json({ version: appVersion });
   });
 
   app.get('/api/maps-config', (_req, res) => {
@@ -190,26 +232,44 @@ export function createApp({ staticDir, rateLimiter } = {}) {
 
   app.use(
     express.static(activeStaticDir, {
-      index: 'index.html',
+      index: false,
       setHeaders: (res, filePath) => {
         if (filePath.includes(`${path.sep}assets${path.sep}`)) {
           res.setHeader('Cache-Control', 'public, max-age=604800');
+          return;
+        }
+        const ext = path.extname(filePath).toLowerCase();
+        const hasVersionParam = Boolean(res.req?.query && typeof res.req.query.v === 'string' && res.req.query.v.trim());
+        if ((ext === '.css' || ext === '.js') && hasVersionParam) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         } else {
-          res.setHeader('Cache-Control', 'no-cache');
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+          res.setHeader('Pragma', 'no-cache');
+          res.setHeader('Expires', '0');
         }
       },
     }),
   );
 
   const pagePaths = PAGE_ROUTES.map((route) => route.path);
+  const indexHtmlPath = path.join(activeStaticDir, 'index.html');
   app.get(pagePaths, (req, res) => {
     if (req.path === '/insights' || req.path === '/insights/') {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
       res.setHeader('Cache-Control', 'no-store');
     } else {
-      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
-    res.sendFile(path.join(activeStaticDir, 'index.html'));
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    if (activeStaticDir === PUBLIC_DIR) {
+      const html = fs
+        .readFileSync(indexHtmlPath, 'utf8')
+        .replace(/__APP_VERSION__/g, appVersion);
+      res.type('text/html; charset=utf-8').send(html);
+      return;
+    }
+    res.sendFile(indexHtmlPath);
   });
 
   return app;

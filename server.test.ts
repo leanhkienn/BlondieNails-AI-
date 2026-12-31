@@ -99,6 +99,18 @@ test('Express static server serves multi-page routes, assets, and protects proje
   assert.equal(homeRes.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
   assert.equal(homeRes.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
   assert.equal(homeRes.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups');
+  assert.match(homeRes.headers.get('cache-control') || '', /no-store/);
+  assert.equal(homeRes.headers.get('pragma'), 'no-cache');
+
+  const versionRes = await fetch(`${baseUrl}/api/version`);
+  assert.equal(versionRes.status, 200);
+  assert.match(versionRes.headers.get('cache-control') || '', /no-store/);
+  const versionData = (await versionRes.json()) as { version: string };
+  assert.ok(typeof versionData.version === 'string' && versionData.version.length >= 6);
+  assert.ok(
+    html.includes(`content="${versionData.version}"`),
+    'Expected HTML app-version meta tag to match /api/version',
+  );
 
   const insightsRes = await fetch(`${baseUrl}/insights`);
   assert.equal(insightsRes.status, 200);
@@ -113,6 +125,10 @@ test('Express static server serves multi-page routes, assets, and protects proje
 
   const cssRes = await fetch(`${baseUrl}/ersa-style.css`);
   assert.equal(cssRes.status, 200);
+  assert.match(cssRes.headers.get('cache-control') || '', /no-store/);
+  const versionedCssRes = await fetch(`${baseUrl}/ersa-style.css?v=${versionData.version}`);
+  assert.equal(versionedCssRes.status, 200);
+  assert.match(versionedCssRes.headers.get('cache-control') || '', /immutable/);
   const css = await cssRes.text();
   assert.match(css, /\.ersa-announcement/);
   assert.match(css, /\.ersa-hero/);

@@ -8,6 +8,7 @@
   <meta property="og:title" content="The Blondie Nails — Luxury Nail Studio in Malden, MA" />
   <meta property="og:description" content="Private one-on-one custom gel nail studio in Malden, MA featuring recent work, interactive price estimator, service menu, parking info, and appointment booking." />
   <meta property="og:type" content="website" />
+  <meta name="app-version" content="__APP_VERSION__" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1368,6 +1369,7 @@
       appendBookingRowsToSheet,
       syncResolvedBookingStatusToSheet
     } from '/google-sheets-sync.js';
+    import { initAutoVersionRefresh } from '/version-check.js';
 
     const PORTFOLIO_SETS = [
       {
@@ -4265,6 +4267,18 @@
     initGlobalClickTracking();
     initMultiPageRouter();
     initOwnerInsightsTrigger();
+    initAutoVersionRefresh({
+      isDirty: () => {
+        if (bookingFormState.isSubmitting) return true;
+        const drawer = document.getElementById('booking-request-drawer');
+        if (!drawer || !drawer.classList.contains('is-open')) return false;
+        if (bookingFormState.selectedSlots.length > 0) return true;
+        const nameVal = document.getElementById('br-name')?.value?.trim() || '';
+        const contactVal = document.getElementById('br-contact')?.value?.trim() || '';
+        const notesVal = document.getElementById('br-notes')?.value?.trim() || '';
+        return Boolean(nameVal || contactVal || notesVal);
+      }
+    });
     if (window.lucide) {
       lucide.createIcons();
     }
