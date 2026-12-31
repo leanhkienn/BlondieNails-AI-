@@ -804,6 +804,78 @@ body.is-hero-overlay:not(.is-scrolled) .ersa-header-book-btn:hover {
   animation: ersaPriceSettle 0.28s var(--ease-spring);
 }
 
+/* Smooth keyed enter / exit / swap transitions for Estimator Live Summary rows */
+.ersa-summary-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ersa-summary-row {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: 0;
+  transition:
+    grid-template-rows 0.3s var(--ease-editorial),
+    opacity 0.24s ease-out,
+    margin-bottom 0.3s var(--ease-editorial);
+}
+
+.ersa-summary-row.is-visible {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-bottom: 0.625rem;
+}
+
+.ersa-summary-row.is-visible.is-last-visible {
+  margin-bottom: 0;
+}
+
+.ersa-summary-row.is-leaving {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.18s ease-in,
+    margin-bottom 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ersa-summary-row-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ersa-summary-row-content {
+  transform: translate3d(0, -5px, 0);
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.ersa-summary-row.is-visible .ersa-summary-row-content {
+  transform: translate3d(0, 0, 0);
+}
+
+.ersa-summary-row.is-leaving .ersa-summary-row-content {
+  transform: translate3d(0, -4px, 0);
+  transition: transform 0.2s ease-in;
+}
+
+@keyframes ersaSummaryTextSwap {
+  0% {
+    opacity: 0.18;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ersa-summary-row-content.is-swapping {
+  animation: ersaSummaryTextSwap 0.26s var(--ease-editorial) both;
+}
+
 @keyframes ersaPanelReveal {
   0% {
     opacity: 0;
@@ -1777,6 +1849,7 @@ button:focus-visible {
   .page-view.enter-left,
   .page-view.enter-up,
   #total-price.is-updating,
+  .ersa-summary-row-content.is-swapping,
   #parking-address-panel.is-revealed,
   .ersa-step-reveal.is-open #finger-options .menu-btn,
   .ersa-step-num.is-bumped,
@@ -1818,6 +1891,8 @@ button:focus-visible {
   .ersa-step-reveal,
   .ersa-step-reveal-content,
   .ersa-reminder-reveal,
+  .ersa-summary-row,
+  .ersa-summary-row-content,
   .br-cal-day,
   .br-slot-btn,
   .br-reveal,

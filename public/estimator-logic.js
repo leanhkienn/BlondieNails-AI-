@@ -152,3 +152,46 @@ export function getEstimatorTotalDisplay({ selectedAddons, fingersId, total = 0,
   };
 }
 
+/**
+ * Builds keyed row descriptors for the Estimator Live Summary so DOM updates can
+ * smoothly fade/glide added, removed, and swapped rows without resetting the list.
+ * @param {{
+ *   items?: Array<{ key?: string, label: string, price: number, hidePrice?: boolean }>,
+ *   removal?: { label: string, originalPrice: number, price: number } | null
+ * }} params
+ */
+export function buildSummaryRowDescriptors({ items = [], removal = null } = {}) {
+  const rows = items.map((item, idx) => {
+    const key = item.key || `item:${idx}`;
+    const hidePrice = Boolean(item.hidePrice);
+    return {
+      key,
+      type: 'paid',
+      label: item.label,
+      price: item.price,
+      hidePrice,
+      signature: `${item.label}|${hidePrice ? 'hidden' : item.price}`,
+    };
+  });
+
+  if (removal) {
+    rows.push({
+      key: 'removal:free',
+      type: 'removal-free',
+      label: removal.label,
+      originalPrice: removal.originalPrice,
+      price: removal.price,
+      signature: `${removal.label}|${removal.originalPrice}|${removal.price}`,
+    });
+  } else {
+    rows.push({
+      key: 'removal:note',
+      type: 'removal-note',
+      label: 'Removal is only free ($0) when booked with a full set.',
+      signature: 'removal-note',
+    });
+  }
+
+  return rows;
+}
+

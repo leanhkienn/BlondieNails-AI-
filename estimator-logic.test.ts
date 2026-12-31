@@ -14,7 +14,46 @@ import {
   reconcileFingersSelection,
   isFingersSelectionRequired,
   getEstimatorTotalDisplay,
+  buildSummaryRowDescriptors,
 } from './public/estimator-logic.js';
+
+test('buildSummaryRowDescriptors produces stable keys and swap signatures for full sets and removal-only', () => {
+  const fullSetRows = buildSummaryRowDescriptors({
+    items: [
+      { key: 'base', label: 'Solid Color', price: 25 },
+      { key: 'enhancement', label: 'Refill', price: 15 },
+      { key: 'addon:design', label: 'Design Add-On (Simple)', price: 0, hidePrice: true },
+    ],
+    removal: { label: 'Free Removal w/ Full Set (Foreign or Our Set)', originalPrice: 15, price: 0 },
+  });
+
+  assert.deepEqual(
+    fullSetRows.map((r) => ({ key: r.key, type: r.type, signature: r.signature })),
+    [
+      { key: 'base', type: 'paid', signature: 'Solid Color|25' },
+      { key: 'enhancement', type: 'paid', signature: 'Refill|15' },
+      { key: 'addon:design', type: 'paid', signature: 'Design Add-On (Simple)|hidden' },
+      {
+        key: 'removal:free',
+        type: 'removal-free',
+        signature: 'Free Removal w/ Full Set (Foreign or Our Set)|15|0',
+      },
+    ],
+  );
+
+  const removalOnlyRows = buildSummaryRowDescriptors({
+    items: [{ key: 'base', label: 'Removal Only (No Set)', price: 15 }],
+    removal: null,
+  });
+
+  assert.deepEqual(
+    removalOnlyRows.map((r) => ({ key: r.key, type: r.type })),
+    [
+      { key: 'base', type: 'paid' },
+      { key: 'removal:note', type: 'removal-note' },
+    ],
+  );
+});
 
 test('ESTIMATOR_ENHANCEMENTS includes Refill at $15 and ESTIMATOR_BASE_SERVICES includes Removal Only at $15', () => {
   const refill = ESTIMATOR_ENHANCEMENTS.find((e) => e.id === 'refill');

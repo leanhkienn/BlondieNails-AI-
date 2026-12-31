@@ -448,7 +448,7 @@
               </button>
             </div>
 
-            <ul id="summary-list" class="space-y-2.5 text-sm"></ul>
+            <ul id="summary-list" class="ersa-summary-list text-sm"></ul>
 
             <div id="fingers-reminder-banner" class="ersa-reminder-reveal" role="status" aria-live="polite" aria-hidden="true" inert>
               <div class="ersa-reminder-reveal-inner">
@@ -1367,7 +1367,8 @@
       getEstimatorStepNumbers,
       reconcileFingersSelection,
       isFingersSelectionRequired,
-      getEstimatorTotalDisplay
+      getEstimatorTotalDisplay,
+      buildSummaryRowDescriptors
     } from '/estimator-logic.js';
     import {
       DAILY_THREE_HOUR_SLOTS,
@@ -1801,22 +1802,27 @@
     function getSelectedItems() {
       const items = [];
       const base = BASE_SERVICES.find(b => b.id === state.baseId);
-      if (base) items.push({ label: base.label || base.name, price: base.price });
+      if (base) items.push({ key: 'base', label: base.label || base.name, price: base.price });
       if (isRemovalOnlyMode(state.baseId)) {
         return items;
       }
       if (state.enhancementId) {
         const enh = ENHANCEMENTS.find(e => e.id === state.enhancementId);
-        if (enh) items.push({ label: enh.name, price: enh.price });
+        if (enh) items.push({ key: 'enhancement', label: enh.name, price: enh.price });
       }
       ADDONS.forEach(addon => {
         if (state.selectedAddons.has(addon.id)) {
-          items.push({ label: addon.name, price: addon.price, hidePrice: Boolean(addon.hidePrice) });
+          items.push({
+            key: `addon:${addon.group || addon.id}`,
+            label: addon.name,
+            price: addon.price,
+            hidePrice: Boolean(addon.hidePrice)
+          });
         }
       });
       if (state.fingersId && hasDesignAddon(state.selectedAddons)) {
         const fingers = DESIGN_FINGERS.find(f => f.id === state.fingersId);
-        if (fingers) items.push({ label: fingers.label, price: fingers.price });
+        if (fingers) items.push({ key: 'fingers', label: fingers.label, price: fingers.price });
       }
       return items;
     }
@@ -1829,6 +1835,137 @@
       return selected
         ? { label: selected.label, originalPrice: selected.originalPrice, price: 0 }
         : { label: 'Free Removal w/ Full Set (Foreign or Our Set)', originalPrice: 15, price: 0 };
+    }
+
+    let hasInitializedSummaryList = false;
+    const summaryExitTimers = new Map();
+
+    function buildSummaryRowInnerHtml(row) {
+      if (row.type === 'removal-free') {
+        return `
+          <div class="ersa-summary-row-content flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <span class="font-medium text-xs leading-snug">${row.label}</span>
+            <span class="inline-flex items-center gap-1.5 shrink-0 tabular-nums">
+              <span class="line-through text-neutral-400 text-xs font-medium">$${row.originalPrice}</span>
+              <span class="font-bold text-emerald-700">$0</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold uppercase tracking-wide leading-none">Free</span>
+            </span>
+          </div>
+        `;
+      }
+      if (row.type === 'removal-note') {
+        return `
+          <div class="ersa-summary-row-content px-3 py-2 rounded-lg bg-white border border-[#e6e6e6] text-[#595959] text-xs leading-snug">
+            ${row.label}
+          </div>
+        `;
+      }
+      return `
+        <div class="ersa-summary-row-content flex items-center justify-between text-[#141414] tabular-nums">
+          <span>${row.label}</span>
+          ${row.hidePrice ? '' : `<span class="font-semibold">$${row.price}</span>`}
+        </div>
+      `;
+    }
+
+    function renderAnimatedSummaryList(summaryList, items, removal) {
+      const descriptors = buildSummaryRowDescriptors({ items, removal });
+      const nextKeys = new Set(descriptors.map(d => d.key));
+      const existingByKey = new Map();
+      Array.from(summaryList.children).forEach(el => {
+        const key = el.dataset.summaryKey;
+        if (key) existingByKey.set(key, el);
+      });
+
+      // Smoothly fade & collapse rows that were removed
+      existingByKey.forEach((el, key) => {
+        if (!nextKeys.has(key) && !el.classList.contains('is-leaving')) {
+          el.classList.remove('is-visible', 'is-last-visible');
+          el.classList.add('is-leaving');
+          el.setAttribute('aria-hidden', 'true');
+          const prevTimer = summaryExitTimers.get(key);
+          if (prevTimer) window.clearTimeout(prevTimer);
+          const timerId = window.setTimeout(() => {
+            summaryExitTimers.delete(key);
+            if (el.classList.contains('is-leaving')) {
+              el.remove();
+            }
+          }, 260);
+          summaryExitTimers.set(key, timerId);
+        }
+      });
+
+      const nextActiveSibling = (node) => {
+        let cur = node ? node.nextSibling : summaryList.firstChild;
+        while (cur && cur.classList?.contains('is-leaving')) {
+          cur = cur.nextSibling;
+        }
+        return cur;
+      };
+
+      // Insert or update active rows in canonical order without shifting exiting rows
+      let anchorNode = null;
+      descriptors.forEach((row, idx) => {
+        const isLast = idx === descriptors.length - 1;
+        const existing = existingByKey.get(row.key);
+        if (existing) {
+          const pendingTimer = summaryExitTimers.get(row.key);
+          if (pendingTimer) {
+            window.clearTimeout(pendingTimer);
+            summaryExitTimers.delete(row.key);
+          }
+          const wasLeaving = existing.classList.contains('is-leaving');
+          existing.classList.remove('is-leaving');
+          existing.removeAttribute('aria-hidden');
+          existing.classList.toggle('is-last-visible', isLast);
+
+          const inner = existing.querySelector('.ersa-summary-row-inner');
+          const changed = existing.dataset.summarySig !== row.signature;
+          if (inner && changed) {
+            inner.innerHTML = buildSummaryRowInnerHtml(row);
+            existing.dataset.summarySig = row.signature;
+            if (hasInitializedSummaryList) {
+              const contentEl = inner.querySelector('.ersa-summary-row-content');
+              if (contentEl) {
+                contentEl.classList.add('is-swapping');
+              }
+            }
+          }
+
+          if (wasLeaving) {
+            void existing.offsetHeight;
+            existing.classList.add('is-visible');
+          }
+
+          const expectedNext = nextActiveSibling(anchorNode);
+          if (existing !== expectedNext) {
+            summaryList.insertBefore(existing, expectedNext);
+          }
+          anchorNode = existing;
+          return;
+        }
+
+        const li = document.createElement('li');
+        li.className = isLast ? 'ersa-summary-row is-last-visible' : 'ersa-summary-row';
+        li.dataset.summaryKey = row.key;
+        li.dataset.summarySig = row.signature;
+        if (row.type === 'removal-free') li.id = 'summary-removal-row';
+        if (row.type === 'removal-note') li.id = 'summary-removal-note';
+        li.innerHTML = `<div class="ersa-summary-row-inner">${buildSummaryRowInnerHtml(row)}</div>`;
+
+        const expectedNext = nextActiveSibling(anchorNode);
+        summaryList.insertBefore(li, expectedNext);
+
+        if (!hasInitializedSummaryList) {
+          li.classList.add('is-visible');
+        } else {
+          void li.offsetHeight;
+          li.classList.add('is-visible');
+        }
+        anchorNode = li;
+      });
+
+      hasInitializedSummaryList = true;
     }
 
     function renderEstimator() {
@@ -1901,31 +2038,8 @@
       DESIGN_FINGERS.forEach(i => buttonRegistry.get(i.id)?.classList.toggle('is-selected', state.fingersId === i.id));
       REMOVAL_OPTIONS.forEach(i => buttonRegistry.get(i.id)?.classList.toggle('is-selected', state.removalId === i.id));
 
-      const paidRows = items.map(i => `
-        <li class="flex items-center justify-between text-[#141414] tabular-nums">
-          <span>${i.label}</span>
-          ${i.hidePrice ? '' : `<span class="font-semibold">$${i.price}</span>`}
-        </li>
-      `).join('');
+      renderAnimatedSummaryList(summaryList, items, removal);
 
-      const removalRow = removal
-        ? `
-        <li id="summary-removal-row" class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
-          <span class="font-medium text-xs leading-snug">${removal.label}</span>
-          <span class="inline-flex items-center gap-1.5 shrink-0 tabular-nums">
-            <span class="line-through text-neutral-400 text-xs font-medium">$${removal.originalPrice}</span>
-            <span class="font-bold text-emerald-700">$0</span>
-            <span class="px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold uppercase tracking-wide leading-none">Free</span>
-          </span>
-        </li>
-      `
-        : `
-        <li id="summary-removal-note" class="px-3 py-2 rounded-lg bg-white border border-[#e6e6e6] text-[#595959] text-xs leading-snug">
-          Removal is only free ($0) when booked with a full set.
-        </li>
-      `;
-
-      summaryList.innerHTML = paidRows + removalRow;
       totalEl.classList.toggle('text-[#9ca3af]', !totalDisplay.isReady);
       totalEl.classList.toggle('text-[#0b0b0b]', totalDisplay.isReady);
       if (totalEl.textContent !== totalDisplay.displayText) {
