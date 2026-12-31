@@ -6,6 +6,44 @@
 
 export const DESIGN_ADDON_IDS = Object.freeze(['design5', 'design10']);
 
+export const ESTIMATOR_ADDONS = Object.freeze([
+  Object.freeze({
+    id: 'design5',
+    name: 'Design Add-On (Simple)',
+    price: 0,
+    hidePrice: true,
+    desc: 'Minimalist art or accent nails',
+    group: 'design',
+  }),
+  Object.freeze({
+    id: 'design10',
+    name: 'Design Add-On (Detailed)',
+    price: 5,
+    hidePrice: false,
+    desc: 'Intricate art, charms, or 3D',
+    group: 'design',
+  }),
+  Object.freeze({
+    id: 'extracolor',
+    name: 'Extra Color (>1)',
+    price: 10,
+    hidePrice: false,
+    desc: 'Multi-color, French, ombré, or chrome',
+    group: 'color',
+  }),
+]);
+
+export function formatOptionPriceText({ price = 0, prefix = '$', hidePrice = false } = {}) {
+  if (hidePrice) return '';
+  return `${prefix}${price}`;
+}
+
+export function formatEstimateCopyItem(item) {
+  if (!item) return '';
+  if (item.hidePrice) return item.label;
+  return `${item.label} ($${item.price})`;
+}
+
 export function hasDesignAddon(selectedAddons) {
   if (!selectedAddons) return false;
   if (typeof selectedAddons.has === 'function') {

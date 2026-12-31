@@ -515,9 +515,9 @@
               <span class="font-medium text-[#111111]">Builder Gel</span>
               <span class="font-semibold text-[#0b0b0b] tabular-nums">+$15</span>
             </div>
-            <div class="py-4 flex items-center justify-between">
-              <span class="font-medium text-[#111111]">Design Add-On</span>
-              <span class="font-semibold text-[#0b0b0b] tabular-nums">$5–10</span>
+            <div class="py-4 flex items-center justify-between gap-4">
+              <span class="font-medium text-[#111111]">Design Add-On (Detailed) <span class="block text-xs font-normal text-[#666666]">Intricate art, charms, or 3D · Simple design has no extra fee</span></span>
+              <span class="font-semibold text-[#0b0b0b] tabular-nums shrink-0">+$5</span>
             </div>
             <div class="py-4 flex items-center justify-between gap-4">
               <span class="font-medium text-[#111111]">Extra Color (&gt;1) <span class="block text-xs font-normal text-[#666666]">Multi-color, French, ombré, or chrome</span></span>
@@ -1336,6 +1336,9 @@
       saveStudioSheetsConfig
     } from '/firebase-tracker.js';
     import {
+      ESTIMATOR_ADDONS,
+      formatOptionPriceText,
+      formatEstimateCopyItem,
       hasDesignAddon,
       getEstimatorStepNumbers,
       reconcileFingersSelection,
@@ -1378,7 +1381,7 @@
         tag: 'Gel X',
         title: 'Icy Glitter Ombré & Sage Tips',
         subtitle: 'Gel X · 3D Gems · Extra Color',
-        price: 60,
+        price: 55,
         img: '/assets/work-icy-glitter-sage.png',
         alt: 'Icy glitter ombré stiletto nails with mint tips and 3D crystal gems',
         desc: 'Gel X extensions with icy silver glitter ombré, sage green tips, and 3D crystal gems.',
@@ -1390,7 +1393,7 @@
         tag: 'Signature',
         title: 'Pink Aura & Chrome Star Set',
         subtitle: 'Gel X · Chrome & 3D · 10 Fingers Design',
-        price: 70,
+        price: 65,
         img: '/assets/work-pink-aura-chrome.png',
         alt: 'Pink aura and silver chrome star stiletto nails with 3D molten accents',
         desc: 'Gel X extensions with pink aura gradient, chrome stars, 3D molten accents, and design on all 10 fingers.',
@@ -1426,7 +1429,7 @@
         tag: 'Cat Eye',
         title: 'Rose Cat Eye & Star Glitter Set',
         subtitle: 'Cat Eye · Simple Star Art · 10 Fingers',
-        price: 45,
+        price: 40,
         img: '/assets/aistudio/IMG_6680_3397e0da.jpeg',
         alt: 'Sheer rose pink magnetic cat eye almond nails with tiny pastel star glitters',
         desc: 'Velvet rose pink magnetic cat eye gel on natural almond nails with encapsulated pastel star glitters across all 10 fingers.',
@@ -1469,11 +1472,7 @@
       { id: 'builder', name: 'Builder Gel', price: 15, desc: 'Added strength & structure' }
     ];
 
-    const ADDONS = [
-      { id: 'design5', name: 'Design Add-On (Simple)', price: 5, desc: 'Minimalist art or accent nails', group: 'design' },
-      { id: 'design10', name: 'Design Add-On (Detailed)', price: 10, desc: 'Intricate art, charms, or 3D', group: 'design' },
-      { id: 'extracolor', name: 'Extra Color (>1)', price: 10, desc: 'Multi-color, French, ombré, or chrome', group: 'color' }
-    ];
+    const ADDONS = ESTIMATOR_ADDONS;
 
     const DESIGN_FINGERS = [
       { id: 'fingers1to4', name: '1–4 Finger(s)', label: 'Design on 1–4 Finger(s)', price: 5, desc: 'Design on a few accent nails' },
@@ -1654,7 +1653,7 @@
        ====================================================================== */
     const buttonRegistry = new Map();
 
-    function createOptionButton({ id, name, price, originalPrice, desc, prefix = '$', shape = 'round', onClick }) {
+    function createOptionButton({ id, name, price, originalPrice, hidePrice = false, desc, prefix = '$', shape = 'round', onClick }) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.optionId = id;
@@ -1664,9 +1663,12 @@
         ? 'menu-btn text-left px-5 py-3.5 rounded-full flex items-center gap-3'
         : 'menu-btn text-left px-4 py-3.5 rounded-xl flex flex-col justify-between gap-1.5';
 
+      const formattedPrice = formatOptionPriceText({ price, prefix, hidePrice });
       const priceMarkup = isDeal
         ? `<span class="price-badge deal-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0 tabular-nums"><span class="line-through opacity-65 font-normal">$${originalPrice}</span><span>$0</span></span>`
-        : `<span class="price-badge text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0 tabular-nums">${prefix}${price}</span>`;
+        : formattedPrice
+          ? `<span class="price-badge text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0 tabular-nums">${formattedPrice}</span>`
+          : '';
 
       if (isRound) {
         btn.innerHTML = `
@@ -1783,7 +1785,7 @@
       }
       ADDONS.forEach(addon => {
         if (state.selectedAddons.has(addon.id)) {
-          items.push({ label: addon.name, price: addon.price });
+          items.push({ label: addon.name, price: addon.price, hidePrice: Boolean(addon.hidePrice) });
         }
       });
       if (state.fingersId && hasDesignAddon(state.selectedAddons)) {
@@ -1860,7 +1862,7 @@
       const paidRows = items.map(i => `
         <li class="flex items-center justify-between text-[#141414] tabular-nums">
           <span>${i.label}</span>
-          <span class="font-semibold">$${i.price}</span>
+          ${i.hidePrice ? '' : `<span class="font-semibold">$${i.price}</span>`}
         </li>
       `).join('');
 
@@ -1920,7 +1922,7 @@
       const items = getSelectedItems();
       const removal = getRemovalSummaryItem();
       const total = items.reduce((sum, i) => sum + i.price, 0);
-      const summaryText = `The Blondie Nails Estimate (Cash Only · 2 ATMs onsite): ${items.map(i => `${i.label} ($${i.price})`).join(' + ')} + ${removal.label} ($0, reg. $${removal.originalPrice} FREE) = $${total}`;
+      const summaryText = `The Blondie Nails Estimate (Cash Only · 2 ATMs onsite): ${items.map(formatEstimateCopyItem).join(' + ')} + ${removal.label} ($0, reg. $${removal.originalPrice} FREE) = $${total}`;
       copyText(summaryText, 'Estimate copied!');
     });
 
