@@ -1842,6 +1842,110 @@ button:focus-visible {
   animation-delay: 0.4s;
 }
 
+/* ==========================================================================
+   Live Site Update Notice Banner (only rendered when a new release is detected)
+   ========================================================================== */
+.ersa-update-banner {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  width: min(calc(100vw - 24px), 520px);
+  padding: 13px 16px;
+  background-color: var(--ersa-ink);
+  color: var(--ersa-white);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.26s var(--ease-editorial), transform 0.32s var(--ease-editorial);
+}
+
+.ersa-update-banner.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ersa-update-banner-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.94);
+  flex: 1 1 210px;
+}
+
+.ersa-update-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ersa-update-banner-btn-primary {
+  appearance: none;
+  border: 1px solid var(--ersa-white);
+  background-color: var(--ersa-white);
+  color: var(--ersa-ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.ersa-update-banner-btn-primary:hover {
+  background-color: #ececec;
+}
+
+.ersa-update-banner-btn-primary:focus-visible,
+.ersa-update-banner-btn-later:focus-visible {
+  outline: 2px solid var(--ersa-white);
+  outline-offset: 2px;
+}
+
+.ersa-update-banner-btn-later {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 11px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ersa-update-banner-btn-later:hover {
+  color: var(--ersa-white);
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 480px) {
+  .ersa-update-banner {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 12px 14px;
+  }
+
+  .ersa-update-banner-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ersa-marquee-track,
   .ersa-lg-card,
@@ -1900,6 +2004,9 @@ button:focus-visible {
   .br-drawer-reveal-content,
   .br-toggle-chevron,
   .gsi-material-button,
+  .ersa-update-banner,
+  .ersa-update-banner-btn-primary,
+  .ersa-update-banner-btn-later,
   #sheets-confirm-modal,
   #sheets-confirm-modal > div,
   #br-submit-modal,

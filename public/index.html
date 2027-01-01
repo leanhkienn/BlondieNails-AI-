@@ -672,7 +672,7 @@
               <div class="space-y-2.5">
                 <a href="https://calendar.app.google/2v4seHFeS3EMyvYa8" target="_blank" rel="noopener noreferrer" class="ersa-btn-black w-full px-6 py-3.5">
                   <i data-lucide="calendar" class="w-4 h-4"></i>
-                  <span>Open Google Calendar Booking</span>
+                  <span>Book now on Google Calendar</span>
                   <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </a>
                 <button id="br-toggle-btn" type="button" aria-expanded="false" aria-controls="booking-request-drawer" data-track-id="btn_propose_time_toggle" data-track-label="Or Propose a Time" data-track-category="button" class="ersa-btn-outline w-full px-6 py-3.5 bg-white">
@@ -4435,6 +4435,8 @@
     initAutoVersionRefresh({
       isDirty: () => {
         if (bookingFormState.isSubmitting) return true;
+        const submitModal = document.getElementById('br-submit-modal');
+        if (submitModal && submitModal.classList.contains('is-open')) return true;
         const drawer = document.getElementById('booking-request-drawer');
         if (!drawer || !drawer.classList.contains('is-open')) return false;
         if (bookingFormState.selectedSlots.length > 0) return true;
