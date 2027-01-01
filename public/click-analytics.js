@@ -467,8 +467,12 @@ export function writeIgnoreDeviceFlag(storage, enabled) {
 }
 
 /**
+ * Detects any preview, local development, or AI Studio preview environment
+ * so testing interactions never pollute live Owner Insights analytics.
  * @param {{
  *   hostname?: string,
+ *   protocol?: string,
+ *   search?: string,
  *   isEmbedded?: boolean,
  *   ancestorOrigins?: Iterable<string> | ArrayLike<string>,
  *   referrer?: string,
@@ -476,12 +480,26 @@ export function writeIgnoreDeviceFlag(storage, enabled) {
  */
 export function isPreviewEnvironment({
   hostname = '',
+  protocol = '',
+  search = '',
   isEmbedded = false,
   ancestorOrigins = [],
   referrer = '',
 } = {}) {
+  // Standalone storefront never legitimately runs inside an iframe;
+  // any embedded frame (such as AI Studio Preview in Chrome/Safari/Firefox) is preview mode.
+  if (isEmbedded) {
+    return true;
+  }
+
+  const proto = String(protocol || '').trim().toLowerCase();
+  if (proto === 'file:') {
+    return true;
+  }
+
   const host = String(hostname || '').trim().toLowerCase();
   if (
+    !host ||
     host === 'localhost' ||
     host === '127.0.0.1' ||
     host === '0.0.0.0' ||
@@ -489,24 +507,45 @@ export function isPreviewEnvironment({
     host === '::1' ||
     host.endsWith('.local') ||
     host.startsWith('ais-dev-') ||
-    host.startsWith('ais-pre-')
+    host.startsWith('ais-pre-') ||
+    host.includes('aistudio') ||
+    host.endsWith('.scf.usercontent.goog') ||
+    host.endsWith('.usercontent.goog') ||
+    host.endsWith('.googleusercontent.com') ||
+    host.endsWith('.cloudworkstations.dev') ||
+    host.endsWith('.idx.google.com') ||
+    host.endsWith('.webcontainer.io') ||
+    host.endsWith('.stackblitz.io') ||
+    host.endsWith('.csb.app') ||
+    host.startsWith('preview.') ||
+    host.startsWith('staging.') ||
+    host.startsWith('dev.') ||
+    host.startsWith('deploy-preview-') ||
+    (host.includes('--') && host.endsWith('.netlify.app')) ||
+    (host.includes('--') && (host.endsWith('.web.app') || host.endsWith('.firebaseapp.com'))) ||
+    (host.includes('---') && host.endsWith('.run.app'))
   ) {
     return true;
   }
 
-  if (isEmbedded) {
-    const origins = Array.isArray(ancestorOrigins) ? ancestorOrigins : Array.from(ancestorOrigins || []);
-    const candidates = [...origins, String(referrer || '')].map((s) => String(s || '').toLowerCase());
-    if (
-      candidates.some(
-        (entry) =>
-          entry.includes('aistudio.google.com') ||
-          entry.includes('ais-dev-') ||
-          entry.includes('ais-pre-'),
-      )
-    ) {
-      return true;
-    }
+  const searchStr = String(search || '').trim().toLowerCase();
+  if (/[?&](preview|no_track|notrack)=(1|true)(&|$)/.test(searchStr)) {
+    return true;
+  }
+
+  const origins = Array.isArray(ancestorOrigins) ? ancestorOrigins : Array.from(ancestorOrigins || []);
+  const candidates = [...origins, String(referrer || '')].map((s) => String(s || '').toLowerCase());
+  if (
+    candidates.some(
+      (entry) =>
+        entry.includes('aistudio.google.com') ||
+        entry.includes('ais-dev-') ||
+        entry.includes('ais-pre-') ||
+        entry.includes('scf.usercontent.goog') ||
+        entry.includes('usercontent.goog'),
+    )
+  ) {
+    return true;
   }
 
   return false;

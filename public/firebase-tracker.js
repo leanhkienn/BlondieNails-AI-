@@ -111,6 +111,8 @@ export function isPreviewMode() {
     : [];
   return isPreviewEnvironment({
     hostname: window.location?.hostname || '',
+    protocol: window.location?.protocol || '',
+    search: window.location?.search || '',
     isEmbedded,
     ancestorOrigins,
     referrer: typeof document !== 'undefined' ? document.referrer || '' : '',
@@ -485,6 +487,9 @@ export async function resetAllAnalytics() {
  * Anonymous visitor submission of a validated appointment time request (no login required).
  */
 export async function submitBookingRequest(payload) {
+  if (isPreviewMode()) {
+    return { id: 'preview-local', previewSkipped: true, ...payload };
+  }
   await initFirebase();
   try {
     const docRef = await addDoc(collection(db, 'bookingRequests'), {

@@ -2282,13 +2282,15 @@
           marker.addListener('click', () => {
             selectedParkingId = loc.id;
             renderParking();
-            void recordClick({
-              elementId: `map_pin_${loc.id}`,
-              label: `Map Pin: ${loc.name}`,
-              category: 'map',
-              section: 'parking',
-              route: '/parking'
-            });
+            if (!isPreviewMode()) {
+              void recordClick({
+                elementId: `map_pin_${loc.id}`,
+                label: `Map Pin: ${loc.name}`,
+                category: 'map',
+                section: 'parking',
+                route: '/parking'
+              });
+            }
           });
 
           parkingMarkerMap.set(loc.id, { marker, pinEl, location, loc, resolvedAddress });
@@ -2573,11 +2575,15 @@
        Universal Firebase Click Tracking (Every Tab, Section, Button & Link)
        ====================================================================== */
     function initGlobalClickTracking() {
+      // Completely disable interaction tracking in preview / AI Studio preview environments
+      if (isPreviewMode()) return;
+
       void initFirebase().catch(() => {});
 
       document.addEventListener(
         'click',
         (event) => {
+          if (isPreviewMode()) return;
           const descriptor = classifyDomTarget(event.target, activePageId || 'home');
           if (!descriptor) return;
           const currentPath = window.location.pathname || '/';
@@ -2859,8 +2865,8 @@
       if (exclusionText) {
         if (isPreviewMode()) {
           exclusionText.innerHTML = ignored
-            ? 'Preview mode &amp; device exclusion active: clicks in preview are <strong class="font-semibold text-[#0b0b0b]">automatically skipped</strong>, and this browser will also stay excluded on the published site.'
-            : 'Preview mode detected: clicks here are <strong class="font-semibold text-[#0b0b0b]">automatically excluded</strong> from analytics. On the published site, your clicks are skipped while signed in or with <strong class="font-semibold text-[#0b0b0b]">Ignore Device</strong> enabled.';
+            ? 'Preview / AI Studio mode &amp; device exclusion active: all interaction tracking and test requests are <strong class="font-semibold text-[#0b0b0b]">disabled here</strong>, and this browser stays excluded on the published site.'
+            : 'Preview / AI Studio mode detected: all interaction tracking and test requests are <strong class="font-semibold text-[#0b0b0b]">completely disabled</strong> here so your testing never counts in Owner Insights.';
         } else {
           exclusionText.innerHTML = ignored
             ? 'Owner exclusion active: clicks are skipped while signed in, and <strong class="font-semibold text-[#0b0b0b]">this browser stays excluded even when signed out</strong>.'

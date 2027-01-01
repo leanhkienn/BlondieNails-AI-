@@ -189,7 +189,7 @@ test('Express static server serves multi-page routes, assets, and protects proje
   assert.ok(fbConfig.firestoreDatabaseId.length > 0);
 
   assert.match(html, /id="br-toggle-btn"/);
-  assert.match(html, /Or Propose a Time/);
+  assert.match(html, /Request a Custom Time/);
   assert.match(html, /id="booking-request-drawer"/);
   assert.match(html, /id="booking-request-form"/);
   assert.match(html, /id="br-website"/);

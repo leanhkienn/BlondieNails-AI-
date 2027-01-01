@@ -221,22 +221,61 @@ test('owner click exclusion skips clicks for signed-in admins and ignored device
     isPreviewEnvironment({ hostname: 'ais-pre-wuz66adnainb4twiubjs6o-782160457177.us-west2.run.app' }),
     true,
   );
+  assert.equal(
+    isPreviewEnvironment({ hostname: 'ea12aebd.scf.usercontent.goog' }),
+    true,
+  );
+  assert.equal(
+    isPreviewEnvironment({ hostname: 'deploy-preview-14--theblondienails.netlify.app' }),
+    true,
+  );
+  assert.equal(
+    isPreviewEnvironment({ hostname: 'theblondienails--preview-abc.web.app' }),
+    true,
+  );
   assert.equal(isPreviewEnvironment({ hostname: 'localhost' }), true);
   assert.equal(isPreviewEnvironment({ hostname: '127.0.0.1' }), true);
+  // Any iframe embed (e.g. AI Studio preview on Safari/Firefox without ancestorOrigins or referrer)
   assert.equal(
     isPreviewEnvironment({
       hostname: 'the-blondie-nails.run.app',
       isEmbedded: true,
-      ancestorOrigins: ['https://aistudio.google.com'],
+      ancestorOrigins: [],
+      referrer: '',
     }),
     true,
   );
+  // Opened directly from AI Studio referrer
+  assert.equal(
+    isPreviewEnvironment({
+      hostname: 'theblondienails.com',
+      isEmbedded: false,
+      referrer: 'https://aistudio.google.com/',
+    }),
+    true,
+  );
+  // Explicit preview query parameter
+  assert.equal(
+    isPreviewEnvironment({
+      hostname: 'theblondienails.com',
+      search: '?preview=true',
+    }),
+    true,
+  );
+  // Live production traffic stays tracked normally
   assert.equal(
     isPreviewEnvironment({
       hostname: 'theblondienails.com',
       isEmbedded: false,
       ancestorOrigins: [],
       referrer: 'https://l.instagram.com/',
+    }),
+    false,
+  );
+  assert.equal(
+    isPreviewEnvironment({
+      hostname: 'theblondienails.netlify.app',
+      isEmbedded: false,
     }),
     false,
   );
