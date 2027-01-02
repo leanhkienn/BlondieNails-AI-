@@ -10,6 +10,9 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
+const VISUAL_EFFECTS_ENTRY = path.join(ROOT_DIR, 'src', 'visual-effects-island.tsx');
+const VISUAL_EFFECTS_BUNDLE_NAME = 'visual-effects.bundle.js';
+
 function computePublicBuildVersion(dir) {
   const hash = crypto.createHash('sha256');
   const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
@@ -24,6 +27,12 @@ function computePublicBuildVersion(dir) {
       hash.update(fs.readFileSync(path.join(dir, entry.name)));
       hash.update('\0');
     }
+  }
+  if (fs.existsSync(VISUAL_EFFECTS_ENTRY)) {
+    hash.update(VISUAL_EFFECTS_BUNDLE_NAME);
+    hash.update('\0');
+    hash.update(fs.readFileSync(VISUAL_EFFECTS_ENTRY));
+    hash.update('\0');
   }
   return hash.digest('hex').slice(0, 12);
 }
@@ -41,7 +50,11 @@ function appendVersionToLocalAssetUrls(code, buildVersion, localJsFiles) {
 async function minifyHtmlDocument(html, buildVersion, localJsFiles) {
   const stampedHtml = html
     .replace(/__APP_VERSION__/g, buildVersion)
-    .replace(/href="\/ersa-style\.css"/g, `href="/ersa-style.css?v=${buildVersion}"`);
+    .replace(/href="\/ersa-style\.css"/g, `href="/ersa-style.css?v=${buildVersion}"`)
+    .replace(
+      /src="\/visual-effects\.bundle\.js"/g,
+      `src="/${VISUAL_EFFECTS_BUNDLE_NAME}?v=${buildVersion}"`,
+    );
 
   const scriptBlocks = [];
   const withPlaceholders = stampedHtml.replace(
@@ -135,8 +148,30 @@ export async function buildDist() {
     .filter((entry) => !entry.isDirectory() && entry.name.endsWith('.js'))
     .map((entry) => entry.name);
 
+  if (fs.existsSync(VISUAL_EFFECTS_ENTRY)) {
+    localJsFiles.push(VISUAL_EFFECTS_BUNDLE_NAME);
+  }
+
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   await processDirectory(PUBLIC_DIR, DIST_DIR, buildVersion, localJsFiles);
+
+  if (fs.existsSync(VISUAL_EFFECTS_ENTRY)) {
+    await esbuild.build({
+      entryPoints: [VISUAL_EFFECTS_ENTRY],
+      outfile: path.join(DIST_DIR, VISUAL_EFFECTS_BUNDLE_NAME),
+      bundle: true,
+      format: 'esm',
+      minify: true,
+      charset: 'utf8',
+      legalComments: 'none',
+      target: 'es2020',
+      jsx: 'automatic',
+      define: {
+        'process.env.NODE_ENV': '"production"',
+      },
+    });
+  }
+
   fs.writeFileSync(
     path.join(DIST_DIR, 'version.json'),
     JSON.stringify({ version: buildVersion }),

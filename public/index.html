@@ -174,7 +174,7 @@
                 Custom one-on-one gel sets in Malden, MA starting from $25. Next to the <span class="font-semibold text-[#ED8B00]">Orange Line</span> · Free removal with any full set.
               </p>
               <div class="flex items-start pt-2">
-                <a href="/book" data-route="book" class="ersa-btn-hero-frosted">Book Now</a>
+                <a href="/book" data-route="book" class="ersa-btn-hero-frosted ersa-liquid-glass">Book Now</a>
               </div>
             </div>
           </div>
@@ -197,8 +197,8 @@
                 Relaxed home studio steps from Malden Center <span class="font-semibold text-[#ED8B00]">Orange Line</span> with convenient nearby parking and transparent pricing.
               </p>
               <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2">
-                <a href="/menu" data-route="menu" class="ersa-btn-hero-frosted">View Service Menu</a>
-                <a href="/parking" data-route="parking" class="ersa-btn-hero-outline">Parking Info</a>
+                <a href="/menu" data-route="menu" class="ersa-btn-hero-frosted ersa-liquid-glass">View Service Menu</a>
+                <a href="/parking" data-route="parking" class="ersa-btn-hero-outline ersa-liquid-glass">Parking Info</a>
               </div>
             </div>
           </div>
@@ -221,15 +221,15 @@
                 Explore real client work, calculate your custom set total in seconds, and reserve directly on Google Calendar.
               </p>
               <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2">
-                <a href="/work" data-route="work" class="ersa-btn-hero-frosted">View Recent Sets</a>
-                <a href="/estimator" data-route="estimator" class="ersa-btn-hero-outline">Build Your Estimate</a>
+                <a href="/work" data-route="work" class="ersa-btn-hero-frosted ersa-liquid-glass">View Recent Sets</a>
+                <a href="/estimator" data-route="estimator" class="ersa-btn-hero-outline ersa-liquid-glass">Build Your Estimate</a>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Carousel Pagination Dots -->
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5" role="tablist" aria-label="Hero slides">
+        <!-- Carousel Pagination Dots in Liquid Glass Capsule -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 ersa-hero-dots-glass ersa-liquid-glass" role="tablist" aria-label="Hero slides">
           <button type="button" class="ersa-carousel-dot is-current" data-hero-dot="0" aria-label="Slide 1"></button>
           <button type="button" class="ersa-carousel-dot" data-hero-dot="1" aria-label="Slide 2"></button>
           <button type="button" class="ersa-carousel-dot" data-hero-dot="2" aria-label="Slide 3"></button>
@@ -315,19 +315,22 @@
         </div>
       </div>
 
-      <!-- Editorial Estimate & Booking Invitation Band (White #FFFFFF) -->
-      <div class="bg-white py-14 sm:py-20 border-t border-[#efefef]">
-        <div class="max-w-[1100px] mx-auto px-5 sm:px-8 text-center space-y-5">
-          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#737373]">Transparent <strong class="font-bold underline underline-offset-2 text-[#0b0b0b]">Cash-Only</strong> Studio Pricing · <strong class="font-bold underline underline-offset-2 text-[#0b0b0b]">2 ATMs Nearby</strong></p>
+      <!-- Editorial Estimate & Booking Invitation Band (Silk 3D ShaderGradient + LiquidMetal Chrome Emblem) -->
+      <div class="ersa-shader-cta-band py-16 sm:py-24 border-t border-[#eae5df]">
+        <div id="shader-gradient-cta-mount" class="ersa-shader-cta-canvas" aria-hidden="true"></div>
+        <div class="ersa-shader-cta-veil" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-[1100px] mx-auto px-5 sm:px-8 text-center space-y-5">
+          <div id="liquid-metal-emblem-mount" class="mx-auto" aria-hidden="true"></div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#595959]">Transparent <strong class="font-bold underline underline-offset-2 text-[#0b0b0b] whitespace-nowrap">Cash-Only</strong> Studio Pricing · <strong class="font-bold underline underline-offset-2 text-[#0b0b0b] whitespace-nowrap">2 ATMs Nearby</strong></p>
           <h2 class="font-serif text-3xl sm:text-[42px] font-normal tracking-[-0.015em] text-[#0b0b0b] leading-tight">
             Know Your Exact Set Price Before You Book
           </h2>
-          <p class="text-sm sm:text-base text-[#595959] max-w-xl mx-auto leading-relaxed">
+          <p class="text-sm sm:text-base text-[#404040] max-w-xl mx-auto leading-relaxed">
             Solid color sets start at $25, with Gel X, Builder Gel, Refill, French tips, chrome, and detailed art calculated instantly — and soak-off removal is $0 free with any full set ($15 removal only).
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
             <a href="/estimator" data-route="estimator" class="ersa-btn-black px-7 py-3.5">Build Your Estimate</a>
-            <a href="/book" data-route="book" class="ersa-btn-outline px-7 py-3.5">Book Appointment</a>
+            <a href="/book" data-route="book" class="ersa-btn-outline px-7 py-3.5 bg-white">Book Appointment</a>
           </div>
         </div>
       </div>
@@ -1328,6 +1331,7 @@
       getRouteConfig,
       getTransitionDirection
     } from '/liquid-router.js';
+    import { initLiquidGlassFx } from '/liquid-glass-fx.js';
     import {
       classifyDomTarget,
       summarizeAnalytics,
@@ -4435,6 +4439,7 @@
     renderEstimator();
     initBookingRequestForm();
     initHeroCarousel();
+    initLiquidGlassFx();
     initGlobalClickTracking();
     initMultiPageRouter();
     initOwnerInsightsTrigger();
@@ -4456,5 +4461,6 @@
       lucide.createIcons();
     }
   </script>
+  <script type="module" src="/visual-effects.bundle.js" defer></script>
 </body>
 </html>
